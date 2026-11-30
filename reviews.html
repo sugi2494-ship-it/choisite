@@ -33,6 +33,9 @@ h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.03em;margin
 .sum small{display:block;font-size:14px;color:#6F6975;margin-top:2px}
 .sum .cta{margin-left:auto;background:#E5007F;color:#fff;font-weight:800;padding:14px 22px;border-radius:999px;font-size:15px}
 .grid{columns:3 300px;column-gap:18px}
+.ph2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;border-radius:20px;overflow:hidden}
+.ph2 img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ph2 span{position:absolute;left:14px;bottom:14px;background:rgba(23,19,27,.78);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px}
 .card{break-inside:avoid;background:#fff;border:1px solid #ECE5E9;border-radius:18px;padding:22px 22px 18px;margin-bottom:18px}
 .card .st{color:#FFB800;font-size:15px;letter-spacing:1px}
 .card p{font-size:16px;line-height:1.75;margin:10px 0 14px;white-space:pre-wrap;word-break:break-word}
@@ -51,6 +54,7 @@ h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.03em;margin
   <p class="kick">VOICES</p>
   <h1>수강생 후기 모음</h1>
   <p class="lead">최해숙 대표의 강의·컬러콘서트·자격과정 현장에서 참여자가 직접 남긴 후기입니다.</p>
+  <a class="ph2" href="/concert/"><img src="/assets/concert/photo-02.webp" alt="출간기념 컬러콘서트에서 강연하는 최해숙 대표" loading="lazy"><img src="/assets/concert/photo-03.webp" alt="출간기념 컬러콘서트 강연장 전경" loading="lazy"><span>2026.11.29 출간기념 컬러콘서트 · 교보문고 드림홀 →</span></a>
   <div class="sum" id="sum" hidden><b id="avg">-</b><div><span class="st" id="avgSt"></span><small id="cnt"></small></div><a class="cta" href="/#contact">강의·교육 문의하기</a></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>아직 등록된 후기가 없습니다.</div>
@@ -60,23 +64,23 @@ h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.03em;margin
 <script>
 (function(){
 var SU='https://oqxlsnyuwtmjmbhgzjoz.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xeGxzbnl1d3Rtam1iaGd6am96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTc5NDksImV4cCI6MjA5MjMzMzk0OX0.C-PPch12eVru2xhuU80WPYdBj5CJb1Py8m1-OsaGZW8',H={apikey:SK,Authorization:'Bearer '+SK};
-var PAGE=30,off=0;
+var ALL=[],shown=0,PAGE=30;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function d(x){x=new Date(x);return x.getFullYear()+'.'+('0'+(x.getMonth()+1)).slice(-2)+'.'+('0'+x.getDate()).slice(-2)}
-function load(){
- fetch(SU+'/rest/v1/live_reviews?select=name,rating,msg,room_title,created_at&order=created_at.desc&offset='+off+'&limit='+PAGE,{headers:H}).then(function(r){return r.json()}).then(function(rows){
-  if(!Array.isArray(rows))rows=[];
-  if(!off&&!rows.length){document.getElementById('empty').hidden=false}
-  document.getElementById('grid').insertAdjacentHTML('beforeend',rows.map(function(r){return '<figure class="card"><span class="st">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</span><p>'+esc(r.msg)+'</p><figcaption class="who"><span><b>'+esc(r.name)+'</b> · '+d(r.created_at)+'</span>'+(r.room_title?'<span class="tag">'+esc(r.room_title)+'</span>':'')+'</figcaption></figure>'}).join(''));
-  off+=rows.length;document.getElementById('more').hidden=rows.length<PAGE;
- }).catch(function(){document.getElementById('empty').hidden=false});
-}
-fetch(SU+'/rest/v1/live_reviews?select=rating',{headers:Object.assign({Prefer:'count=exact'},H)}).then(function(r){return r.json()}).then(function(a){
- if(!Array.isArray(a)||!a.length)return;var s=0;a.forEach(function(x){s+=x.rating});var v=(s/a.length);
- document.getElementById('avg').textContent=v.toFixed(1);document.getElementById('avgSt').textContent='★'.repeat(Math.round(v))+'☆'.repeat(5-Math.round(v));
- document.getElementById('cnt').textContent='후기 '+a.length+'개 · 참여자가 직접 남긴 별점 평균';document.getElementById('sum').hidden=false;
-}).catch(function(){});
-document.getElementById('more').onclick=load;load();
+function stars(r){return r?'<span class="st">'+'★'.repeat(r)+'☆'.repeat(5-r)+'</span>':''}
+function more(){var rows=ALL.slice(shown,shown+PAGE);shown+=rows.length;
+ document.getElementById('grid').insertAdjacentHTML('beforeend',rows.map(function(r){return '<figure class="card">'+stars(r.rating)+'<p>'+esc(r.msg)+'</p><figcaption class="who"><span><b>'+esc(r.name)+' 님</b> · '+d(r.created_at)+'</span>'+(r.title?'<span class="tag">'+esc(r.title)+'</span>':'')+'</figcaption></figure>'}).join(''));
+ document.getElementById('more').hidden=shown>=ALL.length;}
+fetch(SU+'/rest/v1/pbs_reviews_feed?select=rid,name,rating,msg,title,created_at&order=created_at.desc&limit=1000',{headers:H}).then(function(r){return r.json()}).then(function(rows){
+ if(!Array.isArray(rows))rows=[];var seen={};
+ ALL=rows.filter(function(r){var k=(r.msg||'').replace(/\s+/g,'').slice(0,40);if(!k||seen[k])return false;seen[k]=1;return true});
+ if(!ALL.length){document.getElementById('empty').hidden=false;return}
+ var rated=ALL.filter(function(r){return r.rating}),t=0;rated.forEach(function(r){t+=r.rating});
+ if(rated.length){var v=t/rated.length;document.getElementById('avg').textContent=v.toFixed(1);document.getElementById('avgSt').textContent='★'.repeat(Math.round(v))+'☆'.repeat(5-Math.round(v));
+  document.getElementById('cnt').textContent='후기 '+ALL.length+'개 · 별점을 남긴 '+rated.length+'분 평균';document.getElementById('sum').hidden=false;}
+ more();
+}).catch(function(){document.getElementById('empty').hidden=false});
+document.getElementById('more').onclick=more;
 })();
 </script>
 </body>

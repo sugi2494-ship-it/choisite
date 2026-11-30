@@ -108,7 +108,18 @@ h2{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:900;margin:38px 
 <div class="q"><p>재미있고 유익합니다</p><span>김○○ 님</span></div>
 </div></div>
 
-<h2 id="write">후기 남기기 ✍️</h2><p class="sub">콘서트에 함께하셨거나 책을 읽으셨다면 느낀 점을 편하게, 넉넉히 적어 주세요. 확인 후 이 페이지에 소개될 수 있어요.</p>
+<div class="grp" id="newRv" hidden><h3>새로 올라온 후기 <span id="newCnt" style="font-size:.8em;color:#888"></span></h3><div class="rv" id="newList"></div><button type="button" id="newMore" class="b2" style="display:none;margin:14px auto 0;padding:12px 22px;border-radius:999px;border:1.5px solid #222;background:#fff;font:inherit;font-weight:800;cursor:pointer">후기 더 보기</button></div>
+<script>
+(function(){var SU='https://oqxlsnyuwtmjmbhgzjoz.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xeGxzbnl1d3Rtam1iaGd6am96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTc5NDksImV4cCI6MjA5MjMzMzk0OX0.C-PPch12eVru2xhuU80WPYdBj5CJb1Py8m1-OsaGZW8',H={apikey:SK,Authorization:'Bearer '+SK},ALL=[],n=0;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function more(){var r=ALL.slice(n,n+12);n+=r.length;document.getElementById('newList').insertAdjacentHTML('beforeend',r.map(function(x){return '<div class="q"><p>'+(x.rating?'<span style="color:#FFB800">'+'★'.repeat(x.rating)+'</span><br>':'')+esc(x.msg)+'</p><span>'+esc(x.name)+' 님</span></div>'}).join(''));document.getElementById('newMore').style.display=n>=ALL.length?'none':'block';}
+window.pbsLoadNewReviews=function(){n=0;document.getElementById('newList').innerHTML='';
+fetch(SU+'/rest/v1/pbs_reviews_feed?select=rid,name,rating,msg,created_at&title=eq.2027%20%EC%B5%9C%ED%95%B4%EC%88%99%EC%9D%98%20%EC%BB%AC%EB%9F%AC%EC%BD%98%EC%84%9C%ED%8A%B8&order=created_at.desc&limit=1000',{headers:H}).then(function(r){return r.json()}).then(function(rows){
+ if(!Array.isArray(rows)||!rows.length)return;var seen={};ALL=rows.filter(function(r){var k=(r.msg||'').replace(/\s+/g,'').slice(0,40);if(!k||seen[k])return false;seen[k]=1;return true});
+ document.getElementById('newCnt').textContent='· '+ALL.length+'개';document.getElementById('newRv').hidden=false;more();}).catch(function(){});};
+document.getElementById('newMore').onclick=more;pbsLoadNewReviews();})();
+</script>
+<h2 id="write">후기 남기기 ✍️</h2><p class="sub">콘서트에 함께하셨거나 책을 읽으셨다면 느낀 점을 편하게, 넉넉히 적어 주세요. 남겨 주신 후기는 이 페이지와 PBS 홈페이지 후기 모음에 바로 올라가요.</p>
 <div class="wf" id="wf">
 <div class="stars" id="stars"><button data-v="1">★</button><button data-v="2">★</button><button data-v="3">★</button><button data-v="4">★</button><button data-v="5">★</button></div>
 <input id="wn" maxlength="20" placeholder="이름 또는 닉네임">
@@ -143,6 +154,6 @@ document.getElementById('ws').onclick=async()=>{const e=document.getElementById(
  const btn=document.getElementById('ws');btn.disabled=true;
  try{const r=await fetch(SB+'/rest/v1/rpc/concert_review_add',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_stem:'page',p_name:nm,p_rating:rate,p_body:body})});const j=await r.json();
   if(!r.ok||!j||j.status!=='ok'){e.textContent=j&&j.status==='busy'?'잠시 후 다시 눌러 주세요':'저장이 안 됐어요. 다시 눌러 주세요';btn.disabled=false;return;}
-  const d=document.createElement('div');d.className='wdone';const b=document.createElement('b');b.textContent='소중한 후기 감사합니다 💗';d.appendChild(b);d.appendChild(document.createTextNode('확인 후 이 페이지에 소개될 수 있어요.'));const wf=document.getElementById('wf');wf.innerHTML='';wf.appendChild(d);
+  const d=document.createElement('div');d.className='wdone';setTimeout(function(){window.pbsLoadNewReviews&&pbsLoadNewReviews()},600);const b=document.createElement('b');b.textContent='소중한 후기 감사합니다 💗';d.appendChild(b);d.appendChild(document.createTextNode('남겨 주신 후기는 이 페이지와 PBS 홈페이지 후기 모음에 바로 올라가요.'));const wf=document.getElementById('wf');wf.innerHTML='';wf.appendChild(d);
  }catch(_){e.textContent='인터넷 연결을 확인하고 다시 눌러 주세요';btn.disabled=false;}};}</script>
 </body></html>

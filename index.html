@@ -957,6 +957,17 @@ html.cspop-on .bar{visibility:hidden}
 .v-all a{display:inline-block;border:1.5px solid #17131B;border-radius:999px;padding:13px 26px;font-weight:800;font-size:15px;color:#17131B}
 .v-all a:hover{background:#17131B;color:#fff}
 
+/* 최근 행사 사진 (메인 후기 칸) */
+.v-event{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;margin:0 0 26px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none}
+.v-ev-ph{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v-ev-ph img{width:100%;height:240px;object-fit:cover;border-radius:14px;display:block}
+.v-ev-ph img:first-child{object-position:68% 30%}
+.v-ev-t small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--mag);margin-bottom:8px}
+.v-ev-t b{display:block;font-size:clamp(19px,2vw,26px);line-height:1.35;font-weight:800;letter-spacing:-.02em}
+.v-ev-t em{display:inline-block;font-style:normal;margin-top:14px;font-size:15px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.v-event:hover .v-ev-t em{color:var(--mag);border-color:var(--mag)}
+@media (max-width:760px){.v-event{grid-template-columns:1fr;gap:16px;padding:12px}.v-ev-ph img{height:200px}.v-ev-t{padding:0 6px 8px}}
+
 </style>
 </head>
 <body>
@@ -1192,6 +1203,7 @@ html.cspop-on .bar{visibility:hidden}
     <div><div class="kicker"><span data-t="v.k">Voices</span></div><h2><span data-t="v.h">함께한 분들의 이야기</span></h2></div>
     <div class="score" aria-label="현장 소감 평균 별점 5.0"><b>5.0</b><div><span class="st">★★★★★</span><small><span data-t="v.s">현장 소감 평균 · 홈페이지 등록 소감 기준</span></small></div></div>
   </div>
+  <a class="v-event" href="/concert/"><span class="v-ev-ph"><img src="/assets/concert/photo-02.webp" alt="출간기념 컬러콘서트에서 강연하는 최해숙 대표" loading="lazy" width="750" height="1000"><img src="/assets/concert/photo-03.webp" alt="출간기념 컬러콘서트 강연장 전경" loading="lazy" width="750" height="1000"></span><span class="v-ev-t"><small>최근 행사</small><b>2026.11.29 『나는 왜 이 컬러에 끌릴까?』 출간기념 컬러콘서트</b><em>교보문고 드림홀 · 현장 사진과 후기 보기 →</em></span></a>
   <div class="v-grid">
     <figure class="vc big"><span class="st">★★★★★</span><q lang="ko">자격과정 진행하면서 알게 된 점이 많아요. 단순한 지식 전달이 아니라 진심으로 잘 활용하기를 바라는 마음이 많이 느껴져서, 왜 울산까지 최해숙 대표님을 만나러 오는지 알 것 같아요. 정말 잘 배우고 실습해서 좋아하는 일이 직업이 될 때까지 성장해 보겠습니다.</q><figcaption class="who"><span><b>김○영</b> · 2026.07</span><span class="tag"><span data-t="v.t1">전문가 자격과정</span></span></figcaption></figure>
     <figure class="vc"><span class="st">★★★★★</span><q lang="ko">오늘 퍼스널컬러 진단에 맞춤 립 제품까지 받아서 너무 좋았습니다. 정말 궁금증이 해소되는 시간이었습니다.</q><figcaption class="who"><span><b>모모</b> · 2026.07</span><span class="tag"><span data-t="v.t2">퍼스널컬러 진단</span></span></figcaption></figure>
@@ -1201,25 +1213,26 @@ html.cspop-on .bar{visibility:hidden}
   <p class="v-all"><a href="/reviews.html">후기 모두 보기 →</a></p>
 </section>
 <script>
-// 소통방 후기(live_reviews) 최신순으로 메인 후기 칸에 반영 (없으면 기존 후기 그대로)
+// 후기(콘서트 페이지 + 소통방) 최신순으로 메인 후기 칸에 반영 (없으면 기존 후기 그대로)
 (function(){var SU='https://oqxlsnyuwtmjmbhgzjoz.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xeGxzbnl1d3Rtam1iaGd6am96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTc5NDksImV4cCI6MjA5MjMzMzk0OX0.C-PPch12eVru2xhuU80WPYdBj5CJb1Py8m1-OsaGZW8',H={apikey:SK,Authorization:'Bearer '+SK};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-fetch(SU+'/rest/v1/live_reviews?select=name,rating,msg,room_title,created_at&order=created_at.desc&limit=3',{headers:H}).then(function(r){return r.json()}).then(function(rows){
- if(!Array.isArray(rows)||!rows.length)return;var g=document.querySelector('#voices .v-grid');if(!g)return;
- var old=[].slice.call(g.querySelectorAll('figure.vc'));
- rows.forEach(function(r,i){var t=new Date(r.created_at),dt=t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2);
-  var f=document.createElement('figure');f.className='vc'+(i===0?' big':'');
-  f.innerHTML='<span class="st">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</span><q lang="ko">'+esc(r.msg)+'</q><figcaption class="who"><span><b>'+esc(r.name)+'</b> · '+dt+'</span>'+(r.room_title?'<span class="tag">'+esc(r.room_title)+'</span>':'')+'</figcaption>';
-  g.insertBefore(f,g.firstChild&&old[0]?old[0]:null);});
- // 최신 3개만 보이게: 기존 후기는 밀려난 만큼 숨김
- old.forEach(function(o,i){if(i<rows.length)o.style.display='none';else o.classList.remove('big')});
- var figs=g.querySelectorAll('figure.vc');figs.forEach(function(f,i){if(i>0)f.classList.remove('big')});figs[0]&&figs[0].classList.add('big');
-}).catch(function(){});
-fetch(SU+'/rest/v1/live_reviews?select=rating',{headers:H}).then(function(r){return r.json()}).then(function(a){
- if(!Array.isArray(a)||!a.length)return;var t=0;a.forEach(function(x){t+=x.rating});var v=(t/a.length).toFixed(1);
- var sc=document.querySelector('#voices .score');if(!sc)return;sc.querySelector('b').textContent=v;sc.setAttribute('aria-label','후기 평균 별점 '+v);
- var r=Math.round(+v);sc.querySelector('.st').textContent='★'.repeat(r)+'☆'.repeat(5-r);
- var sm=sc.querySelector('small span');if(sm){sm.removeAttribute('data-t');sm.textContent='참여자 후기 '+a.length+'개 평균';}
+fetch(SU+'/rest/v1/pbs_reviews_feed?select=rid,name,rating,msg,title,created_at&order=created_at.desc&limit=1000',{headers:H}).then(function(r){return r.json()}).then(function(all){
+ if(!Array.isArray(all)||!all.length)return;var seen={};
+ all=all.filter(function(r){var k=(r.msg||'').replace(/\s+/g,'').slice(0,40);if(!k||seen[k])return false;seen[k]=1;return true});
+ var g=document.querySelector('#voices .v-grid');if(!g)return;
+ var rows=all.filter(function(r){return (r.msg||'').length>=25}).slice(0,3);
+ if(rows.length){var old=[].slice.call(g.querySelectorAll('figure.vc'));
+  rows.forEach(function(r){var t=new Date(r.created_at),dt=t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2);
+   var f=document.createElement('figure');f.className='vc';
+   f.innerHTML=(r.rating?'<span class="st">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</span>':'')+'<q lang="ko">'+esc(r.msg)+'</q><figcaption class="who"><span><b>'+esc(r.name)+' 님</b> · '+dt+'</span>'+(r.title?'<span class="tag">'+esc(r.title)+'</span>':'')+'</figcaption>';
+   g.insertBefore(f,old[0]||null);});
+  old.forEach(function(o,i){if(i<rows.length)o.style.display='none'});
+  var figs=[].filter.call(g.querySelectorAll('figure.vc'),function(f){return f.style.display!=='none'});figs.forEach(function(f,i){f.classList.toggle('big',i===0)});}
+ var rated=all.filter(function(r){return r.rating}),t2=0;rated.forEach(function(r){t2+=r.rating});
+ var sc=document.querySelector('#voices .score');if(sc&&rated.length){var v=(t2/rated.length).toFixed(1);sc.querySelector('b').textContent=v;sc.setAttribute('aria-label','후기 평균 별점 '+v);
+  var rr=Math.round(+v);var st=sc.querySelector('.st');if(st)st.textContent='★'.repeat(rr)+'☆'.repeat(5-rr);
+  var sm=sc.querySelector('small span');if(sm){sm.removeAttribute('data-t');sm.textContent='후기 '+all.length+'개 · 별점을 남긴 '+rated.length+'분 평균';}}
+ var a=document.querySelector('#voices .v-all a');if(a)a.textContent='후기 '+all.length+'개 모두 보기 →';
 }).catch(function(){});})();
 </script>
 
