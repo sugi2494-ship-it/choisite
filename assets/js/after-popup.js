@@ -3,7 +3,7 @@
 (function(){
   var q = location.search + location.hash;
   if (!/[?&#]after(=1)?(&|$)/.test(q)) return;
-  var FREE_END = new Date('2026-12-01T00:00:00+09:00').getTime();
+  var FREE_END = new Date('2026-12-11T00:00:00+09:00').getTime();
   var freeOn = Date.now() < FREE_END;
   try { if (localStorage.getItem('pbs-afp-hide') === new Date().toDateString()) return; } catch(e){}
 
@@ -22,7 +22,7 @@
   + '.afp-cl{font-weight:900!important}';
 
   var cards = [];
-  if (freeOn) cards.push(['/concert/mine/','10년 대운과 귀인 지혜','동양사주·서양 점성술·자미두수·수비학 풀이 · <em>11/30(월) 밤 12시까지 무료</em>']);
+  if (freeOn) cards.push(['/concert/mine/','10년 대운과 귀인 지혜','동양사주·서양 점성술·자미두수·수비학 풀이 · <em>🎉 12/10(목)까지 연장! 무료</em>']);
   cards.push(['/book48.html','나의 컬러강점 무료 진단','5분이면 나를 움직이는 엔진을 찾아요']);
   cards.push(['/concert/','참석자 후기 & SNS 이벤트','후기 보기 · 책 후기에 @pbscolor_ceo 태그하면 추첨 선물 <em>(추후 안내)</em>']);
   cards.push(['/academy/courses/?apply=cs','컬러강점 원데이 전문가 과정','12.20(일) 서울 · 2027.1.9(토)']);
