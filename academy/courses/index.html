@@ -1518,4 +1518,5 @@ var m=M[q];if(!m)return;
 window.addEventListener('load',function(){setTimeout(function(){go(m);},300);});})();
 </script>
 <script id="pbs-calfix">document.addEventListener("click",function(ev){if(ev.target.closest(".cal-e"))return;var c=ev.target.closest(".cal-c");if(!c)return;var e=c.querySelector(".cal-e");if(e)e.click();});</script>
+<script>/* 방문 집계 */(function(){try{var U="https://oqxlsnyuwtmjmbhgzjoz.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xeGxzbnl1d3Rtam1iaGd6am96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTc5NDksImV4cCI6MjA5MjMzMzk0OX0.C-PPch12eVru2xhuU80WPYdBj5CJb1Py8m1-OsaGZW8";fetch(U+"/rest/v1/rpc/track_page_view",{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_path:location.pathname}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
 </body></html>
