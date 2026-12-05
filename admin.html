@@ -249,6 +249,23 @@ a{text-decoration:none;color:inherit}
     </div>
   </div>
 
+  
+  <!-- 방문 통계 (자동 집계) -->
+  <div id="visitStats" style="background:#fff;border:1px solid #eee;border-radius:14px;padding:18px;margin:0 0 18px;box-shadow:0 2px 10px rgba(0,0,0,.04)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-size:16px;font-weight:800;color:#222">📊 방문 통계</div>
+      <button type="button" onclick="loadVisitStats()" style="font-size:12px;border:1px solid #ddd;background:#fafafa;border-radius:8px;padding:5px 10px;cursor:pointer">↻ 새로고침</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+      <div style="background:#F3F7FB;border:1px solid #E3EDF5;border-radius:12px;padding:14px;text-align:center"><div id="vs-today" style="font-size:22px;font-weight:800;color:#2b6a9c">–</div><div style="font-size:12px;color:#8aa0b2">오늘</div></div>
+      <div style="background:#F3F7FB;border:1px solid #E3EDF5;border-radius:12px;padding:14px;text-align:center"><div id="vs-d7" style="font-size:22px;font-weight:800;color:#2b6a9c">–</div><div style="font-size:12px;color:#8aa0b2">최근 7일</div></div>
+      <div style="background:#F3F7FB;border:1px solid #E3EDF5;border-radius:12px;padding:14px;text-align:center"><div id="vs-d30" style="font-size:22px;font-weight:800;color:#2b6a9c">–</div><div style="font-size:12px;color:#8aa0b2">최근 30일</div></div>
+      <div style="background:#F3F7FB;border:1px solid #E3EDF5;border-radius:12px;padding:14px;text-align:center"><div id="vs-total" style="font-size:22px;font-weight:800;color:#2b6a9c">–</div><div style="font-size:12px;color:#8aa0b2">전체 누적</div></div>
+    </div>
+    <div id="vs-pages" style="margin-top:14px"></div>
+    <div id="vs-note" style="font-size:11px;color:#aaa;margin-top:8px">불러오는 중…</div>
+  </div>
+
   <div class="workspace">
   <div class="tabs">
     <button class="tb on" onclick="tab('inq',this)">📩 문의 <span class="bdn" id="inqN"></span></button>
@@ -594,7 +611,35 @@ function changeMyPassword(){
     else{m.style.color='#C0247E';m.textContent='변경 실패: '+((o.j&&o.j.error)||'다시 시도해 주세요');}
   }).catch(function(e){m.style.color='#C0247E';m.textContent='오류: '+e;});
 }
-async function init(){await supaLoad();loadInq();loadTst();updateN();}
+async function init(){await supaLoad();loadInq();loadTst();updateN();loadVisitStats();}
+function loadVisitStats(){
+  try{
+    var note=document.getElementById('vs-note'); if(note)note.textContent='불러오는 중…';
+    fetch(SUPA_URL+'/rest/v1/rpc/page_view_stats',{method:'POST',headers:SUPA_H,body:'{}'})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(!d){throw 0;}
+        function fmt(n){return (Number(n)||0).toLocaleString('ko-KR');}
+        var set=function(id,v){var el=document.getElementById(id);if(el)el.textContent=fmt(v);};
+        set('vs-today',d.today);set('vs-d7',d.d7);set('vs-d30',d.d30);set('vs-total',d.total);
+        var labelMap={'/':'홈','/consulting':'개인 컨설팅','/business':'기업·기관 교육','/academy/courses':'아카데미','/academy':'아카데미','/global':'Global','/global.html':'Global'};
+        var pages=d.pages||[];var max=1;pages.forEach(function(p){if(p.cnt>max)max=p.cnt;});
+        var html=pages.map(function(p){
+          var lab=labelMap[p.path]||p.path;
+          var w=Math.round(p.cnt/max*100);
+          return '<div style="display:flex;align-items:center;gap:10px;margin:6px 0">'
+            +'<div style="width:140px;font-size:12.5px;color:#445;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="'+p.path+'">'+lab+'</div>'
+            +'<div style="flex:1;background:#EEF3F7;border-radius:999px;height:14px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:#5a90b5;border-radius:999px"></div></div>'
+            +'<div style="width:50px;text-align:right;font-size:12.5px;font-weight:700;color:#345">'+fmt(p.cnt)+'</div></div>';
+        }).join('');
+        var pg=document.getElementById('vs-pages');
+        if(pg)pg.innerHTML = pages.length? html : '<div style="font-size:12px;color:#aaa">아직 방문 기록이 없습니다. 방문자가 생기면 자동으로 쌓입니다.</div>';
+        if(note)note.textContent='오늘 = 한국시간 기준 · 페이지 열람 자동 집계';
+      })
+      .catch(function(){ if(note)note.textContent='방문 통계를 불러오지 못했습니다. (새로고침을 눌러 보세요)'; });
+  }catch(e){}
+}
+
 async function loadStoredSession(){
   var saved='';try{saved=sessionStorage.getItem('pbsAdminPw')||'';}catch(e){}
   if(!saved)return false;

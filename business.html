@@ -553,5 +553,6 @@ document.getElementById('reqForm').addEventListener('submit',function(e){
   }).catch(function(){alert('전송에 실패했습니다. 잠시 후 다시 시도하시거나 1600-7218 / sugi2494@gmail.com으로 문의해 주세요.');btn.disabled=false;btn.textContent='교육·행사 견적 문의 보내기';});
 });
 </script>
+<script>/* 방문 집계 */(function(){try{var U="https://oqxlsnyuwtmjmbhgzjoz.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xeGxzbnl1d3Rtam1iaGd6am96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTc5NDksImV4cCI6MjA5MjMzMzk0OX0.C-PPch12eVru2xhuU80WPYdBj5CJb1Py8m1-OsaGZW8";fetch(U+"/rest/v1/rpc/track_page_view",{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_path:location.pathname}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>
