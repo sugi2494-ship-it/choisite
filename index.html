@@ -242,6 +242,10 @@ html[data-theme="light"] h1 em{background:none;color:var(--mag)}
 .marquee ul{display:flex;list-style:none}
 .marquee li{display:flex;align-items:center;font-size:clamp(17px,1.5vw,22px);font-weight:700;letter-spacing:-.01em;color:var(--ink-mute);opacity:.85;white-space:nowrap;padding:0 34px}
 .marquee li::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.6;margin-left:68px}
+.marquee.logos li{padding:0 32px}
+.marquee.logos li::after{display:none}
+.marquee.logos img{height:42px;width:auto;display:block;object-fit:contain;opacity:.96;transition:opacity .3s,transform .3s}
+.marquee.logos li:hover img{opacity:1;transform:translateY(-2px)}
 @keyframes flow{to{transform:translateX(-50%)}}
 
 /* ③ 4개의 문 */
@@ -502,6 +506,7 @@ html.intro-play .wrap > *:nth-child(4){transition-delay:.24s}html.intro-play .wr
   .scroll{display:none}
   .band{padding:34px 0 38px}
   .marquee li{padding:0 22px}.marquee li::after{margin-left:44px}
+  .marquee.logos img{height:30px}.marquee.logos li{padding:0 18px}
   .doors{padding:80px 0 110px}
   .doors-hd{display:block;padding:0 20px;margin-bottom:28px}
   .doors-hd p{margin-top:14px;font-size:14px}
@@ -1032,8 +1037,8 @@ html.cspop-on .bar{visibility:hidden}
 <!-- ② 신뢰 띠 -->
 <section class="band" aria-label="함께한 기업·기관·방송">
   <p><span data-t="bd.t">함께한 기업 · 기관 · 방송</span></p>
-  <div class="marquee"><ul><li>HD현대중공업</li><li>HD현대미포조선</li><li>현대자동차</li><li>기아</li><li>현대위아</li><li>삼성화재</li><li>DB손해보험</li><li>KT&amp;G</li><li>현대백화점</li><li>롯데백화점</li><li>한국볼보코리아</li></ul><ul aria-hidden="true"><li>HD현대중공업</li><li>HD현대미포조선</li><li>현대자동차</li><li>기아</li><li>현대위아</li><li>삼성화재</li><li>DB손해보험</li><li>KT&amp;G</li><li>현대백화점</li><li>롯데백화점</li><li>한국볼보코리아</li></ul></div>
-  <div class="marquee rev"><ul><li>한국중부발전</li><li>한국에너지공단</li><li>KOTRA</li><li>한국산업인력공단</li><li>노사발전재단</li><li>부산도시공사</li><li>UNIST</li><li>연세대학교</li><li>대구가톨릭대학교</li><li>KBS</li><li>UBC</li><li>K-Beauty Dubai</li><li>하노이 한류박람회</li></ul><ul aria-hidden="true"><li>한국중부발전</li><li>한국에너지공단</li><li>KOTRA</li><li>한국산업인력공단</li><li>노사발전재단</li><li>부산도시공사</li><li>UNIST</li><li>연세대학교</li><li>대구가톨릭대학교</li><li>KBS</li><li>UBC</li><li>K-Beauty Dubai</li><li>하노이 한류박람회</li></ul></div>
+  <div class="marquee logos"><ul><li><img src="/assets/home/logos/samsung.png" alt="삼성" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/hyundai.png" alt="현대자동차" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/kia.png" alt="기아" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/the-hyundai.png" alt="현대백화점" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/volvo.png" alt="볼보" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/hd-hhi.png" alt="HD현대중공업" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/hyundai-wia.png" alt="현대위아" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/db-insurance.png" alt="DB손해보험" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/ktg.png" alt="KT&G" loading="lazy" decoding="async"></li></ul><ul aria-hidden="true"><li><img src="/assets/home/logos/samsung.png" alt="삼성" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/hyundai.png" alt="현대자동차" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/kia.png" alt="기아" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/the-hyundai.png" alt="현대백화점" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/volvo.png" alt="볼보" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/hd-hhi.png" alt="HD현대중공업" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/hyundai-wia.png" alt="현대위아" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/db-insurance.png" alt="DB손해보험" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/ktg.png" alt="KT&G" loading="lazy" decoding="async"></li></ul></div>
+  <div class="marquee logos rev"><ul><li><img src="/assets/home/logos/korea-energy.png" alt="한국에너지공단" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/mois.png" alt="행정안전부" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/kai.png" alt="한국항공우주산업" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/knoc.png" alt="한국석유공사" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/nosa.png" alt="노사발전재단" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/woongjin.png" alt="웅진북클럽" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/inje-busanpaik.png" alt="인제대학교부산백병원" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/save-children.png" alt="세이브더칠드런" loading="lazy" decoding="async"></li></ul><ul aria-hidden="true"><li><img src="/assets/home/logos/korea-energy.png" alt="한국에너지공단" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/mois.png" alt="행정안전부" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/kai.png" alt="한국항공우주산업" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/knoc.png" alt="한국석유공사" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/nosa.png" alt="노사발전재단" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/woongjin.png" alt="웅진북클럽" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/inje-busanpaik.png" alt="인제대학교부산백병원" loading="lazy" decoding="async"></li><li><img src="/assets/home/logos/save-children.png" alt="세이브더칠드런" loading="lazy" decoding="async"></li></ul></div>
   <span class="count"><span data-t="bd.c">외 <b>220곳+</b> 기업·공공기관·대학</span></span>
 </section>
 
