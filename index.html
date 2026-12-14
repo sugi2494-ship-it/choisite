@@ -936,6 +936,10 @@ html[data-theme="light"] .hero .sub{color:var(--ink-mute)}
 .cspop-b small{display:block;font-size:14px;font-weight:600;opacity:.9;margin-top:4px}
 .cspop-b.mg{background:#E5007F}.cspop-b.mg:hover{background:#C2006A}
 .cspop-b.nv{background:#16233B}.cspop-b.nv:hover{background:#0d1626}
+.cspop-box .cspop-poster{display:flex;justify-content:center;overflow:visible;padding:0}
+.cspop-poster img{width:auto;height:auto;max-width:100%;max-height:min(50vh,500px);object-fit:contain;border-radius:14px;border:1px solid rgba(22,35,59,.1);cursor:zoom-in;vertical-align:top}
+.cspop-sub{display:block;text-align:center;font-size:14.5px;font-weight:700;color:#16233B;text-decoration:underline;text-underline-offset:3px;padding:6px 4px 4px}
+@media (max-height:700px){.cspop-poster img{max-height:37vh}}
 .cspop-today{display:block;margin:6px auto 0;border:0;background:none;color:rgba(22,35,59,.6);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
 .cslb{position:fixed;inset:0;z-index:9100;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center}
 .cslb[hidden]{display:none}
@@ -1442,23 +1446,16 @@ var T={"ko": {"n.1": "대표 소개", "n.2": "개인 컨설팅", "n.3": "기업�
 
 </script>
 
-<!-- 컬러강점 원데이 전문가 과정 팝업 (2026-11) -->
+<!-- 얼굴분석 이미지 스타일링 세미나 팝업 (2026-12 · 12/20 13:00 이후 자동 종료) -->
 <div id="csPop" class="cspop" role="dialog" aria-modal="true" aria-labelledby="csPopT" hidden>
  <div class="cspop-box">
   <button type="button" class="cspop-x" aria-label="닫기">×</button>
-  <p class="cspop-k">COLOR STRENGTH EXPERT</p>
-  <h2 id="csPopT">컬러강점 원데이 전문가 교육과정</h2>
-  <p class="cspop-s">교육비 495,000원 · 신청할 과정을 눌러 주세요</p>
-  <div id="csGift" class="cspop-gift">
-   <div class="cp-1">🎁 참가자 혜택 · 11/29(일) 밤 24시 마감</div>
-   <div class="cp-2"><span class="cp-ev">EVENT!</span><span class="cp-l">마감까지 남은 시간</span><span class="csCd">--:--:--</span></div>
-   <div class="cp-3">컬러강점 진단지 100장 <small>50만원 상당</small></div>
-   <div class="cp-3">+ 컬러카드 10세트 <small>10만원 상당</small></div>
-   <div class="cp-4">시간이 지나면 혜택이 사라집니다</div>
-  </div>
-  <div class="cspop-cn" title="카드뉴스 크게 보기"><img src="/assets/cardnews/csday-01.webp" alt="컬러강점 원데이 과정 카드뉴스 1" loading="lazy" data-i="0"><img src="/assets/cardnews/csday-02.webp" alt="컬러강점 원데이 과정 카드뉴스 2" loading="lazy" data-i="1"><img src="/assets/cardnews/csday-03.webp" alt="컬러강점 원데이 과정 카드뉴스 3" loading="lazy" data-i="2"><img src="/assets/cardnews/csday-04.webp" alt="컬러강점 원데이 과정 카드뉴스 4" loading="lazy" data-i="3"><img src="/assets/cardnews/csday-05.webp" alt="컬러강점 원데이 과정 카드뉴스 5" loading="lazy" data-i="4"></div>
-  <a class="cspop-b mg" href="/academy/courses/?apply=cs-1220">12.20(일) 서울 원데이<small><span class="csGiftTag">참가자 혜택 적용 과정</span><span class="csNoGift" style="display:none">서울 과정</span></small></a>
-  <a class="cspop-b nv" href="/academy/courses/?apply=cs-ulsan">2027. 1.9(토) 울산 원데이<small>1월 과정</small></a>
+  <p class="cspop-k">FACE &amp; IMAGE STYLING</p>
+  <h2 id="csPopT">얼굴분석 이미지 스타일링 세미나</h2>
+  <p class="cspop-s">12.20(일) 10:00–13:00 · 서울 · 선착순 6명</p>
+  <div class="cspop-cn cspop-poster" title="포스터 크게 보기"><img src="/assets/cardnews/facesem-01.webp" alt="얼굴분석 이미지 스타일링 세미나 포스터 · 2026.12.20(일) 서울" width="900" height="1125" data-i="0"></div>
+  <a class="cspop-b mg" href="https://docs.google.com/forms/d/e/1FAIpQLScfN92bcYDuixuSmnN5pEaUsi-7qkA1QifXwlAuEK85MbWIMA/viewform" target="_blank" rel="noopener">세미나 신청하기 →<small>12.20(일) 서울 · 참가비 295,000원</small></a>
+  <a class="cspop-sub" href="/academy/courses/?apply=cs-ulsan">컬러강점 원데이 · 1.9(토) 울산 과정 보기 →</a>
   <button type="button" class="cspop-today">오늘 하루 보지 않기</button>
  </div>
 </div>
@@ -1473,7 +1470,7 @@ function tick(){var left=END-Date.now(),g=document.getElementById('csGift');
  var h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
  pop.querySelectorAll('.csCd').forEach(function(e){e.textContent=pad(h)+'시간 '+pad(m)+'분 '+pad(s)+'초'})}
 var t=setInterval(tick,1000);tick();
-var KEY='pbs-cspop-hide';
+var KEY='pbs-cspop-hide-face1220';
 function hidden(){try{return localStorage.getItem(KEY)===new Date().toDateString()}catch(e){return false}}
 function close(){pop.hidden=true;document.documentElement.classList.remove('cspop-on')}
 pop.querySelector('.cspop-x').onclick=close;
@@ -1488,8 +1485,11 @@ lb.querySelector('.cslb-x').onclick=function(){lb.hidden=true};
 lb.querySelector('.cslb-p').onclick=function(){show(cur-1)};
 lb.querySelector('.cslb-n').onclick=function(){show(cur+1)};
 lb.addEventListener('click',function(e){if(e.target===lb)lb.hidden=true});
+if(srcs.length<2){lb.querySelector('.cslb-p').hidden=true;lb.querySelector('.cslb-n').hidden=true}
+li.onclick=function(){lb.hidden=true};
 if(document.documentElement.lang&&document.documentElement.lang!=='ko')return;
 if(hidden())return;
+if(Date.now()>new Date('2026-12-20T13:00:00+09:00').getTime())return;
 function markSeen(){try{localStorage.setItem(KEY,new Date().toDateString())}catch(e){}}
 function open(){if(hidden())return;if(document.documentElement.classList.contains('intro-on')){return setTimeout(open,500)}pop.hidden=false;document.documentElement.classList.add('cspop-on');markSeen();
  var onScroll=function(){close();window.removeEventListener('scroll',onScroll)};
