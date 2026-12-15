@@ -414,37 +414,56 @@ button.copy.ok{background:#1E7B3C;color:#fff}
 <label class="chk"><input type="checkbox" id="d3"> 해 봤어요</label>
 </article>
 
-<article class="pcard"><header><div class="num">4</div><div><h3>시설이용자 통계 프로그램</h3><div class="meta">수기 대장 대체 · 20분, 다음 시간에 이어서</div></div></header>
+<article class="pcard"><header><div class="num">4</div><div><h3>시설이용자 통계 프로그램</h3><div class="meta">우리 양식 그대로 · 1단계 이해 확인 → 2단계 만들기 → 3단계 고치기</div></div></header>
 <div class="f3">
-<div><span class="h"><em>1</em>복사</span><button class="copy" data-for="p4" type="button">프롬프트 복사</button></div>
-<div><span class="h"><em>2</em>붙여넣기</span><div class="chat"><span class="u">수기 대장을 대신할…</span><div class="ib"><span>[학교 목록] 고치기</span><span>↑</span></div></div></div>
+<div><span class="h"><em>1</em>복사</span><button class="copy" data-for="p4a" type="button">1단계 프롬프트 복사</button></div>
+<div><span class="h"><em>2</em>붙여넣기 + 양식 첨부</span><div class="chat"><span class="u">📎 이용대장.zip · 통계.hwp</span><div class="ib"><span>먼저 이해했는지 확인</span><span>↑</span></div></div></div>
 <div><span class="h"><em>3</em>위 체험판 같은 화면이 생겨요</span><div class="res"><div class="kmini"><span>남</span><span>여</span><span>초</span><span>중</span></div><div style="text-align:center;margin-top:6px"><a href="#try">체험판 다시 보기 ↑</a></div></div></div>
 </div>
-<pre class="prompt" id="p4">청소년센터 입구에서 수기로 적던 시설 이용 대장을 대신할 프로그램을 만들어줘. 파일 하나(HTML)로 만들고, 입구에 둔 컴퓨터나 태블릿의 크롬에서 열어 쓸 거야.
+<div class="p4s">
+<div class="p4h"><span class="p4n">1단계</span><b>먼저 우리 양식을 이해했는지 확인</b><small>대장 양식 zip과 통계 양식 한글 파일을 함께 첨부하고 보내요.</small></div>
+<button class="copy" data-for="p4a" type="button">1단계 프롬프트 복사</button>
+<pre class="prompt" id="p4a">우리 청소년센터는 공간마다 종이 이용대장을 쓰고,
+한 달에 한 번 그걸 엑셀로 옮겨서 시설이용 통계를 만들어.
+첨부한 파일 두 가지를 먼저 읽어 줘.
+1) 공간별 이용대장 양식 (zip 안에 공간마다 한글 파일)
+2) 지금 쓰는 월간 시설이용 통계 양식 (한글 파일)
 
-1. 청소년이 누르는 화면
-- 큰 버튼을 차례로 눌러 10초 안에 끝나게 한다.
-- 고르는 순서: 성별 → 학교급(초·중·고·기타) → 학교(목록에서 선택, 없으면 직접 입력) → 오늘 이용할 공간이나 활동(여러 개 선택)
-- 학교 목록: [학교 이름을 쉼표로 적기]
-- 공간·활동 목록: [예: 북카페, 보드게임, 댄스연습실, 노래방, 탁구, 자유공간]
-- 이용 시각은 누른 순간의 날짜와 시간으로 자동 기록한다.
-- 이름, 전화번호 같은 개인정보는 받지 않는다.
-- 마지막에 "입장 완료" 화면을 3초 보여 주고 처음으로 돌아간다.
+아직 만들지 말고, 아래만 정리해서 알려줘.
+- 공간 목록과 공간마다 적는 칸
+- 통계 표의 줄과 칸 구성 (자율/프로그램/합계, 교급·성별)
+- 대장의 어떤 칸이 통계의 어떤 숫자가 되는지
+- 이해가 안 되거나 양식끼리 안 맞는 부분 (질문으로)</pre>
+</div>
+<div class="p4s">
+<div class="p4h"><span class="p4n">2단계</span><b>확인이 끝나면 만들기</b><small>AI의 정리가 맞으면 이어서 보내요. 틀린 곳이 있으면 먼저 바로잡아요.</small></div>
+<button class="copy" data-for="p4b" type="button">2단계 프롬프트 복사</button>
+<pre class="prompt" id="p4b">좋아. 이제 이걸 웹페이지 하나(HTML 파일)로 만들어줘.
+- 입구 화면: 이용자가 공간 → 자율/프로그램 → 대표자 이름 → 교급·성별 인원 → 안전수칙 확인 순서로 버튼을 누르면 기록
+- 관리자 화면(비밀번호): 기간·공간별 통계, 기록 수정·삭제
+- 월간 통계: 우리 통계 양식과 같은 표 3장(자율·프로그램·합계)에 전월 대비와 올해 누계를 더해서 보여주고, 엑셀(CSV)로 받기
+- 일일 이용대장을 종이 양식 모양으로 인쇄
+- 기록은 이 컴퓨터 브라우저에 저장, 백업 파일 저장·불러오기
+- 화면 글은 한국어, 버튼은 크게
+만든 다음 예시 기록을 넣어서 통계가 맞게 나오는지 직접 확인하고 알려줘.</pre>
+</div>
+<div class="p4s">
+<div class="p4h"><span class="p4n">3단계</span><b>고칠 때는 한 번에 하나씩</b><small>아래 예시처럼 바꿀 점 하나만 말해요.</small></div>
+<div class="p4c"><div><button class="copy" data-for="p4c1" type="button">Mani온나 나눠 세기</button><pre class="prompt" id="p4c1">통계 표에서 Mani온나를 벙커룸·북카페·cafe·쉼·보드게임으로 나눠 줘.</pre></div><div><button class="copy" data-for="p4c2" type="button">전월 비교 문장</button><pre class="prompt" id="p4c2">월간 통계 맨 위에 지난달보다 몇 명 늘었는지, 가장 많이 늘어난 공간이 어디인지 문장으로 써 줘.</pre></div><div><button class="copy" data-for="p4c3" type="button">안 될 때</button><pre class="prompt" id="p4c3">[프로그램명] 칸에 글자가 안 써져. 원인을 찾아서 고쳐 줘.</pre></div></div>
+</div>
+<div class="say" style="margin-top:12px;background:#FDE8F2;border-left:4px solid #E5007D;padding:10px 14px"><b>수업 포인트</b> AI에게 바로 만들라고 하지 말고, 먼저 우리 양식을 이해했는지 물어본다.</div>
+<style>
+.p4s{margin-top:14px;border:1px solid #111;padding:14px;display:flex;flex-direction:column;gap:10px}
+.p4h{display:flex;flex-direction:column;gap:2px}
+.p4h small{color:#6E6E6E;font-size:.88rem}
+.p4n{color:#E5007D;font-weight:800;font-size:.8rem;letter-spacing:.08em}
+.p4s button.copy{max-width:280px}
+.p4c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.p4c>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.p4c .prompt{margin:0;max-height:none;font-size:.88rem}
+@media (max-width:640px){.p4c{grid-template-columns:1fr}}
+</style>
 
-2. 관리자 화면 (비밀번호 [숫자 4자리]를 넣어야 열림)
-- 오늘, 이번 주, 이번 달, 기간 직접 선택
-- 총 이용 인원, 성별, 학교급별, 학교별, 공간·활동별, 요일별, 시간대별 표와 그래프
-- 기록 전체와 통계 표를 각각 엑셀에서 열리는 CSV 파일로 내려받는 버튼(한글이 깨지지 않게)
-- 잘못 들어간 기록을 한 줄씩 지우는 기능
-- 월간 이용 현황 보고서 화면(인쇄하기 좋게 A4 한 장)
-- 전체 기록을 백업 파일로 저장하고 다시 불러오는 버튼
-
-3. 규칙
-- 기록은 이 컴퓨터의 브라우저에 저장하고, 창을 닫았다 열어도 남아 있어야 한다.
-- 화면 글은 모두 한국어, 초등학생도 누를 수 있게 버튼을 크게 한다.
-- 예시 기록 30건을 넣어 통계 화면을 미리 볼 수 있게 하고, 예시 지우기 버튼을 둔다.
-
-만든 다음, 실제로 쓰기 전에 내가 확인해야 할 점을 알려줘.</pre>
 <ul class="tip"><li><strong>먼저 <a href="/강의/시설이용기록.html" target="_blank" rel="noopener">완성본</a>을 눌러 보고</strong>, 우리 센터에 맞게 바꿀 점을 Claude에게 말하면 더 빠릅니다.</li><li>결과 화면을 파일로 내려받아 입구 컴퓨터 바탕화면에 두고 크롬으로 엽니다. 엑셀 내려받기는 이렇게 열었을 때 작동합니다.</li><li>기록은 그 컴퓨터 한 대에만 쌓입니다. 주 1회 백업 버튼으로 저장해 둡니다.</li></ul>
 <label class="chk"><input type="checkbox" id="d4"> 해 봤어요</label>
 </article>
