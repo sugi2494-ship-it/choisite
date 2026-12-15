@@ -185,6 +185,7 @@ td button.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .paper .sign div{border:1px solid var(--ink);width:78px;text-align:center;font-size:.8rem}
 .paper .sign div span{display:block;border-bottom:1px solid var(--ink);padding:2px}
 .paper .sign div i{display:block;height:44px}
+.paper .tiles .tile b{font-size:1.6rem}
 .paper .rl{font-size:.8rem;border:1px solid #999;padding:6px 10px;margin-bottom:10px;line-height:1.6}
 @media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;left:0;top:0;width:100%;border:0;padding:0}@page{size:A4;margin:12mm}}
 </style>
@@ -198,9 +199,12 @@ td button.on{background:var(--ok);border-color:var(--ok);color:#fff}
 <label class="hint hide" style="color:var(--ink);font-weight:700" id="rDayL">날짜 <input type="date" id="rDay"></label>
 <select id="rRoom" class="hide" aria-label="대장 출력할 공간"></select>
 <button class="btn p" type="button" id="printBtn">인쇄 / PDF 저장</button>
+<button class="btn" type="button" id="dlRep">월간 통계 엑셀(CSV)</button>
+<button class="btn" type="button" id="cpRep">월간 통계 복사</button>
 </div>
 <div class="paper" id="paper"></div>
-<p class="hint">인쇄 창에서 '대상: PDF로 저장'을 고르면 PDF 파일이 됩니다.</p>
+<div class="msg dlmsg" role="status"></div>
+<p class="hint">인쇄 창에서 '대상: PDF로 저장'을 고르면 PDF 파일이 됩니다. 엑셀·복사는 월간 이용 현황 화면에서 씁니다.</p>
 </section>
 
 <style>
@@ -226,7 +230,7 @@ td button.on{background:var(--ok);border-color:var(--ok);color:#fff}
 <button class="btn p" type="button" id="getApp">이 프로그램 파일 받기</button>
 <button class="btn" type="button" id="backup">백업 파일 저장</button>
 <label class="btn" style="display:inline-flex;align-items:center;gap:6px">백업 불러오기<input type="file" id="restore" accept=".json,application/json" class="hide"></label>
-<button class="btn" type="button" id="addSample">예시 기록 30건 넣기</button>
+<button class="btn" type="button" id="addSample">예시 기록 60건 넣기</button>
 <button class="btn" type="button" id="delSample">예시 기록 지우기</button>
 <button class="btn" type="button" id="wipe" style="border-color:var(--bad);color:var(--bad)">모든 기록 지우기</button>
 </div>
@@ -294,11 +298,12 @@ var ROOMS=[
  {f:'4층',n:'YOUTH 아지트',kind:'basic',t:['자율'],note:'대표 1명이 작성해요. 하루에 30분 이용할 수 있어요.',rules:['음식물 섭취는 안됩니다.'].concat(R4)},
  {f:'4층',n:'어울림나래',kind:'multi',t:['자율','프로그램'],rules:MULTI_RULES},
  {f:'5층',n:'뚝딱나래(목공실)',kind:'multi',t:['자율','프로그램'],rules:MULTI_RULES},
- {f:'5층',n:'상상나래(메이커스페이스)',kind:'multi',t:['자율','프로그램'],rules:MULTI_RULES}
+ {f:'5층',n:'상상나래(메이커스페이스)',kind:'multi',t:['자율','프로그램'],rules:MULTI_RULES},
+ {f:'기타',n:'힐링루프',kind:'basic',t:['자율','프로그램'],rules:['음식물 섭취는 안됩니다.'].concat(R4)}
 ];
 (function(){
 var KEY='facility-log-v2',SKEY='facility-settings-v2';
-var G=['남','여'],LV=['초','중','고','대','성인'],LVN={초:'초등',중:'중등',고:'고등',대:'대학',성인:'성인'},DAYS=['일','월','화','수','목','금','토'];
+var G=['남','여'],LV=['초','중','고','대','성인'],LVN={초:'초등',중:'중등',고:'고등',대:'대학',성인:'일반'},DAYS=['일','월','화','수','목','금','토'];
 var CK=[];G.forEach(function(g){LV.forEach(function(l){CK.push(g+l);});});
 var DEF={name:'남목청소년센터',pw:'0000',fix:'',tel:'1'};
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d;}catch(e){return d;}}
@@ -521,21 +526,67 @@ function setRM(m){RM=m;$('rmMonth').setAttribute('aria-pressed',m==='month');$('
   $('rMonthL').classList.toggle('hide',m!=='month');$('rDayL').classList.toggle('hide',m!=='day');$('rRoom').classList.toggle('hide',m!=='day');report();}
 $('rmMonth').addEventListener('click',function(){setRM('month');});$('rmDay').addEventListener('click',function(){setRM('day');});
 ['rMonth','rDay','rRoom'].forEach(function(i){$(i).addEventListener('change',report);});
+$('dlRep').addEventListener('click',function(){if(RM!=='month')setRM('month');download(S.name+'_'+$('rMonth').value+'_시설이용통계.csv',csv(repTable()));});
+$('cpRep').addEventListener('click',function(){if(RM!=='month')setRM('month');copy(this,tsv(repTable()));});
 $('printBtn').addEventListener('click',function(){try{window.print();}catch(e){}});
 var SIGN='<div class="sign"><div><span>담당</span><i></i></div><div><span>팀장</span><i></i></div><div><span>센터장</span><i></i></div></div>';
+function prevMonth(m){var y=+m.slice(0,4),mo=+m.slice(5,7)-1;if(mo<1){mo=12;y--;}return y+'-'+pad(mo);}
+function mRows(list){var out=[];ROOMS.forEach(function(r){var l=list.filter(function(x){return x.room===r.n;});
+  if(r.kind==='space')r.spaces.forEach(function(sp){out.push({lab:r.n+' · '+sp,key:r.n+'|'+sp,m:matrix(l.filter(function(x){return (x.sp||[]).indexOf(sp)>-1;}))});});
+  else out.push({lab:r.n,key:r.n,m:matrix(l)});});return out;}
+function mSum(m){var s=0;CK.forEach(function(k){s+=m[k];});return s;}
+function gSum(m,g){return LV.reduce(function(s,l){return s+m[g+l];},0);}
+function nf(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function diff(a,b){var d=a-b;if(!b)return a?'<span style="color:var(--ok)">새로</span>':'-';var p=Math.round(d/b*1000)/10;return '<span style="color:'+(d>0?'var(--ok)':d<0?'var(--bad)':'var(--sub)')+'">'+(d>0?'▲':d<0?'▼':'')+nf(Math.abs(d))+' ('+(d>0?'+':'')+p+'%)</span>';}
+function mTable(title,cur,prev,ytd,cmp){
+  var rc=mRows(cur),rp=mRows(prev),ry=mRows(ytd),tot={},tp=0,ty=0;CK.forEach(function(k){tot[k]=0;});
+  var h='<h3>'+title+'</h3><div style="overflow-x:auto"><table class="mt"><tr><th rowspan="2">공간</th>'+LV.map(function(l){return '<th colspan="2">'+LVN[l]+'</th>';}).join('')+'<th colspan="2">계</th><th rowspan="2">총합계</th>'+(cmp?'<th rowspan="2">전월</th><th rowspan="2">전월 대비</th><th rowspan="2">올해 누계</th>':'')+'</tr><tr>'+LV.map(function(){return '<th>남</th><th>여</th>';}).join('')+'<th>남</th><th>여</th></tr>';
+  rc.forEach(function(r,i){var s=mSum(r.m),p=mSum(rp[i].m),y=mSum(ry[i].m);CK.forEach(function(k){tot[k]+=r.m[k];});tp+=p;ty+=y;
+    h+='<tr><td>'+esc(r.lab)+'</td>'+LV.map(function(l){return '<td>'+nf(r.m['남'+l])+'</td><td>'+nf(r.m['여'+l])+'</td>';}).join('')+'<td>'+nf(gSum(r.m,'남'))+'</td><td>'+nf(gSum(r.m,'여'))+'</td><td><b>'+nf(s)+'</b></td>'+(cmp?'<td>'+nf(p)+'</td><td>'+diff(s,p)+'</td><td>'+nf(y)+'</td>':'')+'</tr>';});
+  var T=mSum(tot);
+  h+='<tr class="sum"><td>총계</td>'+LV.map(function(l){return '<td>'+nf(tot['남'+l])+'</td><td>'+nf(tot['여'+l])+'</td>';}).join('')+'<td>'+nf(gSum(tot,'남'))+'</td><td>'+nf(gSum(tot,'여'))+'</td><td>'+nf(T)+'</td>'+(cmp?'<td>'+nf(tp)+'</td><td>'+diff(T,tp)+'</td><td>'+nf(ty)+'</td>':'')+'</tr></table></div>';
+  return {html:h,rows:rc,tot:tot,T:T,tp:tp,ty:ty,rp:rp,ry:ry};}
+function youthAdult(list){var o={};['프로그램','자율'].forEach(function(t){var m=matrix(list.filter(function(x){return x.type===t;}));
+  o[t]={y:{남:['초','중','고','대'].reduce(function(s,l){return s+m['남'+l];},0),여:['초','중','고','대'].reduce(function(s,l){return s+m['여'+l];},0)},a:{남:m['남성인'],여:m['여성인']}};});return o;}
+var LASTREP=null;
 function report(){if(RM==='day')return dayLog();
-  var m=$('rMonth').value,list=R.filter(function(x){return x.ts.slice(0,7)===m;}),st=stats(list),n=0;list.forEach(function(x){n+=ppl(x);});
-  var days={};list.forEach(function(x){days[x.ts.slice(0,10)]=1;});var dn=Object.keys(days).length;
-  var top=st.room.slice().sort(function(a,b){return b[1]-a[1];})[0],ex=list.some(function(x){return x.ex;}),ml=m.replace('-','년 ')+'월';
-  var rt='<table class="mt"><tr><th>층</th><th>공간</th>'+CK.map(function(k){return '<th>'+k.slice(0,1)+'<br>'+LVN[k.slice(1)]+'</th>';}).join('')+'<th>합계</th><th>건수</th></tr>'+
-    ROOMS.map(function(r){var l=list.filter(function(x){return x.room===r.n;}),mm=matrix(l),s=0;CK.forEach(function(k){s+=mm[k];});
-      return '<tr><td>'+esc(r.f)+'</td><td>'+esc(r.n)+'</td>'+CK.map(function(k){return '<td>'+mm[k]+'</td>';}).join('')+'<td><b>'+s+'</b></td><td>'+l.length+'</td></tr>';}).join('')+
-    '<tr class="sum"><td></td><td>합계</td>'+CK.map(function(k){return '<td>'+st.mx[k]+'</td>';}).join('')+'<td>'+n+'</td><td>'+list.length+'</td></tr></table>';
-  $('paper').innerHTML='<h1>'+esc(S.name)+' 시설 이용 현황</h1><div class="meta"><span>대상 기간: '+ml+'</span><span>작성일: '+ymd(new Date())+'</span></div>'+
+  var m=$('rMonth').value,ml=m.replace('-','년 ')+'월',pm=prevMonth(m),yr=m.slice(0,4);
+  var cur=R.filter(function(x){return x.ts.slice(0,7)===m;}),prev=R.filter(function(x){return x.ts.slice(0,7)===pm;}),ytd=R.filter(function(x){return x.ts.slice(0,4)===yr&&x.ts.slice(0,7)<=m;});
+  var by=function(l,t){return l.filter(function(x){return x.type===t;});};
+  var A=mTable('1. 시설이용 통계 (자율 + 프로그램)',cur,prev,ytd,true),B=mTable('3. 자율 시설이용 통계',by(cur,'자율'),by(prev,'자율'),by(ytd,'자율'),false),C=mTable('4. 프로그램 시설이용 통계',by(cur,'프로그램'),by(prev,'프로그램'),by(ytd,'프로그램'),false);
+  var real=0;cur.forEach(function(x){real+=ppl(x);});var realP=0;prev.forEach(function(x){realP+=ppl(x);});
+  var ya=youthAdult(cur),Y=function(t,w,g){return ya[t][w][g];};
+  var ex=cur.some(function(x){return x.ex;});
+  /* 자동 분석 */
+  var ch=A.rows.map(function(r,i){return {lab:r.lab,c:mSum(r.m),p:mSum(A.rp[i].m)};});
+  var up=ch.filter(function(x){return x.c>x.p;}).sort(function(a,b){return (b.c-b.p)-(a.c-a.p);})[0],dn=ch.filter(function(x){return x.c<x.p;}).sort(function(a,b){return (a.c-a.p)-(b.c-b.p);})[0];
+  var top=ch.slice().sort(function(a,b){return b.c-a.c;})[0],zero=ROOMS.filter(function(r){return !cur.some(function(x){return x.room===r.n;});}).map(function(r){return r.n;});
+  var yT=Y('자율','y','남')+Y('자율','y','여')+Y('프로그램','y','남')+Y('프로그램','y','여');
+  var lines=[];
+  if(real){lines.push(ml+' 시설 이용 인원은 '+nf(real)+'명('+cur.length+'건)'+(realP?'으로 전월 '+nf(realP)+'명보다 '+(real>=realP?nf(real-realP)+'명 늘었다.':nf(realP-real)+'명 줄었다.'):'이다.'));
+    lines.push('청소년 이용자가 '+nf(yT)+'명으로 전체의 '+Math.round(yT/real*1000)/10+'%를 차지했다.');
+    if(top)lines.push('가장 많이 이용한 공간은 '+top.lab+'('+nf(top.c)+'명)이다.');
+    if(up)lines.push('전월보다 가장 많이 늘어난 공간은 '+up.lab+'(+'+nf(up.c-up.p)+'명)'+(dn?', 가장 많이 줄어든 공간은 '+dn.lab+'(−'+nf(dn.p-dn.c)+'명)이다.':'이다.'));
+    if(zero.length)lines.push('이번 달 이용 기록이 없는 공간: '+zero.join(', ')+'. 운영 계획이나 홍보 점검이 필요하다.');}
+  /* 날짜별 추이 */
+  var dd={};cur.forEach(function(x){var k=+x.ts.slice(8,10);dd[k]=(dd[k]||0)+ppl(x);});var last=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),dmax=Math.max.apply(null,Object.keys(dd).map(function(k){return dd[k];}).concat([1]));
+  var spark='<div style="display:flex;align-items:flex-end;gap:2px;height:70px;border-bottom:1px solid #999">';for(var i=1;i<=last;i++){spark+='<div title="'+i+'일 '+(dd[i]||0)+'명" style="flex:1;background:'+(dd[i]?'var(--pink)':'var(--line)')+';height:'+Math.max(2,(dd[i]||0)/dmax*100)+'%"></div>';}spark+='</div><div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--sub)"><span>1일</span><span>'+Math.ceil(last/2)+'일</span><span>'+last+'일</span></div>';
+  var yaTbl='<table class="mt"><tr><th rowspan="2">기준</th><th colspan="6">청소년 이용자수 (초·중·고·대)</th><th colspan="6">일반 이용자수</th></tr><tr><th>프로그램 소계</th><th>남</th><th>여</th><th>자율 소계</th><th>남</th><th>여</th><th>프로그램 소계</th><th>남</th><th>여</th><th>자율 소계</th><th>남</th><th>여</th></tr><tr><td>'+ml+'</td>'+
+    [['프로그램','y'],['자율','y'],['프로그램','a'],['자율','a']].map(function(p){var mm=Y(p[0],p[1],'남'),ff=Y(p[0],p[1],'여');return '<td><b>'+nf(mm+ff)+'</b></td><td>'+nf(mm)+'</td><td>'+nf(ff)+'</td>';}).join('')+'</tr></table>';
+  $('paper').innerHTML='<h1>'+esc(S.name)+' '+ml+' 시설이용 통계</h1><div class="meta"><span>단위: 명 · 전월 '+pm.replace('-','년 ')+'월 비교</span><span>작성일: '+ymd(new Date())+'</span></div>'+
   (ex?'<p style="color:var(--bad);font-weight:700;font-size:.9rem">※ 예시 기록이 포함되어 있습니다. 실제 보고 전 설정에서 예시 기록을 지우세요.</p>':'')+
-  '<h3>1. 개요</h3><table class="mt"><tr><th>이용 인원(연인원)</th><th>이용 건수</th><th>자율 이용 인원</th><th>프로그램 이용 인원</th><th>운영일(기록 있는 날)</th></tr><tr><td>'+n+'명</td><td>'+list.length+'건</td><td>'+(st.ty['자율']||0)+'명</td><td>'+(st.ty['프로그램']||0)+'명</td><td>'+dn+'일</td></tr></table>'+
-  '<h3>2. 교급·성별 이용 인원</h3>'+mxTable(st.mx)+'<h3>3. 공간별 이용 인원</h3><div style="overflow-x:auto">'+rt+'</div>'+
-  '<h3>4. 종합</h3><p class="sum">'+(n?ml+' 시설 이용 인원은 총 '+n+'명('+list.length+'건)이며, '+(top?top[0]+' 이용이 '+top[1]+'명으로 가장 많았다.':''):'이 달에는 기록이 없습니다.')+'</p>'+SIGN;}
+  '<div class="tiles" style="margin-bottom:6px"><div class="tile"><span>이번 달 이용 인원</span><b>'+nf(real)+'</b><small>'+cur.length+'건</small></div><div class="tile"><span>전월 대비</span><b style="font-size:1.3rem">'+diff(real,realP)+'</b><small>전월 '+nf(realP)+'명</small></div><div class="tile"><span>올해 누계</span><b>'+nf((function(){var t=0;ytd.forEach(function(x){t+=ppl(x);});return t;})())+'</b><small>'+yr+'년 1월~'+ +m.slice(5,7)+'월</small></div><div class="tile"><span>청소년 비율</span><b>'+(real?Math.round(yT/real*100):0)+'%</b><small>초·중·고·대</small></div></div>'+
+  '<h3>한눈에 보기</h3><p class="sum" style="margin-top:0">'+(lines.length?lines.join(' '):'이 달에는 기록이 없습니다.')+'</p>'+
+  A.html+'<p class="hint">※ Mani온나는 사용공간(벙커룸·북카페·cafe·쉼·보드게임)마다 따로 세어, 총계가 실제 이용 인원('+nf(real)+'명)보다 많을 수 있습니다.</p>'+
+  '<h3>2. 이용자수 현황</h3><div style="overflow-x:auto">'+yaTbl+'</div><h3>날짜별 이용 인원</h3>'+spark+B.html+C.html+SIGN;
+  LASTREP={m:ml,A:A,B:B,C:C,ya:ya};}
+function repTable(){if(!LASTREP)return [];var IK=[];LV.forEach(function(l){IK.push('남'+l,'여'+l);});var o=[],hd=function(t,c){o.push([t]);o.push(['공간'].concat(IK.map(function(k){return LVN[k.slice(1)]+'_'+k.slice(0,1);}),['남계','여계','총합계'],c?['전월','올해누계']:[]));};
+  [['시설이용 통계(합계)',LASTREP.A,1],['자율 시설이용 통계',LASTREP.B,0],['프로그램 시설이용 통계',LASTREP.C,0]].forEach(function(t){hd(LASTREP.m+' '+t[0],t[2]);var X=t[1];
+    X.rows.forEach(function(r,i){var row=[r.lab].concat(IK.map(function(k){return r.m[k];}),[gSum(r.m,'남'),gSum(r.m,'여'),mSum(r.m)]);if(t[2])row=row.concat([mSum(X.rp[i].m),mSum(X.ry[i].m)]);o.push(row);});
+    var tr=['총계'].concat(IK.map(function(k){return X.tot[k];}),[gSum(X.tot,'남'),gSum(X.tot,'여'),X.T]);if(t[2])tr=tr.concat([X.tp,X.ty]);o.push(tr);o.push([]);});
+  var ya=LASTREP.ya;o.push(['이용자수 현황','구분','소계','남','여']);
+  [['청소년','y'],['일반','a']].forEach(function(w){['프로그램','자율'].forEach(function(t){var mm=ya[t][w[1]]['남'],ff=ya[t][w[1]]['여'];o.push([w[0],t+'이용',mm+ff,mm,ff]);});});
+  return o;}
 function dayLog(){var d=$('rDay').value,rn=$('rRoom').value,r=room(rn),list=R.filter(function(x){return x.ts.slice(0,10)===d&&x.room===rn;}).sort(function(a,b){return a.ts<b.ts?-1:1;});
   var dw=d?DAYS[new Date(d+'T00:00').getDay()]:'',mul=r.kind==='multi';
   var th='<tr><th>순번</th><th>시작</th><th>구분</th><th>대표자·프로그램명</th><th>인원</th>'+CK.map(function(k){return '<th>'+k.slice(0,1)+'<br>'+LVN[k.slice(1)]+'</th>';}).join('')+(r.kind!=='basic'&&r.kind!=='club'?'<th>'+(r.kind==='space'?'사용공간':r.kind==='pc'?'컴퓨터':r.kind==='chip'?'칩':'이용목적')+'</th>':'')+'<th>안전수칙</th>'+(mul?'<th>정리</th><th>인사</th>':'')+'</tr>';
@@ -563,13 +614,13 @@ $('restore').addEventListener('change',function(e){var f=e.target.files[0];if(!f
   msg('백업에서 기록 '+add.length+'건을 불러왔어요.');refresh();}catch(err){msg('백업 파일을 읽지 못했어요. 이 프로그램에서 저장한 .json 파일인지 확인해 주세요.',true);}};rd.readAsText(f);e.target.value='';});
 $('addSample').addEventListener('click',function(){var seed=11,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280;},pick=function(a){return a[Math.floor(rnd()*a.length)];};
   var names=['김○○','이○○','박○○','최○○','정○○'],progs=['방과후 댄스','밴드 동아리','목공 체험','메이커 교실'];
-  for(var i=0;i<30;i++){var d=new Date();d.setDate(d.getDate()-Math.floor(rnd()*12));d.setHours(13+Math.floor(rnd()*7),pick([0,10,20,30,40,50]));
+  for(var i=0;i<60;i++){var d=new Date();d.setDate(d.getDate()-Math.floor(rnd()*40));d.setHours(13+Math.floor(rnd()*7),pick([0,10,20,30,40,50]));
     var r=pick(ROOMS),ty=pick(r.t),c=blank(),lv=pick(['초','중','중','고']),g=pick(G),k=1+Math.floor(rnd()*(r.kind==='pc'?1:5));
     c[g+lv]=k;if(rnd()>.5){c[(g==='남'?'여':'남')+lv]=1+Math.floor(rnd()*3);}
     R.push({id:'ex'+Date.now()+i,ts:ymd(d)+' '+hm(d),room:r.n,type:ty,who:ty==='프로그램'?pick(progs):pick(names),c:c,
       sp:r.kind==='space'?[pick(r.spaces)]:[],pc:r.kind==='pc'?pick(r.pcs):'',chip:r.kind==='chip'?1+Math.floor(rnd()*4):0,
       purpose:r.kind==='multi'&&ty==='자율'?pick(['동아리 연습','모둠 과제','자율 연습']):'',tel:'',safe:1,tidy:rnd()>.4?1:0,greet:rnd()>.4?1:0,ex:1});}
-  save(KEY,R);msg('예시 기록 30건을 넣었어요. 통계 탭에서 확인하세요.');refresh();});
+  save(KEY,R);msg('예시 기록 60건(이번 달·지난달)을 넣었어요. 통계 탭에서 확인하세요.');refresh();});
 $('delSample').addEventListener('click',function(){var b=R.length;R=R.filter(function(x){return !x.ex;});save(KEY,R);msg('예시 기록 '+(b-R.length)+'건을 지웠어요.');refresh();});
 $('wipe').addEventListener('click',function(){var b=this;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='한 번 더 누르면 모두 지워져요';setTimeout(function(){b.dataset.arm='';b.textContent='모든 기록 지우기';},4000);return;}
   R=[];save(KEY,R);b.dataset.arm='';b.textContent='모든 기록 지우기';msg('모든 기록을 지웠어요.');refresh();});
