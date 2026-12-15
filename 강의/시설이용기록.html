@@ -143,7 +143,7 @@ td button.on{background:var(--ok);border-color:var(--ok);color:#fff}
 <div class="tile"><span>가장 많이 쓴 공간</span><b id="tRoom" style="font-size:1.2rem">-</b><small id="tRoomN"></small></div>
 </div>
 <div class="charts">
-<div class="chart wide"><h3>교급·성별 인원</h3><div id="cMx" style="overflow-x:auto"></div></div>
+<div class="chart wide"><h3>교급·성별 인원 <small style="font-weight:400;color:var(--sub)">자율 이용 · 프로그램 이용 · 합계 따로</small></h3><div id="cMx" style="overflow-x:auto"></div></div>
 <div class="chart wide"><h3>공간별 인원</h3><div id="cRoom"></div></div>
 <div class="chart"><h3>요일별 인원</h3><div id="cW"></div></div>
 <div class="chart"><h3>시간대별 인원 (시작 시간 기준)</h3><div id="cH"></div></div>
@@ -430,6 +430,12 @@ function mxTable(m){var tot=0;CK.forEach(function(k){tot+=m[k];});
   return '<table class="mt"><tr><th>구분</th>'+LV.map(function(l){return '<th>'+LVN[l]+'</th>';}).join('')+'<th>합계</th></tr>'+
   G.map(function(g){var s=0;return '<tr><td>'+g+'</td>'+LV.map(function(l){s+=m[g+l];return '<td>'+m[g+l]+'</td>';}).join('')+'<td>'+s+'</td></tr>';}).join('')+
   '<tr class="sum"><td>합계</td>'+LV.map(function(l){return '<td>'+(m['남'+l]+m['여'+l])+'</td>';}).join('')+'<td>'+tot+'</td></tr></table>';}
+function typeTable(list){var rows=[['자율 이용',list.filter(function(x){return x.type==='자율';})],['프로그램 이용',list.filter(function(x){return x.type==='프로그램';})],['합계',list]];
+  var h='<table class="mt"><tr><th>구분</th><th>성별</th>'+LV.map(function(l){return '<th>'+LVN[l]+'</th>';}).join('')+'<th>합계</th></tr>';
+  rows.forEach(function(r){var m=matrix(r[1]);
+    G.forEach(function(g,i){h+='<tr>'+(i===0?'<td rowspan="3"><b>'+r[0]+'</b></td>':'')+'<td style="text-align:center">'+g+'</td>'+LV.map(function(l){return '<td>'+m[g+l]+'</td>';}).join('')+'<td><b>'+gSum(m,g)+'</b></td></tr>';});
+    h+='<tr class="sum"><td style="text-align:center">계</td>'+LV.map(function(l){return '<td>'+(m['남'+l]+m['여'+l])+'</td>';}).join('')+'<td>'+mSum(m)+'</td></tr>';});
+  return h+'</table>';}
 function bars(el,pairs,base){
   if(!pairs.length){$(el).innerHTML='<div class="empty">이 기간에 기록이 없어요</div>';return;}
   var max=Math.max.apply(null,pairs.map(function(p){return p[1];}))||1;
@@ -446,7 +452,7 @@ function refresh(){
   $('tType').textContent=(st.ty['자율']||0)+' / '+(st.ty['프로그램']||0);
   var top=st.room.slice().sort(function(a,b){return b[1]-a[1];})[0];
   $('tRoom').textContent=top?top[0]:'-';$('tRoomN').textContent=top?top[1]+'명':'';
-  $('cMx').innerHTML=list.length?mxTable(st.mx):'<div class="empty">이 기간에 기록이 없어요</div>';
+  $('cMx').innerHTML=list.length?typeTable(list):'<div class="empty">이 기간에 기록이 없어요</div>';
   bars('cRoom',st.room,n);bars('cW',st.W,n);bars('cH',st.H,n);
   $('recBody').innerHTML=list.length?list.map(function(x){
     var ck=needCheck(x)?'<button type="button" data-tg="tidy" data-id="'+x.id+'" class="'+(x.tidy?'on':'')+'">정리'+(x.tidy?' ✓':'')+'</button> <button type="button" data-tg="greet" data-id="'+x.id+'" class="'+(x.greet?'on':'')+'">인사'+(x.greet?' ✓':'')+'</button>':'<span class="hint">-</span>';
@@ -497,7 +503,7 @@ var HEAD=['날짜','요일','시작시간','층','공간','구분','대표자·�
 function recTable(list){return [HEAD].concat(list.slice().reverse().map(function(x){var d=x.ts.slice(0,10),r=room(x.room);
   return [d,DAYS[new Date(d+'T00:00').getDay()],x.ts.slice(11),r?r.f:'',x.room,x.type,x.who,ppl(x)].concat(CK.map(function(k){return x.c[k]||0;}),[(x.sp||[]).join(' / '),x.pc||'',x.chip||'',x.purpose||'',x.tel||'',x.safe?'O':'',needCheck(x)?(x.tidy?'O':'X'):'',needCheck(x)?(x.greet?'O':'X'):'']);}));}
 function statTable(list){var st=stats(list),out=[['구분','항목','인원']],n=0;list.forEach(function(x){n+=ppl(x);});
-  CK.forEach(function(k){out.push(['교급·성별',k.slice(0,1)+' '+LVN[k.slice(1)],st.mx[k]]);});
+  [['자율',list.filter(function(x){return x.type==='자율';})],['프로그램',list.filter(function(x){return x.type==='프로그램';})],['합계',list]].forEach(function(t){var m=matrix(t[1]);LV.forEach(function(l){G.forEach(function(g){out.push([t[0]+' 교급·성별',LVN[l]+' '+g,m[g+l]]);});});});
   st.room.forEach(function(p){out.push(['공간',p[0],p[1]]);});
   ['자율','프로그램'].forEach(function(t){out.push(['이용 구분',t,st.ty[t]||0]);});
   st.W.forEach(function(p){out.push(['요일',p[0],p[1]]);});st.H.forEach(function(p){out.push(['시간대',p[0],p[1]]);});
@@ -556,7 +562,7 @@ function report(){if(RM==='day')return dayLog();
   var m=$('rMonth').value,ml=m.replace('-','년 ')+'월',pm=prevMonth(m),yr=m.slice(0,4);
   var cur=R.filter(function(x){return x.ts.slice(0,7)===m;}),prev=R.filter(function(x){return x.ts.slice(0,7)===pm;}),ytd=R.filter(function(x){return x.ts.slice(0,4)===yr&&x.ts.slice(0,7)<=m;});
   var by=function(l,t){return l.filter(function(x){return x.type===t;});};
-  var A=mTable('1. 시설이용 통계 (자율 + 프로그램)',cur,prev,ytd,true),B=mTable('3. 자율 시설이용 통계',by(cur,'자율'),by(prev,'자율'),by(ytd,'자율'),false),C=mTable('4. 프로그램 시설이용 통계',by(cur,'프로그램'),by(prev,'프로그램'),by(ytd,'프로그램'),false);
+  var A=mTable('1. 시설이용 통계 (자율 + 프로그램)',cur,prev,ytd,true),B=mTable('3. 자율 시설이용 통계 (공간별)',by(cur,'자율'),by(prev,'자율'),by(ytd,'자율'),false),C=mTable('4. 프로그램 시설이용 통계 (공간별)',by(cur,'프로그램'),by(prev,'프로그램'),by(ytd,'프로그램'),false);
   var real=0;cur.forEach(function(x){real+=ppl(x);});var realP=0;prev.forEach(function(x){realP+=ppl(x);});
   var ya=youthAdult(cur),Y=function(t,w,g){return ya[t][w][g];};
   var ex=cur.some(function(x){return x.ex;});
@@ -581,12 +587,14 @@ function report(){if(RM==='day')return dayLog();
   '<div class="tiles" style="margin-bottom:6px"><div class="tile"><span>이번 달 이용 인원</span><b>'+nf(real)+'</b><small>'+cur.length+'건</small></div><div class="tile"><span>전월 대비</span><b style="font-size:1.3rem">'+diff(real,realP)+'</b><small>전월 '+nf(realP)+'명</small></div><div class="tile"><span>올해 누계</span><b>'+nf((function(){var t=0;ytd.forEach(function(x){t+=ppl(x);});return t;})())+'</b><small>'+yr+'년 1월~'+ +m.slice(5,7)+'월</small></div><div class="tile"><span>청소년 비율</span><b>'+(real?Math.round(yT/real*100):0)+'%</b><small>초·중·고·대</small></div></div>'+
   '<h3>한눈에 보기</h3><p class="sum" style="margin-top:0">'+(lines.length?lines.join(' '):'이 달에는 기록이 없습니다.')+'</p>'+
   A.html+'<p class="hint">※ Mani온나는 사용공간(벙커룸·북카페·cafe·쉼·보드게임)마다 따로 세어, 총계가 실제 이용 인원('+nf(real)+'명)보다 많을 수 있습니다.</p>'+
-  '<h3>2. 이용자수 현황</h3><div style="overflow-x:auto">'+yaTbl+'</div><h3>날짜별 이용 인원</h3>'+spark+B.html+C.html+SIGN;
-  LASTREP={m:ml,A:A,B:B,C:C,ya:ya};}
+  '<h3>2. 교급·성별 인원 (자율 / 프로그램 따로)</h3><div style="overflow-x:auto">'+typeTable(cur)+'</div><h3>이용자수 현황 (청소년 / 일반)</h3><div style="overflow-x:auto">'+yaTbl+'</div><h3>날짜별 이용 인원</h3>'+spark+B.html+C.html+SIGN;
+  LASTREP={m:ml,A:A,B:B,C:C,ya:ya,cur:cur};}
 function repTable(){if(!LASTREP)return [];var IK=[];LV.forEach(function(l){IK.push('남'+l,'여'+l);});var o=[],hd=function(t,c){o.push([t]);o.push(['공간'].concat(IK.map(function(k){return LVN[k.slice(1)]+'_'+k.slice(0,1);}),['남계','여계','총합계'],c?['전월','올해누계']:[]));};
   [['시설이용 통계(합계)',LASTREP.A,1],['자율 시설이용 통계',LASTREP.B,0],['프로그램 시설이용 통계',LASTREP.C,0]].forEach(function(t){hd(LASTREP.m+' '+t[0],t[2]);var X=t[1];
     X.rows.forEach(function(r,i){var row=[r.lab].concat(IK.map(function(k){return r.m[k];}),[gSum(r.m,'남'),gSum(r.m,'여'),mSum(r.m)]);if(t[2])row=row.concat([mSum(X.rp[i].m),mSum(X.ry[i].m)]);o.push(row);});
     var tr=['총계'].concat(IK.map(function(k){return X.tot[k];}),[gSum(X.tot,'남'),gSum(X.tot,'여'),X.T]);if(t[2])tr=tr.concat([X.tp,X.ty]);o.push(tr);o.push([]);});
+  o.push(['교급·성별 인원','성별'].concat(LV.map(function(l){return LVN[l];}),['합계']));
+  [['자율 이용',LASTREP.cur.filter(function(x){return x.type==='자율';})],['프로그램 이용',LASTREP.cur.filter(function(x){return x.type==='프로그램';})],['합계',LASTREP.cur]].forEach(function(t){var m=matrix(t[1]);G.forEach(function(g){o.push([t[0],g].concat(LV.map(function(l){return m[g+l];}),[gSum(m,g)]));});o.push([t[0],'계'].concat(LV.map(function(l){return m['남'+l]+m['여'+l];}),[mSum(m)]));});o.push([]);
   var ya=LASTREP.ya;o.push(['이용자수 현황','구분','소계','남','여']);
   [['청소년','y'],['일반','a']].forEach(function(w){['프로그램','자율'].forEach(function(t){var mm=ya[t][w[1]]['남'],ff=ya[t][w[1]]['여'];o.push([w[0],t+'이용',mm+ff,mm,ff]);});});
   return o;}
