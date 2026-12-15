@@ -347,7 +347,7 @@ tbody tr:hover td{background:var(--plum-tint)}
   <div class="wrap">
     <a class="brand" href="index.html">PBS COLOR LAB <span>· 강의실</span></a>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <nav class="nav" id="nav"><a href="#활동" id="navAct" style="display:none">학습 활동</a><a href="#자료">교육생 자료</a><a href="#게시판">질문·소감·후기</a><a href="#시험" id="navExam" style="display:none">자격시험</a><a href="#영상" id="navVid" style="display:none">영상</a><a href="#강의안">강의안</a></nav>
+    <nav class="nav" id="nav"><a href="#강의안">강의안</a><a href="#활동" id="navAct" style="display:none">학습 활동</a><a href="#자료">교육생 자료</a><a href="#게시판">질문·소감·후기</a><a href="#시험" id="navExam" style="display:none">자격시험</a><a href="#영상" id="navVid" style="display:none">영상</a></nav>
     <a class="head-cta" href="index.html">과정 목록</a>
   </div>
 </header>
@@ -359,6 +359,21 @@ tbody tr:hover td{background:var(--plum-tint)}
     <p class="lead" id="cDesc"></p>
   </div>
 </div>
+
+<section id="강의안">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Instructor</div><h2 style="margin-top:10px">최해숙 강의안</h2></div>
+      <p>강사 전용입니다. 비밀번호를 입력하면 슬라이드를 바로 엽니다.</p>
+    </div>
+    <div class="pwrow">
+      <input type="password" id="tpw" placeholder="강사 비밀번호" onkeydown="if(event.key==='Enter')tUnlock()" />
+      <button class="btn btn-solid" onclick="tUnlock()">열기</button>
+    </div>
+    <p class="stat" id="tpwmsg"></p>
+    <div class="lockbox" id="tUnlocked"><div id="teacherArea"></div></div>
+  </div>
+</section>
 
 <section id="활동" style="display:none">
   <div class="wrap">
@@ -456,20 +471,6 @@ tbody tr:hover td{background:var(--plum-tint)}
   </div>
 </section>
 
-<section id="강의안" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Instructor</div><h2 style="margin-top:10px">최해숙 강의안</h2></div>
-      <p>강사 전용입니다. 비밀번호를 입력하면 슬라이드를 바로 엽니다.</p>
-    </div>
-    <div class="pwrow">
-      <input type="password" id="tpw" placeholder="강사 비밀번호" onkeydown="if(event.key==='Enter')tUnlock()" />
-      <button class="btn btn-solid" onclick="tUnlock()">열기</button>
-    </div>
-    <p class="stat" id="tpwmsg"></p>
-    <div class="lockbox" id="tUnlocked"><div id="teacherArea"></div></div>
-  </div>
-</section>
 
 <section id="관리" style="padding-top:0">
   <div class="wrap">
@@ -572,7 +573,7 @@ function pbsReviewClamp(){
 var U='https://oqxlsnyuwtmjmbhgzjoz.supabase.co';
 var K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xeGxzbnl1d3Rtam1iaGd6am96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTc5NDksImV4cCI6MjA5MjMzMzk0OX0.C-PPch12eVru2xhuU80WPYdBj5CJb1Py8m1-OsaGZW8';
 var H={apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'};
-var LECTURE_PW='PbsColor#2026', MANAGE_PW='PbsColor#2026';
+var LECTURE_PW='1004', MANAGE_PW='1004';
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function qs(k){return new URLSearchParams(location.search).get(k)||'';}
@@ -588,7 +589,7 @@ function roomCode(){
   if(isNaN(n)&&window.course&&course.no) n=parseInt(course.no,10);
   if(isNaN(n)&&typeof courseIdx!=='undefined'&&courseIdx>=0) n=courseIdx+1;
   if(isNaN(n)) return null;
-  var d=new Date(); return pad(n)+pad(d.getDate());
+  return '1004';
 }
 function rgUnlock(){
   var exp=roomCode();
