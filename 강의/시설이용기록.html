@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시설 이용 기록</title>
+<meta name="claude:search" content="청소년시설 입구에서 학생이 버튼으로 성별, 학교급, 학교, 이용 활동을 기록하고, 관리자가 기간별 통계와 그래프를 보고 엑셀용 CSV와 월간 보고서를 받는 관리 프로그램. 수기 출입 대장을 대신하는 키오스크와 관리자 화면이다. 흰 바탕에 핫핑크 버튼의 각진 디자인.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 설계: PBS 강의실과 같은 흰 바탕·검정 글자·핫핑크·각진 테두리. 입구 화면은 큰 버튼, 관리자 화면은 요약 → 그래프 → 기록 순서. */
+:root{color-scheme:light;--bg:#FFFFFF;--ink:#111111;--sub:#6E6E6E;--line:#E2E2E2;--pink:#E5007D;--pinkbg:#FDE8F2;--soft:#F6F6F6;--ok:#1E7B3C;
+--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;word-break:keep-all}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hide{display:none!important}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.bar b{font-weight:800}.bar span{color:var(--sub)}
+.btn{border:1px solid var(--ink);background:#fff;padding:9px 16px;font-weight:700;font-size:.92rem}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+</style>
+<div class="bar"><div><b id="centerName">남목청소년센터</b> <span>· 시설 이용 기록</span></div>
+<div style="display:flex;gap:8px"><button class="btn sm hide" id="toKiosk" type="button">입구 화면</button><button class="btn sm" id="toAdmin" type="button">관리자</button></div></div>
+
+<style>
+.kiosk{max-width:900px;margin:0 auto;padding:28px 20px 40px;min-height:70vh;display:flex;flex-direction:column;gap:18px}
+.kstep{color:var(--pink);font-weight:800;font-size:.85rem;letter-spacing:.1em}
+.kq{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kgrid button{min-height:96px;border:2px solid var(--ink);background:#fff;font-size:1.35rem;font-weight:800;padding:10px}
+.kgrid button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.krow{display:flex;gap:10px;flex-wrap:wrap}
+.kbig{min-height:64px;padding:0 28px;font-size:1.2rem;font-weight:800;border:2px solid var(--ink);background:#fff}
+.kbig.p{background:var(--pink);border-color:var(--pink);color:#fff}
+.kbig:disabled{opacity:.35;cursor:default}
+.kinput{display:flex;gap:10px;flex-wrap:wrap}
+.kinput input{flex:1;min-width:200px;min-height:64px;border:2px solid var(--ink);padding:0 16px;font-size:1.2rem}
+.kdone{flex:1;display:grid;place-items:center;text-align:center}
+.kdone b{display:block;font-size:clamp(2rem,6vw,3.2rem);color:var(--pink);font-weight:800}
+.kdone p{font-size:1.2rem;color:var(--sub)}
+.kdots{display:flex;gap:6px}.kdots i{width:34px;height:6px;background:var(--line)}.kdots i.on{background:var(--pink)}
+</style>
+<section class="kiosk" id="kiosk" aria-live="polite"></section>
+
+<style>
+.admin{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.eb{display:block;color:var(--pink);font-weight:800;font-size:.78rem;letter-spacing:.12em;margin-bottom:6px}
+.admin h2{font-size:1.9rem;font-weight:800;padding-bottom:14px;border-bottom:1px solid #C8C8C8}
+.tabs{display:flex;gap:0;margin:18px 0;border:1px solid var(--ink);width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{border:0;border-right:1px solid var(--ink);background:#fff;padding:10px 18px;font-weight:700;white-space:nowrap}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.period{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.period button{border:1px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700}
+.period button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.period input{border:1px solid var(--ink);padding:7px 10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
+.tile{padding:16px;border-right:1px solid var(--ink)}.tile:last-child{border-right:0}
+.tile span{font-size:.85rem;color:var(--sub);font-weight:600}
+.tile b{display:block;font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile small{color:var(--sub)}
+.charts{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--ink);border-top:0}
+.chart{padding:16px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);min-width:0}
+.chart:nth-child(2n){border-right:0}
+.chart h3{font-size:1rem;margin-bottom:10px}
+.hb{display:grid;grid-template-columns:minmax(4.5em,8em) 1fr 7em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums;margin:5px 0}
+.hb .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t{height:14px;background:var(--soft)}
+.hb .t i{display:block;height:100%;background:var(--pink)}
+.hb .n{text-align:right;color:var(--sub)}
+.empty{color:var(--sub);font-size:.9rem;padding:8px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.hint{font-size:.85rem;color:var(--sub)}
+.tbl{overflow-x:auto;border:1px solid var(--ink);max-height:520px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--soft);font-weight:800;font-size:.85rem}
+td button{border:1px solid var(--ink);background:#fff;padding:3px 10px;font-size:.8rem;font-weight:700}
+td button.warn{background:#B3261E;border-color:#B3261E;color:#fff}
+.set{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--ink)}
+.set label{display:flex;flex-direction:column;gap:6px;padding:16px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:700;font-size:.92rem}
+.set label:nth-child(2n){border-right:0}
+.set input,.set textarea{border:1px solid var(--line);padding:8px 10px;font-weight:400}
+.set textarea{min-height:130px;resize:vertical}
+.set small{font-weight:400;color:var(--sub)}
+.msg{margin-top:10px;font-weight:700;color:var(--ok);min-height:1.6em}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tile:nth-child(2){border-right:0}.tile:nth-child(-n+2){border-bottom:1px solid var(--ink)}.charts,.set{grid-template-columns:1fr}.chart,.set label{border-right:0}}
+</style>
+<section class="admin hide" id="admin">
+<span class="eb">ADMIN</span><h2>관리자 화면</h2>
+<div class="tabs" role="tablist">
+<button type="button" role="tab" aria-selected="true" data-tab="stats">통계</button>
+<button type="button" role="tab" aria-selected="false" data-tab="records">기록</button>
+<button type="button" role="tab" aria-selected="false" data-tab="report">월간 보고서</button>
+<button type="button" role="tab" aria-selected="false" data-tab="settings">설정</button>
+</div>
+
+<div class="period" id="period">
+<button type="button" data-p="today" aria-pressed="false">오늘</button>
+<button type="button" data-p="week" aria-pressed="false">이번 주</button>
+<button type="button" data-p="month" aria-pressed="true">이번 달</button>
+<button type="button" data-p="all" aria-pressed="false">전체</button>
+<input type="date" id="from" aria-label="시작 날짜"> ~ <input type="date" id="to" aria-label="끝 날짜">
+<button type="button" id="applyRange">기간 적용</button>
+</div>
+
+<div data-panel="stats">
+<div class="tiles">
+<div class="tile"><span>이용 건수</span><b id="tTotal">0</b><small>연인원</small></div>
+<div class="tile"><span>하루 평균</span><b id="tAvg">0</b><small>기록 있는 날 기준</small></div>
+<div class="tile"><span>가장 많은 활동</span><b id="tAct" style="font-size:1.4rem">-</b><small id="tActN"></small></div>
+<div class="tile"><span>가장 붐비는 시간</span><b id="tHour" style="font-size:1.4rem">-</b><small id="tHourN"></small></div>
+</div>
+<div class="charts">
+<div class="chart"><h3>성별</h3><div id="cG"></div></div>
+<div class="chart"><h3>학교급</h3><div id="cL"></div></div>
+<div class="chart"><h3>학교별</h3><div id="cS"></div></div>
+<div class="chart"><h3>공간·활동별 <small style="color:var(--sub);font-weight:400">(여러 개 선택 포함)</small></h3><div id="cA"></div></div>
+<div class="chart"><h3>요일별</h3><div id="cW"></div></div>
+<div class="chart"><h3>시간대별</h3><div id="cH"></div></div>
+</div>
+<div class="tools">
+<button class="btn p" type="button" id="dlStats">통계표 엑셀(CSV) 받기</button>
+<button class="btn" type="button" id="cpStats">통계표 복사</button>
+</div>
+<div class="msg dlmsg" role="status"></div>
+<p class="hint">'복사'를 누른 뒤 엑셀 빈 칸에 붙여 넣으면 표가 그대로 들어갑니다.</p>
+</div>
+
+<div data-panel="records" class="hide">
+<div class="tools">
+<button class="btn p" type="button" id="dlRec">기록 전체 엑셀(CSV) 받기</button>
+<button class="btn" type="button" id="cpRec">기록 복사</button>
+<button class="btn" type="button" id="addRec">+ 기록 직접 추가</button>
+</div>
+<div class="msg dlmsg" role="status"></div>
+<div class="tbl"><table><thead><tr><th>날짜</th><th>시각</th><th>요일</th><th>성별</th><th>학교급</th><th>학교</th><th>이용 활동</th><th></th></tr></thead><tbody id="recBody"></tbody></table></div>
+<p class="hint">'수정'으로 내용을 고치고, 잘못 들어간 기록은 '삭제'를 두 번 눌러 지웁니다. 종이 대장에 적힌 기록은 '기록 직접 추가'로 옮겨 넣습니다.</p>
+</div>
+</section>
+
+<style>
+.report{max-width:800px;margin:0 auto;padding:28px 20px 40px}
+.paper{border:1px solid var(--ink);padding:32px 36px;background:#fff}
+.paper h1{font-size:1.6rem;text-align:center;font-weight:800}
+.paper .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:14px 0 18px;font-size:.92rem;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0}
+.paper h3{font-size:1rem;margin:18px 0 6px}
+.paper table{font-size:.88rem}
+.paper td,.paper th{border:1px solid #999;white-space:normal}
+.paper th{position:static}
+.paper .sum{font-size:.95rem;line-height:1.8;margin-top:12px}
+.paper .sign{display:flex;justify-content:flex-end;gap:0;margin-top:22px}
+.paper .sign div{border:1px solid var(--ink);width:80px;text-align:center;font-size:.8rem}
+.paper .sign div span{display:block;border-bottom:1px solid var(--ink);padding:2px}
+.paper .sign div i{display:block;height:46px}
+@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;left:0;top:0;width:100%;border:0;padding:0}@page{size:A4;margin:16mm}}
+</style>
+<section class="report hide" id="report">
+<div class="tools" style="margin-top:0">
+<label class="hint" style="display:flex;gap:8px;align-items:center;font-weight:700;color:var(--ink)">보고서 월 <input type="month" id="rMonth" style="border:1px solid var(--ink);padding:6px 8px"></label>
+<button class="btn p" type="button" id="printBtn">인쇄 / PDF 저장</button>
+</div>
+<div class="paper" id="paper"></div>
+<p class="hint">인쇄 창에서 '대상: PDF로 저장'을 고르면 PDF 파일이 됩니다.</p>
+</section>
+
+<section class="admin hide" id="settings" style="padding-top:0">
+<div class="set">
+<label>기관 이름<input id="sName"></label>
+<label>관리자 비밀번호 (숫자 4자리)<input id="sPw" inputmode="numeric" maxlength="4"><small>처음 비밀번호는 0000입니다. 꼭 바꾸세요.</small></label>
+<label>초등학교 목록<textarea id="sE"></textarea><small>한 줄에 학교 하나</small></label>
+<label>중학교 목록<textarea id="sM"></textarea><small>한 줄에 학교 하나</small></label>
+<label>고등학교 목록<textarea id="sH"></textarea><small>한 줄에 학교 하나</small></label>
+<label>공간·활동 목록<textarea id="sA"></textarea><small>한 줄에 하나. 입구 화면 버튼이 됩니다.</small></label>
+</div>
+<div class="tools"><button class="btn p" type="button" id="saveSet">설정 저장</button></div>
+<div class="msg" id="setMsg" role="status"></div>
+<span class="eb" style="margin-top:28px">DATA</span>
+<h2 style="font-size:1.4rem">백업과 예시 기록</h2>
+<div class="tools">
+<button class="btn p" type="button" id="getApp">이 프로그램 파일 받기</button>
+<button class="btn" type="button" id="backup">백업 파일 저장</button>
+<label class="btn" style="display:inline-flex;align-items:center;gap:6px">백업 불러오기<input type="file" id="restore" accept=".json,application/json" class="hide"></label>
+<button class="btn" type="button" id="addSample">예시 기록 30건 넣기</button>
+<button class="btn" type="button" id="delSample">예시 기록 지우기</button>
+<button class="btn" type="button" id="wipe" style="border-color:#B3261E;color:#B3261E">모든 기록 지우기</button>
+</div>
+<p class="hint">'이 프로그램 파일 받기'로 받은 파일을 입구 컴퓨터 바탕화면에 두고 크롬으로 열면 인터넷 없이도 씁니다. 기록은 이 컴퓨터의 크롬 안에만 저장됩니다. 일주일에 한 번 '백업 파일 저장'을 눌러 두세요. 다른 컴퓨터로 옮길 때는 백업 파일을 불러오면 됩니다.</p>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.55);display:grid;place-items:center;padding:20px;z-index:20}
+.modal .box{background:#fff;border:1px solid var(--ink);padding:24px;width:min(360px,100%);display:flex;flex-direction:column;gap:12px}
+.modal input{border:2px solid var(--ink);padding:12px;font-size:1.4rem;letter-spacing:.4em;text-align:center}
+.modal .err{color:#B3261E;font-weight:700;min-height:1.4em;font-size:.9rem}
+</style>
+<div class="modal hide" id="edit" role="dialog" aria-modal="true" aria-labelledby="edT">
+<form class="box" id="edForm" style="width:min(520px,100%);max-height:90vh;overflow:auto">
+<span class="eb">RECORD</span><h3 id="edT">기록 수정</h3>
+<div class="erow"><label>날짜<input type="date" id="edD" required></label><label>시각<input type="time" id="edH" required></label></div>
+<div class="erow"><label>성별<select id="edG"><option>남</option><option>여</option></select></label><label>학교급<select id="edL"></select></label></div>
+<label class="ecol">학교<input id="edS" list="edSL" placeholder="학교 밖·기타는 비워 두기"><datalist id="edSL"></datalist></label>
+<div class="ecol"><b style="font-size:.92rem">이용 활동 (여러 개 가능)</b><div id="edA" class="echk"></div></div>
+<div class="err" id="edErr" role="alert"></div>
+<div style="display:flex;gap:8px"><button class="btn p" type="submit" style="flex:1">저장</button><button class="btn" type="button" id="edCancel">취소</button></div>
+</form>
+</div>
+<style>
+.erow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.erow label,.ecol{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.92rem}
+.erow input,.erow select,.ecol input{border:1px solid var(--ink);padding:9px 10px;font-weight:400;font-size:1rem}
+.echk{display:flex;flex-wrap:wrap;gap:6px}
+.echk label{display:flex;gap:6px;align-items:center;border:1px solid var(--ink);padding:6px 10px;font-weight:600;font-size:.9rem}
+.echk input{width:18px;height:18px}
+</style>
+<div class="modal hide" id="login" role="dialog" aria-modal="true" aria-labelledby="lgT">
+<form class="box" id="lgForm">
+<span class="eb">ADMIN</span><h3 id="lgT">관리자 비밀번호</h3>
+<input id="lgPw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="비밀번호 4자리">
+<div class="err" id="lgErr" role="alert"></div>
+<div style="display:flex;gap:8px"><button class="btn p" type="submit" style="flex:1">들어가기</button><button class="btn" type="button" id="lgCancel">취소</button></div>
+</form>
+</div>
+
+<script>
+(function(){
+var KEY='facility-log-v1',SKEY='facility-settings-v1';
+var DEF={name:'남목청소년센터',pw:'0000',
+  E:['○○초등학교','△△초등학교','□□초등학교'],
+  M:['○○중학교','△△중학교'],
+  H:['○○고등학교','△△고등학교'],
+  A:['북카페','보드게임','댄스연습실','노래방','탁구','자유공간','프로그램 참여']};
+var LV=['초등','중등','고등','학교 밖·기타'],DAYS=['일','월','화','수','목','금','토'];
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+var S=Object.assign({},DEF,load(SKEY,{}));
+var R=load(KEY,[]);
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pad(n){return ('0'+n).slice(-2);}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function hm(d){return pad(d.getHours())+':'+pad(d.getMinutes());}
+$('centerName').textContent=S.name;
+
+/* ---------- 입구 화면 ---------- */
+var K,step,timer;
+function kReset(){K={g:null,lv:null,sc:null,a:[]};step=0;kRender();}
+function dots(){var n=K.lv==='학교 밖·기타'?3:4,h='<div class="kdots">';for(var i=0;i<n;i++)h+='<i class="'+(i<=Math.min(step,n-1)?'on':'')+'"></i>';return h+'</div>';}
+function grid(list,sel,multi){return '<div class="kgrid">'+list.map(function(v){var on=multi?sel.indexOf(v)>-1:sel===v;return '<button type="button" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(v)+'</button>';}).join('')+'</div>';}
+function kRender(){
+  var k=$('kiosk'),h='';
+  if(step===9){h='<div class="kdone"><div><b>입장 완료!</b><p>즐거운 시간 보내세요</p></div></div>';k.innerHTML=h;clearTimeout(timer);timer=setTimeout(kReset,3000);return;}
+  if(step===0){h=dots()+'<span class="kstep">STEP 1</span><div class="kq">성별을 눌러 주세요</div>'+grid(['남','여'],K.g);}
+  else if(step===1){h=dots()+'<span class="kstep">STEP 2</span><div class="kq">학교급을 눌러 주세요</div>'+grid(LV,K.lv);}
+  else if(step===2){var list=K.lv==='초등'?S.E:K.lv==='중등'?S.M:S.H;
+    h=dots()+'<span class="kstep">STEP 3</span><div class="kq">학교를 눌러 주세요</div>'+grid(list,K.sc)+
+    '<div class="kinput"><input id="kOther" placeholder="목록에 없으면 학교 이름 쓰기" aria-label="학교 이름 직접 쓰기"><button class="kbig" type="button" id="kOtherGo">다음</button></div>';}
+  else if(step===3){h=dots()+'<span class="kstep">'+(K.lv==='학교 밖·기타'?'STEP 3':'STEP 4')+'</span><div class="kq">오늘 무엇을 하나요? <small style="font-size:.55em;color:var(--sub)">여러 개 가능</small></div>'+grid(S.A,K.a,true)+
+    '<div class="krow"><button class="kbig p" type="button" id="kGo"'+(K.a.length?'':' disabled')+'>입장하기</button></div>';}
+  if(step>0)h+='<div class="krow"><button class="kbig" type="button" id="kBack">← 이전</button><button class="kbig" type="button" id="kHome">처음으로</button></div>';
+  k.innerHTML=h;
+  k.querySelectorAll('.kgrid button').forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-v');
+    if(step===0){K.g=v;step=1;}
+    else if(step===1){K.lv=v;step=v==='학교 밖·기타'?3:2;if(step===3)K.sc='';}
+    else if(step===2){K.sc=v;step=3;}
+    else{var i=K.a.indexOf(v);if(i>-1)K.a.splice(i,1);else K.a.push(v);}
+    kRender();});});
+  var o=$('kOtherGo');if(o)o.addEventListener('click',function(){var v=$('kOther').value.trim();if(!v){$('kOther').focus();return;}K.sc=v;step=3;kRender();});
+  var go=$('kGo');if(go)go.addEventListener('click',function(){
+    var d=new Date();R.push({id:Date.now()+''+Math.floor(Math.random()*1000),ts:ymd(d)+' '+hm(d),g:K.g,lv:K.lv,sc:K.sc||'',a:K.a.slice()});
+    save(KEY,R);step=9;kRender();});
+  var bk=$('kBack');if(bk)bk.addEventListener('click',function(){step=step===3?(K.lv==='학교 밖·기타'?1:2):step-1;kRender();});
+  var hm2=$('kHome');if(hm2)hm2.addEventListener('click',kReset);
+}
+
+/* ---------- 화면 전환 ---------- */
+var view='kiosk',tab='stats';
+function show(v){view=v;
+  $('kiosk').classList.toggle('hide',v!=='kiosk');
+  $('admin').classList.toggle('hide',v==='kiosk');
+  $('toKiosk').classList.toggle('hide',v==='kiosk');$('toAdmin').classList.toggle('hide',v!=='kiosk');
+  setTab(tab);
+  if(v==='kiosk'){kReset();}
+}
+function setTab(t){tab=t;
+  document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t);});
+  var inAdmin=view!=='kiosk';
+  document.querySelectorAll('[data-panel]').forEach(function(p){p.classList.toggle('hide',!inAdmin||p.dataset.panel!==t);});
+  $('period').classList.toggle('hide',!inAdmin||!(t==='stats'||t==='records'));
+  $('report').classList.toggle('hide',!inAdmin||t!=='report');
+  $('settings').classList.toggle('hide',!inAdmin||t!=='settings');
+  if(inAdmin)refresh();
+}
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
+$('toKiosk').addEventListener('click',function(){show('kiosk');});
+$('toAdmin').addEventListener('click',function(){$('login').classList.remove('hide');$('lgPw').value='';$('lgErr').textContent='';$('lgPw').focus();});
+$('lgCancel').addEventListener('click',function(){$('login').classList.add('hide');});
+$('lgForm').addEventListener('submit',function(e){e.preventDefault();
+  if($('lgPw').value===S.pw){$('login').classList.add('hide');show('admin');}
+  else{$('lgErr').textContent='비밀번호가 맞지 않아요. 다시 눌러 주세요.';$('lgPw').value='';$('lgPw').focus();}});
+
+/* ---------- 기간 ---------- */
+var P='month';
+function range(){var n=new Date(),f,t=ymd(n);
+  if(P==='today')f=t;
+  else if(P==='week'){var d=new Date(n);var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);f=ymd(d);}
+  else if(P==='month')f=t.slice(0,8)+'01';
+  else if(P==='all'){f='0000-00-00';t='9999-12-31';}
+  else{f=$('from').value||'0000-00-00';t=$('to').value||'9999-12-31';}
+  return [f,t];}
+function rows(){var r=range();return R.filter(function(x){var d=x.ts.slice(0,10);return d>=r[0]&&d<=r[1];}).sort(function(a,b){return a.ts<b.ts?1:-1;});}
+document.querySelectorAll('#period [data-p]').forEach(function(b){b.addEventListener('click',function(){P=b.dataset.p;markP();refresh();});});
+$('applyRange').addEventListener('click',function(){P='custom';markP();refresh();});
+function markP(){document.querySelectorAll('#period [data-p]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===P);});}
+
+/* ---------- 통계 ---------- */
+function count(list,fn){var m={};list.forEach(function(x){[].concat(fn(x)).forEach(function(k){if(k==='')k='(미기재)';m[k]=(m[k]||0)+1;});});return m;}
+function order(m,keys){var ks=keys?keys.filter(function(k){return m[k];}).concat(Object.keys(m).filter(function(k){return keys.indexOf(k)<0;})):Object.keys(m).sort(function(a,b){return m[b]-m[a];});return ks.map(function(k){return [k,m[k]];});}
+function bars(el,pairs,base){
+  if(!pairs.length){$(el).innerHTML='<div class="empty">이 기간에 기록이 없어요</div>';return;}
+  var max=Math.max.apply(null,pairs.map(function(p){return p[1];}));
+  $(el).innerHTML=pairs.map(function(p){var pc=base?Math.round(p[1]/base*1000)/10:0;
+    return '<div class="hb"><span class="lb" title="'+esc(p[0])+'">'+esc(p[0])+'</span><span class="t"><i style="width:'+(p[1]/max*100)+'%"></i></span><span class="n">'+p[1]+' · '+pc+'%</span></div>';}).join('');}
+function stats(list){
+  var hours={};list.forEach(function(x){var h=x.ts.slice(11,13)+'시';hours[h]=(hours[h]||0)+1;});
+  return {
+    G:order(count(list,function(x){return x.g;}),['남','여']),
+    L:order(count(list,function(x){return x.lv;}),LV),
+    S:order(count(list.filter(function(x){return x.sc;}),function(x){return x.sc;})),
+    A:order(count(list,function(x){return x.a;}),S.A),
+    W:order(count(list,function(x){return DAYS[new Date(x.ts.slice(0,10)+'T00:00').getDay()];}),['월','화','수','목','금','토','일']),
+    H:Object.keys(hours).sort().map(function(k){return [k,hours[k]];})
+  };}
+function refresh(){
+  var list=rows(),st=stats(list),n=list.length;
+  $('tTotal').textContent=n;
+  var days={};list.forEach(function(x){days[x.ts.slice(0,10)]=1;});var dn=Object.keys(days).length;
+  $('tAvg').textContent=dn?Math.round(n/dn*10)/10:0;
+  var ta=st.A.slice().sort(function(a,b){return b[1]-a[1];})[0],th=st.H.slice().sort(function(a,b){return b[1]-a[1];})[0];
+  $('tAct').textContent=ta?ta[0]:'-';$('tActN').textContent=ta?ta[1]+'건':'';
+  $('tHour').textContent=th?th[0]+'대':'-';$('tHourN').textContent=th?th[1]+'건':'';
+  bars('cG',st.G,n);bars('cL',st.L,n);bars('cS',st.S,n);bars('cA',st.A,n);bars('cW',st.W,n);bars('cH',st.H,n);
+  $('recBody').innerHTML=list.length?list.map(function(x){var d=x.ts.slice(0,10);
+    return '<tr><td>'+d+'</td><td>'+x.ts.slice(11)+'</td><td>'+DAYS[new Date(d+'T00:00').getDay()]+'</td><td>'+esc(x.g)+'</td><td>'+esc(x.lv)+'</td><td>'+esc(x.sc||'-')+'</td><td>'+esc(x.a.join(', '))+(x.ex?' <small style="color:var(--sub)">(예시)</small>':'')+'</td><td style="display:flex;gap:6px"><button type="button" data-ed="'+x.id+'">수정</button><button type="button" data-del="'+x.id+'">삭제</button></td></tr>';}).join('')
+    :'<tr><td colspan="8" class="empty">이 기간에 기록이 없어요</td></tr>';
+  document.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
+    if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='정말 삭제';setTimeout(function(){if(b.isConnected){b.classList.remove('warn');b.textContent='삭제';}},3000);return;}
+    R=R.filter(function(x){return x.id!==b.dataset.del;});save(KEY,R);refresh();});});
+  document.querySelectorAll('[data-ed]').forEach(function(b){b.addEventListener('click',function(){openEdit(b.dataset.ed);});});
+  if(tab==='report')report();
+  if(tab==='settings')fillSet();
+}
+/* ---------- 기록 수정·추가 ---------- */
+var EID=null;
+function openEdit(id){
+  var x=id?R.filter(function(r){return r.id===id;})[0]:null;EID=id||null;
+  var n=new Date();
+  $('edT').textContent=x?'기록 수정':'기록 직접 추가';
+  $('edD').value=x?x.ts.slice(0,10):ymd(n);$('edH').value=x?x.ts.slice(11,16):hm(n);
+  $('edG').value=x?x.g:'남';
+  $('edL').innerHTML=LV.map(function(v){return '<option>'+esc(v)+'</option>';}).join('');$('edL').value=x?x.lv:'중등';
+  $('edS').value=x?x.sc:'';
+  $('edSL').innerHTML=S.E.concat(S.M,S.H).map(function(v){return '<option value="'+esc(v)+'">';}).join('');
+  var acts=S.A.slice();if(x)x.a.forEach(function(a){if(acts.indexOf(a)<0)acts.push(a);});
+  $('edA').innerHTML=acts.map(function(a,i){return '<label><input type="checkbox" value="'+esc(a)+'"'+(x&&x.a.indexOf(a)>-1?' checked':'')+'>'+esc(a)+'</label>';}).join('');
+  $('edErr').textContent='';$('edit').classList.remove('hide');$('edD').focus();
+}
+$('edCancel').addEventListener('click',function(){$('edit').classList.add('hide');});
+$('edForm').addEventListener('submit',function(e){e.preventDefault();
+  var a=[].slice.call($('edA').querySelectorAll('input:checked')).map(function(i){return i.value;});
+  if(!$('edD').value||!$('edH').value){$('edErr').textContent='날짜와 시각을 넣어 주세요.';return;}
+  if(!a.length){$('edErr').textContent='이용 활동을 하나 이상 골라 주세요.';return;}
+  var rec={ts:$('edD').value+' '+$('edH').value.slice(0,5),g:$('edG').value,lv:$('edL').value,sc:$('edL').value==='학교 밖·기타'?'':$('edS').value.trim(),a:a};
+  if(EID){R=R.map(function(r){return r.id===EID?Object.assign({},r,rec,{ex:0}):r;});}
+  else{rec.id=Date.now()+''+Math.floor(Math.random()*1000);R.push(rec);}
+  save(KEY,R);$('edit').classList.add('hide');refresh();});
+
+/* ---------- 내보내기 ---------- */
+function recTable(list){return [['날짜','시각','요일','성별','학교급','학교','이용 활동']].concat(list.slice().reverse().map(function(x){var d=x.ts.slice(0,10);return [d,x.ts.slice(11),DAYS[new Date(d+'T00:00').getDay()],x.g,x.lv,x.sc,x.a.join(' / ')];}));}
+function statTable(list){var st=stats(list),n=list.length,out=[['구분','항목','건수','비율(%)']];
+  [['성별','G'],['학교급','L'],['학교','S'],['공간·활동','A'],['요일','W'],['시간대','H']].forEach(function(c){st[c[1]].forEach(function(p){out.push([c[0],p[0],p[1],n?Math.round(p[1]/n*1000)/10:0]);});});
+  out.push(['합계','이용 건수(연인원)',n,'']);return out;}
+function csv(t){return '﻿'+t.map(function(r){return r.map(function(c){c=String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\r\n');}
+function tsv(t){return t.map(function(r){return r.join('\t');}).join('\n');}
+function fname(k){var r=range();return S.name+'_'+k+'_'+(P==='all'?'전체':r[0]+'~'+r[1])+'.csv';}
+var DL=null;try{if(window.claude&&claude.use)claude.use('downloads').then(function(n){DL=n;},function(){});}catch(e){}
+function dlMsg(t,bad){document.querySelectorAll('.dlmsg').forEach(function(m){m.textContent=t;m.style.color=bad?'#B3261E':'';});msg(t,bad);}
+function download(name,text,type){
+  dlMsg('파일을 준비하고 있어요…');
+  if(DL){DL.save({filename:name,data:text}).then(function(){dlMsg('받았어요: '+name+' (다운로드 폴더 확인)');},function(err){
+    var c=err&&err.code;
+    if(c==='declined')dlMsg('받기를 취소했어요.',true);
+    else if(c==='rate_limited')dlMsg('잠시 뒤 다시 눌러 주세요.',true);
+    else dlMsg('이 화면에서는 파일 받기가 막혀 있어요. 옆의 복사 버튼으로 엑셀에 붙여 넣거나, 컴퓨터 크롬에서 열어 주세요.',true);});return;}
+  try{var b=new Blob([text],{type:type||'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);dlMsg('받았어요: '+name+' (다운로드 폴더 확인)');}
+  catch(e){dlMsg('파일 받기가 안 돼요. 복사 버튼을 써 주세요.',true);}}
+
+function copy(btn,text){var done=function(ok){var o=btn.textContent;btn.textContent=ok?'복사했어요 ✓':'복사가 막혀 있어요';setTimeout(function(){btn.textContent=o;},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});else done(false);}
+$('addRec').addEventListener('click',function(){openEdit(null);});
+$('dlStats').addEventListener('click',function(){download(fname('통계'),csv(statTable(rows())));});
+$('dlRec').addEventListener('click',function(){download(fname('이용기록'),csv(recTable(rows())));});
+$('cpStats').addEventListener('click',function(){copy(this,tsv(statTable(rows())));});
+$('cpRec').addEventListener('click',function(){copy(this,tsv(recTable(rows())));});
+
+/* ---------- 월간 보고서 ---------- */
+$('rMonth').value=ymd(new Date()).slice(0,7);
+$('rMonth').addEventListener('change',report);
+$('printBtn').addEventListener('click',function(){try{window.print();}catch(e){}});
+function tbl(head,pairs,n){if(!pairs.length)return '<p class="empty">기록 없음</p>';
+  return '<table><tr><th>'+head+'</th><th>건수</th><th>비율</th></tr>'+pairs.map(function(p){return '<tr><td>'+esc(p[0])+'</td><td>'+p[1]+'</td><td>'+(Math.round(p[1]/n*1000)/10)+'%</td></tr>';}).join('')+'</table>';}
+function report(){
+  var m=$('rMonth').value,list=R.filter(function(x){return x.ts.slice(0,7)===m;}),n=list.length,st=stats(list);
+  var days={};list.forEach(function(x){days[x.ts.slice(0,10)]=1;});var dn=Object.keys(days).length;
+  var top=st.A.slice().sort(function(a,b){return b[1]-a[1];})[0],lvTop=st.L.slice().sort(function(a,b){return b[1]-a[1];})[0];
+  var ex=list.some(function(x){return x.ex;});
+  $('paper').innerHTML='<h1>'+esc(S.name)+' 시설 이용 현황 보고</h1>'+
+  '<div class="meta"><span>대상 기간: '+m.replace('-','년 ')+'월</span><span>작성일: '+ymd(new Date())+'</span></div>'+
+  (ex?'<p style="color:#B3261E;font-weight:700;font-size:.9rem">※ 예시 기록이 포함되어 있습니다. 실제 보고 전 설정에서 예시 기록을 지우세요.</p>':'')+
+  '<h3>1. 개요</h3><table><tr><th>이용 건수(연인원)</th><th>운영일(기록 있는 날)</th><th>하루 평균</th></tr><tr><td>'+n+'건</td><td>'+dn+'일</td><td>'+(dn?Math.round(n/dn*10)/10:0)+'건</td></tr></table>'+
+  '<h3>2. 성별</h3>'+tbl('성별',st.G,n)+'<h3>3. 학교급</h3>'+tbl('학교급',st.L,n)+
+  '<h3>4. 공간·활동별 (중복 선택)</h3>'+tbl('공간·활동',st.A,n)+'<h3>5. 요일별</h3>'+tbl('요일',st.W,n)+
+  '<h3>6. 종합</h3><p class="sum">'+(n?m.replace('-','년 ')+'월 시설 이용은 총 '+n+'건이며, '+(lvTop?lvTop[0]+' 이용이 '+lvTop[1]+'건으로 가장 많았다. ':'')+(top?'공간·활동은 '+top[0]+'('+top[1]+'건) 이용이 가장 많았다.':''):'이 달에는 기록이 없습니다.')+'</p>'+
+  '<p class="hint" style="margin-top:10px">※ 개인정보를 받지 않으므로 수치는 방문 건수(연인원)입니다.</p>'+
+  '<div class="sign"><div><span>담당</span><i></i></div><div><span>팀장</span><i></i></div><div><span>센터장</span><i></i></div></div>';
+}
+
+/* ---------- 설정 ---------- */
+function fillSet(){$('sName').value=S.name;$('sPw').value=S.pw;$('sE').value=S.E.join('\n');$('sM').value=S.M.join('\n');$('sH').value=S.H.join('\n');$('sA').value=S.A.join('\n');}
+function lines(id){return $(id).value.split('\n').map(function(s){return s.trim();}).filter(Boolean);}
+function msg(t,bad){$('setMsg').textContent=t;$('setMsg').style.color=bad?'#B3261E':'';}
+$('saveSet').addEventListener('click',function(){
+  if(!/^\d{4}$/.test($('sPw').value)){msg('비밀번호는 숫자 4자리로 적어 주세요.',true);return;}
+  if(!lines('sA').length){msg('공간·활동을 하나 이상 적어 주세요.',true);return;}
+  S={name:$('sName').value.trim()||DEF.name,pw:$('sPw').value,E:lines('sE'),M:lines('sM'),H:lines('sH'),A:lines('sA')};
+  msg(save(SKEY,S)?'저장했어요. 입구 화면에 바로 반영됩니다.':'이 화면에서는 저장이 막혀 있어요. 파일로 열어 쓰세요.',false);
+  $('centerName').textContent=S.name;});
+$('getApp').addEventListener('click',function(){var b=this;fetch(location.pathname).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){download('시설이용기록_'+S.name+'.html',t,'text/html');},function(){var t='<!DOCTYPE html>\n'+document.documentElement.outerHTML;download('시설이용기록_'+S.name+'.html',t,'text/html');});});
+$('backup').addEventListener('click',function(){download(S.name+'_백업_'+ymd(new Date())+'.json',JSON.stringify({settings:S,records:R}),'application/json');msg('백업 파일을 내려받았어요.');});
+$('restore').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);if(!Array.isArray(d.records))throw 0;
+  var ids={};R.forEach(function(x){ids[x.id]=1;});var add=d.records.filter(function(x){return !ids[x.id];});R=R.concat(add);save(KEY,R);
+  if(d.settings){S=Object.assign({},DEF,d.settings);save(SKEY,S);$('centerName').textContent=S.name;}
+  msg('백업에서 기록 '+add.length+'건을 불러왔어요.');refresh();}catch(err){msg('백업 파일을 읽지 못했어요. 이 프로그램에서 저장한 .json 파일인지 확인해 주세요.',true);}};rd.readAsText(f);e.target.value='';});
+$('addSample').addEventListener('click',function(){var seed=7,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280;},pick=function(a){return a[Math.floor(rnd()*a.length)];};
+  for(var i=0;i<30;i++){var d=new Date();d.setDate(d.getDate()-Math.floor(rnd()*10));d.setHours(13+Math.floor(rnd()*8),Math.floor(rnd()*60));
+    var lv=pick(['초등','중등','중등','고등','학교 밖·기타']),sc=lv==='초등'?pick(S.E):lv==='중등'?pick(S.M):lv==='고등'?pick(S.H):'';
+    var a=[pick(S.A)];if(rnd()>.7){var b=pick(S.A);if(a.indexOf(b)<0)a.push(b);}
+    R.push({id:'ex'+Date.now()+i,ts:ymd(d)+' '+hm(d),g:pick(['남','여']),lv:lv,sc:sc||'',a:a,ex:1});}
+  save(KEY,R);msg('예시 기록 30건을 넣었어요. 통계 탭에서 확인하세요.');refresh();});
+$('delSample').addEventListener('click',function(){var b=R.length;R=R.filter(function(x){return !x.ex;});save(KEY,R);msg('예시 기록 '+(b-R.length)+'건을 지웠어요.');refresh();});
+$('wipe').addEventListener('click',function(){var b=this;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='한 번 더 누르면 모두 지워져요';setTimeout(function(){b.dataset.arm='';b.textContent='모든 기록 지우기';},4000);return;}
+  R=[];save(KEY,R);b.dataset.arm='';b.textContent='모든 기록 지우기';msg('모든 기록을 지웠어요.');refresh();});
+
+/* 처음 연 화면에 예시가 보이도록 */
+var seeded=true;try{seeded=!!localStorage.getItem('facility-seeded');}catch(e){}
+if(!R.length&&!seeded){try{localStorage.setItem('facility-seeded','1');}catch(e){}$('addSample').click();msg('');}
+kReset();
+})();
+</script>
+</body>
+</html>
