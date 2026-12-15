@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시설 이용 기록</title>
-<meta name="claude:search" content="청소년센터 공간별 이용대장을 대신하는 프로그램. 이용자가 방을 고르고 자율·프로그램 구분, 대표자 이름, 남녀와 초중고대성인 인원, 방별 추가 항목, 안전수칙 확인을 버튼으로 기록하고, 관리자는 공간별·교급별 통계, 엑셀 CSV, 월간 현황과 일일 이용대장을 인쇄한다. 흰 바탕 핫핑크 각진 디자인.">
+<meta name="claude:search" content="청소년센터 공간별 이용대장을 대신하는 프로그램. 이용자가 방을 고르고 자율·프로그램 구분, 대표자 이름, 남녀와 초중고대성인 인원, 방별 추가 항목, 안전수칙 확인을 버튼으로 기록하고, 관리자는 공간별·교급별 통계, 엑셀 CSV, 월간 현황과 일일 이용대장을 인쇄한다. 밝은 하늘빛 바탕과 층별 색깔의 둥근 큰 버튼 디자인.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 설계: PBS 강의실과 같은 흰 바탕·검정 글자·핫핑크·각진 테두리. 입구는 큰 버튼 6단계, 관리자는 요약 → 표 → 기록. 남목청소년센터 공간별 이용대장 양식을 그대로 옮김. */
-:root{color-scheme:light;--bg:#FFFFFF;--ink:#111111;--sub:#6E6E6E;--line:#E2E2E2;--pink:#E5007D;--pinkbg:#FDE8F2;--soft:#F6F6F6;--ok:#1E7B3C;--bad:#B3261E;
+/* 설계: 청소년기관용. 밝은 하늘빛 바탕, 파랑 주색, 층마다 다른 색, 둥글고 누르기 쉬운 큰 버튼. 인쇄물은 흑백. 입구는 큰 버튼 6단계, 관리자는 요약 → 표 → 기록. 남목청소년센터 공간별 이용대장 양식을 그대로 옮김. */
+:root{color-scheme:light;--bg:#F4F8FF;--ink:#1B2440;--sub:#5B6685;--line:#DCE4F2;--pink:#2F6BFF;--pinkbg:#E8EFFF;--soft:#EEF3FB;--ok:#16A36B;--bad:#E5484D;--sun:#FFC83D;--card:#FFFFFF;
 --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;word-break:keep-all}
@@ -275,10 +275,83 @@ td button.on{background:var(--ok);border-color:var(--ok);color:#fff}
 </form>
 </div>
 
+<style>
+/* ===== 청소년기관 디자인 ===== */
+body{background:var(--bg)}
+.bar{background:linear-gradient(100deg,#2F6BFF,#5B8CFF);border:0;color:#fff;padding:14px 20px}
+.bar b{color:#fff;font-size:1.05rem}.bar span{color:#DCE7FF}
+.bar .btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:999px}
+.btn{border-radius:12px;border-color:var(--line);background:var(--card)}
+.btn.p{background:var(--pink);border-color:var(--pink);box-shadow:0 3px 0 #1F4FCC}
+.eb{color:var(--pink)}
+.kiosk{gap:18px}
+.hello{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:0 2px 0 var(--line);border-left:8px solid var(--sun)}
+.hello b{font-size:1.5rem;font-weight:800}.hello span{color:var(--sub)}
+.kstep{display:inline-block;align-self:flex-start;background:var(--fc,var(--pink));color:#fff;border-radius:999px;padding:2px 12px;letter-spacing:.06em}
+.kroom{display:inline-block;align-self:flex-start;background:var(--card);border:2px solid var(--fc,var(--pink));color:var(--ink);border-radius:999px;padding:2px 12px}
+.kq{color:var(--ink)}
+.kdots i{height:8px;border-radius:99px;background:#D3DCEC}.kdots i.on{background:var(--fc,var(--pink))}
+.floor{background:var(--card);border-radius:20px;padding:12px;box-shadow:0 2px 0 var(--line)}
+.floor>b{align-self:center;padding:0;text-align:center;background:var(--fc);color:#fff;border-radius:14px;padding:10px 0;font-size:1rem}
+.kgrid button{border:0;border-radius:18px;background:var(--soft);color:var(--ink);box-shadow:0 4px 0 #C9D4E8;min-height:84px;transition:transform .08s}
+.kgrid button.room{background:#fff;border:2px solid var(--fc);box-shadow:0 4px 0 var(--fc)}
+.kgrid button:active{transform:translateY(3px);box-shadow:0 1px 0 #C9D4E8}
+.kgrid button[aria-pressed="true"]{background:var(--fc,var(--pink));color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.kgrid button small{color:var(--sub);margin-top:2px}
+.kgrid.big button{background:#fff;border:2px solid var(--fc,var(--pink));box-shadow:0 5px 0 var(--fc,var(--pink))}
+.kgrid.big button[aria-pressed="true"]{background:var(--fc,var(--pink));color:#fff}
+.kgrid.big button[aria-pressed="true"] small{color:#fff}
+.kbig{border:0;border-radius:18px;background:#fff;box-shadow:0 4px 0 #C9D4E8;color:var(--ink)}
+.kbig.p{background:var(--fc,var(--pink));color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.kbig:active{transform:translateY(3px)}
+.kin{border:3px solid var(--fc,var(--pink));border-radius:18px;background:#fff}
+.mx{border-collapse:separate;border-spacing:6px;background:var(--card);border-radius:20px;padding:6px}
+.mx th,.mx td{border:0;background:var(--soft);border-radius:12px}
+.mx th{background:transparent;color:var(--sub)}
+.mx td.g{background:transparent;color:var(--fc,var(--pink))}
+.step button{border:0;border-radius:50%;background:#fff;box-shadow:0 3px 0 #C9D4E8;color:var(--fc,var(--pink))}
+.ktotal{background:var(--card);border-radius:16px;padding:10px 16px;align-self:flex-start}
+.ktotal b{color:var(--fc,var(--pink))}
+.rules{border:0;border-radius:20px;background:var(--card);box-shadow:0 2px 0 var(--line);border-top:8px solid var(--fc,var(--pink))}
+.rules .note{background:#FFF6DA;border-radius:12px}
+.kdone b{color:var(--fc,var(--pink))}
+.tick{width:110px;height:110px;margin:0 auto 14px}
+.tick svg{width:100%;height:100%}
+.tick circle{fill:var(--ok)}
+.tick path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .15s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.tick path{stroke-dashoffset:0}}
+/* 관리자 */
+.admin h2{border-color:var(--line)}
+.tabs{border:0;gap:6px;background:var(--card);border-radius:14px;padding:5px;box-shadow:0 1px 0 var(--line)}
+.tabs button{border:0;border-radius:10px;background:transparent}
+.tabs button[aria-selected="true"]{background:var(--pink);color:#fff}
+.period button,.period input,.period select{border-radius:10px;border-color:var(--line);background:var(--card)}
+.period button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink)}
+.tiles{border:0;gap:10px;grid-template-columns:repeat(4,1fr)}
+.tile{border:0!important;background:var(--card);border-radius:18px;box-shadow:0 2px 0 var(--line);border-top:6px solid var(--pink)!important}
+.tile:nth-child(2){border-top-color:#16A36B!important}.tile:nth-child(3){border-top-color:#FF7A45!important}.tile:nth-child(4){border-top-color:#8B5CF6!important}
+.charts{border:0;gap:10px;margin-top:10px}
+.chart{border:0!important;background:var(--card);border-radius:18px;box-shadow:0 2px 0 var(--line)}
+.hb .t{border-radius:99px}.hb .t i{border-radius:99px;background:linear-gradient(90deg,#2F6BFF,#5B8CFF)}
+.tbl{border:0;border-radius:16px;background:var(--card);box-shadow:0 2px 0 var(--line)}
+td button{border-radius:8px;border-color:var(--line)}
+.mt tr.sum td{background:var(--pinkbg)}
+.set{border:0;gap:10px}.set label{border:0!important;background:var(--card);border-radius:16px;box-shadow:0 2px 0 var(--line)}
+.set input,.set select{border-radius:10px}
+.modal .box{border:0;border-radius:20px}
+.modal input.pw{border-radius:14px;border-color:var(--pink)}
+.rsel button,.rsel input,.rsel select{border-radius:10px;border-color:var(--line);background:var(--card)}
+.rsel button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.paper{border-radius:12px;--pink:#111;--pinkbg:#F1F1F1}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}}
+@media print{.paper .tiles .tile{box-shadow:none;border:1px solid #999!important}}
+</style>
 <script>
 /* ===== 공간 목록 (남목청소년센터 이용대장 양식 기준) =====
    kind: basic 기본 / space 사용공간 고르기 / pc 컴퓨터 번호 / chip 칩 수 / club 자치기구 / multi 다목적실(자율: 이용목적·전화, 지도자 확인)
    t: 이용 구분, note: 작성방법 안내, rules: 안전수칙 */
+var FC={'지하1층':'#8B5CF6','1층':'#FF7A45','2층':'#16A36B','3층':'#2F6BFF','4층':'#EC4899','5층':'#E8A100','기타':'#64748B'};
 var R4=['활동 후 뒷정리는 깨끗하게 합니다.','활동 중 몸이 아픈 친구는 선생님께 오세요.'];
 var MULTI_RULES=['활동 후 정리정돈을 합니다.','나갈 때 지도자 선생님께 인사합니다.','활동 중 몸이 아픈 친구는 선생님께 오세요.'];
 var CHIP_RULES=['음식물 섭취는 안됩니다.','활동 후 뒷정리는 깨끗하게 합니다.','이용기기를 던지거나 두드리지 마세요. 고장 시 수리비가 청구될 수 있습니다.','활동 중 몸이 아픈 친구는 선생님께 오세요.'];
@@ -337,13 +410,13 @@ function back(){var r=room(K.room);
   else if(step===2)step=r&&r.t.length>1?1:(S.fix?2:0);else if(step===1)step=S.fix?1:0;
   kRender();}
 function dots(){var h='<div class="kdots">';for(var i=0;i<6;i++)h+='<i class="'+(i<=step?'on':'')+'"></i>';return h+'</div>';}
-function head(n,q){return dots()+(K.room?'<span class="kroom">'+esc(K.room)+(K.type?' · '+esc(K.type)+' 이용':'')+'</span>':'')+'<span class="kstep">STEP '+n+'</span><div class="kq">'+q+'</div>';}
+function head(n,q){var fc=K.room&&room(K.room)?FC[room(K.room).f]:'';return (fc?'<style>#kiosk{--fc:'+fc+'}</style>':'')+dots()+(K.room?'<span class="kroom">'+esc(K.room)+(K.type?' · '+esc(K.type)+' 이용':'')+'</span>':'')+'<span class="kstep">STEP '+n+'</span><div class="kq">'+q+'</div>';}
 function kRender(){
   var k=$('kiosk'),h='',r=room(K.room);
-  if(step===9){k.innerHTML='<div class="kdone"><div><b>기록 완료!</b><p>안전하고 즐겁게 이용하세요</p></div></div>';timer=setTimeout(kReset,3000);return;}
+  if(step===9){k.innerHTML='<div class="kdone"><div><div class="tick" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><b>기록 완료!</b><p>안전하고 즐겁게 이용하세요</p></div></div>';timer=setTimeout(kReset,3000);return;}
   if(step===0){
     var fl=[];ROOMS.forEach(function(x){if(fl.indexOf(x.f)<0)fl.push(x.f);});
-    h=head(1,'어느 공간을 이용하나요?')+fl.map(function(f){return '<div class="floor"><b>'+esc(f)+'</b><div class="kgrid">'+ROOMS.filter(function(x){return x.f===f;}).map(function(x){return '<button type="button" data-room="'+esc(x.n)+'">'+esc(x.n)+'</button>';}).join('')+'</div></div>';}).join('');
+    h='<div class="hello"><b>반가워요!</b><span>이용할 공간을 눌러 주세요. 1분이면 끝나요.</span></div>'+head(1,'어느 공간을 이용하나요?')+fl.map(function(f){return '<div class="floor" style="--fc:'+(FC[f]||'#64748B')+'"><b>'+esc(f)+'</b><div class="kgrid">'+ROOMS.filter(function(x){return x.f===f;}).map(function(x){var nm=x.n.split('(');return '<button type="button" class="room" data-room="'+esc(x.n)+'">'+esc(nm[0])+(nm[1]?'<small>'+esc(nm[1].replace(')',''))+'</small>':'')+'</button>';}).join('')+'</div></div>';}).join('');
   }else if(step===1){
     h=head(2,'어떻게 이용하나요?')+'<div class="kgrid big">'+r.t.map(function(t){return '<button type="button" data-type="'+t+'">'+t+' 이용<small>'+(t==='자율'?'친구들끼리 자유롭게':'센터 프로그램 참여')+'</small></button>';}).join('')+'</div>';
   }else if(step===2){
