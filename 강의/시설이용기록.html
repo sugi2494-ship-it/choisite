@@ -347,7 +347,7 @@ function kRender(){
   }else if(step===1){
     h=head(2,'어떻게 이용하나요?')+'<div class="kgrid big">'+r.t.map(function(t){return '<button type="button" data-type="'+t+'">'+t+' 이용<small>'+(t==='자율'?'친구들끼리 자유롭게':'센터 프로그램 참여')+'</small></button>';}).join('')+'</div>';
   }else if(step===2){
-    h=head(3,esc(whoLabel(r,K.type))+'을 적어 주세요')+'<input class="kin" id="kWho" value="'+esc(K.who)+'" autocomplete="off" aria-label="'+esc(whoLabel(r,K.type))+'"><div class="kerr" id="kErr"></div><div class="krow"><button class="kbig p" type="button" id="kNext">다음</button></div>';
+    h=head(3,esc(whoLabel(r,K.type))+'을 적어 주세요')+'<input class="kin" id="kWho" type="text" inputmode="text" enterkeyhint="next" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="여기를 눌러 입력하세요" value="'+esc(K.who)+'" aria-label="'+esc(whoLabel(r,K.type))+'"><div class="kerr" id="kErr"></div><div class="krow"><button class="kbig p" type="button" id="kNext">다음</button></div>';
   }else if(step===3){
     var t=ppl(K);
     h=head(4,'함께 이용하는 인원을 눌러 주세요')+'<p class="hint" style="margin:0">나를 포함해서 교급·성별로 숫자를 올려 주세요.</p>'+
@@ -358,7 +358,7 @@ function kRender(){
     if(r.kind==='space')h=head(5,'사용하는 공간을 모두 골라 주세요')+'<div class="kgrid big">'+r.spaces.map(function(s){return '<button type="button" data-sp="'+esc(s)+'" aria-pressed="'+(K.sp.indexOf(s)>-1)+'">'+esc(s)+'</button>';}).join('')+'</div>';
     else if(r.kind==='pc')h=head(5,'몇 번 컴퓨터를 쓰나요?')+'<div class="kgrid big">'+r.pcs.map(function(s){return '<button type="button" data-pc="'+esc(s)+'" aria-pressed="'+(K.pc===s)+'">'+esc(s)+'</button>';}).join('')+'</div>';
     else if(r.kind==='chip')h=head(5,'칩을 몇 개 받나요?')+'<div class="step" style="justify-content:flex-start;gap:12px"><button type="button" id="cm" style="width:64px;height:64px">−</button><b style="font-size:2rem" id="cv">'+K.chip+'</b><button type="button" id="cp" style="width:64px;height:64px">+</button></div>';
-    else h=head(5,'이용 목적을 적어 주세요')+'<input class="kin" id="kPur" value="'+esc(K.purpose)+'" placeholder="예: 동아리 연습, 모둠 과제" aria-label="이용 목적">'+(S.tel==='1'?'<label class="hint" style="font-weight:700;color:var(--ink)">대표자 전화번호 (선택)<input class="kin" id="kTel" inputmode="tel" value="'+esc(K.tel)+'" style="margin-top:6px"></label>':'');
+    else h=head(5,'이용 목적을 적어 주세요')+'<input class="kin" id="kPur" type="text" enterkeyhint="done" autocomplete="off" value="'+esc(K.purpose)+'" placeholder="예: 동아리 연습, 모둠 과제" aria-label="이용 목적">'+(S.tel==='1'?'<label class="hint" style="font-weight:700;color:var(--ink)">대표자 전화번호 (선택)<input class="kin" id="kTel" inputmode="tel" value="'+esc(K.tel)+'" style="margin-top:6px"></label>':'');
     var ok=r.kind==='space'?K.sp.length>0:r.kind==='pc'?!!K.pc:true;
     h+='<div class="kerr" id="kErr"></div><div class="krow"><button class="kbig p" type="button" id="kNext"'+(ok?'':' disabled')+'>다음</button></div>';
   }else if(step===5){
@@ -374,11 +374,14 @@ function kRender(){
   k.querySelectorAll('[data-sp]').forEach(function(b){b.addEventListener('click',function(){var s=b.dataset.sp,i=K.sp.indexOf(s);if(i>-1)K.sp.splice(i,1);else K.sp.push(s);kRender();});});
   k.querySelectorAll('[data-pc]').forEach(function(b){b.addEventListener('click',function(){K.pc=b.dataset.pc;kRender();});});
   if($('cm')){$('cm').addEventListener('click',function(){K.chip=Math.max(0,K.chip-1);$('cv').textContent=K.chip;});$('cp').addEventListener('click',function(){K.chip=Math.min(99,K.chip+1);$('cv').textContent=K.chip;});}
-  var nx=$('kNext');if(nx)nx.addEventListener('click',function(){
-    if(step===2){var v=$('kWho').value.trim();if(!v){$('kErr').textContent=whoLabel(r,K.type)+'을 적어 주세요.';$('kWho').focus();return;}K.who=v;}
-    if(step===4&&$('kPur')){K.purpose=$('kPur').value.trim();K.tel=$('kTel')?$('kTel').value.trim():'';}
+  var nx=$('kNext');if(nx)nx.addEventListener('click',function(){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}catch(e){}
+    if(step===2){var v=(($('kWho').value||'')+'').trim()||(K.who||'').trim();if(!v){$('kErr').textContent=whoLabel(r,K.type)+'을 적어 주세요.';$('kWho').focus();return;}K.who=v;}
+    if(step===4&&$('kPur')){K.purpose=($('kPur').value||K.purpose||'').trim();K.tel=$('kTel')?($('kTel').value||K.tel||'').trim():'';}
     next();});
-  if($('kWho')){$('kWho').focus();$('kWho').addEventListener('keydown',function(e){if(e.key==='Enter')nx.click();});}
+  function keep(id,f){var el=$(id);if(!el)return;var up=function(){K[f]=el.value;};['input','change','keyup','compositionupdate','compositionend','blur'].forEach(function(ev){el.addEventListener(ev,up);});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();up();nx.click();}});}
+  keep('kWho','who');keep('kPur','purpose');keep('kTel','tel');
+  if($('kWho')&&window.matchMedia&&window.matchMedia('(pointer:fine)').matches){try{$('kWho').focus({preventScroll:true});}catch(e){}}
   var go=$('kGo');if(go)go.addEventListener('click',function(){
     var d=new Date();R.push({id:Date.now()+''+Math.floor(Math.random()*1000),ts:ymd(d)+' '+hm(d),room:K.room,type:K.type,who:K.who,c:K.c,sp:K.sp.slice(),pc:K.pc,chip:K.chip,purpose:K.purpose,tel:K.tel,safe:1,tidy:0,greet:0});
     save(KEY,R);step=9;kRender();});
