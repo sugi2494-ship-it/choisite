@@ -271,22 +271,17 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-tag">LECTURE</div>
-      <h2 class="title">강의안 (비공개)</h2>
+      <h2 class="title">강의안</h2>
     </div>
     <div class="lockbox">
       <div class="lockrow">
-        <div class="lock-ic">🔒</div>
+        <div class="lock-ic">📊</div>
         <div>
           <h3>퍼스널컬러 강사용 슬라이드 (3종)</h3>
-          <p class="desc">자격과정용 · 특강용 · 남자용 — 비밀번호를 입력하세요.</p>
+          <p class="desc">자격과정용 · 특강용 · 남자용 — 눌러서 바로 열어 보세요.</p>
         </div>
       </div>
-      <div class="pwrow">
-        <input type="password" id="pw" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')tryUnlock()">
-        <button class="btn btn-primary" onclick="tryUnlock()">열기</button>
-      </div>
-      <div class="pwmsg" id="pwmsg"></div>
-      <div class="unlocked" id="unlocked">
+      <div class="unlocked show" id="unlocked" style="margin-top:4px;padding-top:0;border-top:0">
         <div class="lecbtns">
           <a class="btn btn-primary" href="자료/퍼스널컬러_자격과정.pdf" target="_blank">📊 자격과정용</a>
           <a class="btn btn-primary" href="자료/퍼스널컬러_특강.pdf" target="_blank">📊 특강용</a>
