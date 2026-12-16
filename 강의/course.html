@@ -589,7 +589,8 @@ function roomCode(){
   if(isNaN(n)&&window.course&&course.no) n=parseInt(course.no,10);
   if(isNaN(n)&&typeof courseIdx!=='undefined'&&courseIdx>=0) n=courseIdx+1;
   if(isNaN(n)) return null;
-  return '1004';
+  var d=String(n);
+  return d.length===1 ? d+d+d+d : d.length===2 ? d+d : d.slice(0,4);
 }
 function rgUnlock(){
   var exp=roomCode();
