@@ -671,7 +671,9 @@ function renderStudent(){
       +'<p class="small" style="margin-top:6px">강사에게 문의해 주세요.</p></div>';
     return;
   }
-  a.innerHTML='<div class="split" style="grid-template-columns:minmax(0,1fr)"><div>'
+  var LIVE=(course&&course.live_code)?'<a href="/live.html?r='+encodeURIComponent(course.live_code)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#E5007F;color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 16px;font-weight:800;font-size:16px;text-decoration:none">'
+    +'<span>💬 실시간 소통방 입장<small style="display:block;font-weight:500;font-size:12.5px;opacity:.9;margin-top:3px">닉네임만 넣으면 바로 들어가요 · 강의 중 자료도 여기로 받아요</small></span><span>'+ARROW+'</span></a>':'';
+  a.innerHTML=LIVE+'<div class="split" style="grid-template-columns:minmax(0,1fr)"><div>'
     + pairs.map(function(x,ix){
         var nm=x.l||('강의 자료 '+(ix+1));
         var isW=/\.html?(\?|$)/i.test(x.u);
@@ -689,6 +691,7 @@ function tUnlock(){
     document.getElementById('teacherArea').innerHTML=(course&&course.teacher_url)
       ? '<a class="btn btn-solid" href="'+esc(course.teacher_url)+'" target="_blank" rel="noopener">강의 슬라이드 열기 '+ARROW+'</a>'
       : '<div class="note"><h4>등록된 강의안이 없습니다</h4><p class="small" style="margin-top:6px">운영자 관리에서 업로드하세요.</p></div>';
+    if(course&&course.live_code) document.getElementById('teacherArea').innerHTML+=' <a class="btn" href="/live-host.html" target="_blank" rel="noopener">💬 실시간 소통방 진행 화면 '+ARROW+'</a>';
   } else { msg.className='stat err'; msg.textContent='비밀번호가 올바르지 않습니다.'; }
 }
 

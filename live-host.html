@@ -769,7 +769,7 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
   }
   function renderM(){
     $('#matList').innerHTML = mats.length ? mats.map(a => `
-      <div class="mat"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><button data-mdel="${a.id}">삭제</button></div>`).join('')
+      <div class="mat"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><button data-msend="${a.id}" style="background:#E5007F;color:#fff;border:0;padding:6px 10px;border-radius:8px;font-weight:700;white-space:nowrap">💬 채팅에 보내기</button><button data-mdel="${a.id}">삭제</button></div>`).join('')
       : '<p class="empty">공유한 자료 없음</p>';
   }
 
@@ -785,6 +785,14 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
       if (a==='delete') { msgs.delete(id); if (room.spotlight_id===id) hostRoom('spotlight',''); }
       else { const m = msgs.get(id); if (m) m.answered = !m.answered; }
       renderAll(); return;
+    }
+    const ms = e.target.closest('[data-msend]');
+    if (ms) {
+      const a = mats.find(x => x.id === +ms.dataset.msend); if (!a) return;
+      ms.disabled = true;
+      try { const { error } = await sb.rpc('live_host_say2', { p_pw: pw, p_room: room.id, p_body: '📎 자료 도착 — 눌러서 열어 보세요', p_attach_url: a.url, p_attach_name: a.title, p_attach_kind: 'link' }); if (error) throw error; toast('채팅방에 자료 보냄'); loadAll(); }
+      catch(_) { toast('보내기 실패 · 채팅이 켜져 있는지 확인'); }
+      ms.disabled = false; return;
     }
     const d = e.target.closest('[data-mdel]');
     if (d) {
@@ -1543,11 +1551,20 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
   if ($('#mineQrBtn')) $('#mineQrBtn').onclick = () => qrAndLink('내 천간 자료 받기 · 2027 나의 색', 'https://www.pbscolor.com/concert/mine/', '📥 사주 QR에서 확인한 나의 천간(일간)을 골라 내 자료를 받아 가세요', '📥 내 천간 자료 받기 (10종)');
   $('#dxQrBtn').onclick = () => qrAndLink('컬러강점 진단 (48문항)', 'https://www.pbscolor.com/book48.html', '🎨 지금 컬러강점 진단을 해 보세요 — 아래 버튼을 누르면 바로 시작돼요', '🎨 컬러강점 진단 시작하기 (48문항)');
   /* 리셋: 출석·닉네임·책·현장구매·채팅·추첨을 행사 전 상태로 (입금 체크·명단은 유지) */
+  let resetArm = 0;
   $('#resetBtn').onclick = async () => {
-    if (!confirm('행사 전 상태로 리셋할까요?\n\n지우는 것: 출석, 닉네임, 책 드림, 현장 책 구매, 현장 등록(명단 번호 뒤에 추가된 분), 채팅, 행운권 당첨\n남는 것: 명단, 참가 구분, 입금 체크, 비고, 선물 목록')) return;
-    if (!confirm('정말 리셋할까요? 되돌릴 수 없어요.')) return;
-    try { const { error } = await sb.rpc('live_host_reset_event', { p_pw: pw, p_room: room.id }); if (error) throw error; toast('리셋 완료 — 행사 전 상태예요'); loadAll(); try { await loadGifts(); } catch(_){} } catch(e) { toast('리셋 실패: ' + (e.message || e)); }
+    const b = $('#resetBtn');
+    if (Date.now() - resetArm > 5000) {
+      resetArm = Date.now(); b.textContent = '⚠️ 한 번 더 누르면 리셋';
+      setTimeout(() => { if (Date.now() - resetArm >= 5000) b.textContent = '🔄 리셋하기'; }, 5100);
+      return toast('리셋하려면 5초 안에 한 번 더 누르세요 (출석·채팅·행운권 당첨이 지워져요)');
+    }
+    resetArm = 0; b.textContent = '🔄 리셋 중…'; b.disabled = true;
+    try { const { error } = await sb.rpc('live_host_reset_event', { p_pw: pw, p_room: room.id }); if (error) throw error; toast('리셋 완료 — 행사 전 상태예요'); loadAll(); try { await loadGifts(); } catch(_){} }
+    catch(e) { toast('리셋 실패: ' + ((e && e.message) || '다시 눌러 주세요')); }
+    finally { b.textContent = '🔄 리셋하기'; b.disabled = false; }
   };
+
   $('#csQrBtn').onclick = async () => {
     if (!($('#qrFull').hidden || $('#qrLinkInfo').hidden)) return toggleQR(false);
     const U = 'https://www.pbscolor.com/academy/courses/?apply=cs';
