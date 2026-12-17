@@ -678,7 +678,22 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
       sb.from('live_materials').select('*').eq('room_id', room.id).order('created_at', {ascending:false})
     ]);
     msgs = new Map((m.data||[]).map(x => [x.id, x])); mats = a.data || [];
+    await loadClsMats();
     renderAll();
+  }
+  /* 강의실(course.html)에 올려 둔 자료 — 대표님만 보이고, 누른 것만 채팅으로 공유 */
+  let clsMats = [], clsFor = null;
+  async function loadClsMats(){
+    if (!room || clsFor === room.code) return; clsFor = room.code; clsMats = [];
+    try {
+      const { data } = await sb.from('pbs_site_config').select('value').eq('key','classes_config').maybeSingle();
+      const c = ((data && data.value) || []).find(x => x && x.live_code && String(x.live_code).toUpperCase() === String(room.code).toUpperCase());
+      if (!c) return;
+      const abs = u => /^https:\/\//.test(u) ? u : 'https://www.pbscolor.com' + encodeURI(u.startsWith('/') ? u : '/강의/' + u);
+      const seen = new Set();
+      [[c.student_url,c.student_label||'수강생 자료 1'],[c.student_url2,c.student_label2||'수강생 자료 2'],[c.student_url3,c.student_label3||'수강생 자료 3'],[c.teacher_url,'강의 슬라이드'],[c.proposal_url,'강의기획안']]
+        .forEach(([u,t]) => { if (!u) return; const a = abs(String(u).trim()); if (seen.has(a)) return; seen.add(a); clsMats.push({ url: a, title: t }); });
+    } catch(_){}
   }
   function subscribe(){
     channels.forEach(c => sb.removeChannel(c)); channels = [];
@@ -768,10 +783,13 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
     if (atBottom) box.scrollTop = box.scrollHeight;
   }
   function renderM(){
-    $('#matList').innerHTML = mats.length ? mats.map(a => `
-      <div class="mat"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><button data-msend="${a.id}" style="background:#E5007F;color:#fff;border:0;padding:6px 10px;border-radius:8px;font-weight:700;white-space:nowrap">💬 채팅에 보내기</button><button data-mdel="${a.id}">삭제</button></div>`).join('')
-      : '<p class="empty">공유한 자료 없음</p>';
+    const btn = 'background:#E5007F;color:#fff;border:0;padding:6px 10px;border-radius:8px;font-weight:700;white-space:nowrap';
+    const cls = clsMats.length ? '<p style="font-size:12.5px;font-weight:800;color:var(--pbs);margin:4px 0 8px">📚 강의실 자료 — 수강생에게는 안 보여요 · 누른 것만 채팅방에 공유</p>'
+      + clsMats.map((a,i) => `<div class="mat"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><button data-csend="${i}" style="${btn}">💬 채팅에 보내기</button></div>`).join('') : '';
+    const own = mats.map(a => `<div class="mat"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><button data-msend="${a.id}" style="${btn}">💬 채팅에 보내기</button><button data-mdel="${a.id}">삭제</button></div>`).join('');
+    $('#matList').innerHTML = cls + (own ? (cls ? '<p style="font-size:12.5px;font-weight:800;color:var(--ink3);margin:14px 0 8px">자료실 (수강생 자료실 탭에도 보여요)</p>' : '') + own : (cls ? '' : '<p class="empty">공유한 자료 없음</p>'));
   }
+
 
   document.addEventListener('click', async e => {
     const b = e.target.closest('[data-a]');
@@ -785,6 +803,13 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
       if (a==='delete') { msgs.delete(id); if (room.spotlight_id===id) hostRoom('spotlight',''); }
       else { const m = msgs.get(id); if (m) m.answered = !m.answered; }
       renderAll(); return;
+    }
+    const cs = e.target.closest('[data-csend]');
+    if (cs) {
+      const a = clsMats[+cs.dataset.csend]; if (!a) return; cs.disabled = true;
+      try { const { error } = await sb.rpc('live_host_say2', { p_pw: pw, p_room: room.id, p_body: '📎 자료 도착 — 눌러서 열어 보세요', p_attach_url: a.url, p_attach_name: a.title, p_attach_kind: 'link' }); if (error) throw error; toast('채팅방에 자료 보냄'); loadAll(); }
+      catch(_) { toast('보내기 실패 · 채팅이 켜져 있는지 확인'); }
+      cs.disabled = false; return;
     }
     const ms = e.target.closest('[data-msend]');
     if (ms) {
