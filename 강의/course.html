@@ -658,7 +658,10 @@ fetch(U+'/rest/v1/pbs_site_config?key=eq.classes_config&select=value',{headers:H
      }).join('');
    }
    renderStudent();
-   bdLoad();
+   if(course.live_code){ /* 실시간 소통방이 있는 강의실은 질문·소감·후기 게시판 숨김 (채팅방에서 진행) */
+     var gb=document.getElementById('게시판'); if(gb) gb.style.display='none';
+     var na=document.querySelector('#nav a[href="#게시판"]'); if(na) na.style.display='none';
+   } else bdLoad();
  }).catch(function(e){});
 
 function renderStudent(){
