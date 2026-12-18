@@ -542,14 +542,14 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="/assets/js/pdfjs/pdf.min.js"></script>
 <script>
 (() => {
   const SB_URL = 'https://oqxlsnyuwtmjmbhgzjoz.supabase.co';
   const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xeGxzbnl1d3Rtam1iaGd6am96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTc5NDksImV4cCI6MjA5MjMzMzk0OX0.C-PPch12eVru2xhuU80WPYdBj5CJb1Py8m1-OsaGZW8';
   const AUD_URL = 'https://www.pbscolor.com/live.html?r=';
   const sb = window.supabase.createClient(SB_URL, SB_KEY);
-  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/js/pdfjs/pdf.worker.min.js';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ss = { get(k){ try{return sessionStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{ v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){} } };
@@ -892,9 +892,9 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
   const ENGC = { RED:'#FF3366', YELLOW:'#E0951A', GREEN:'#00A878', BLUE:'#0077B6' };
   function engBadge(e){ return ENGC[e] ? `<span class="eb" style="background:${ENGC[e]}">${e}</span>` : ''; }
   /* 링크 버튼 */
-  function getLinks(){ const D = [{ t: '컬러강점 진단 시작하기 (48문항)', u: 'https://www.pbscolor.com/book48.html' }, { t: '📕 나의 컬러강점 엔진 결과지 보기', u: 'https://www.pbscolor.com/assets/live/concert-engine.pdf' }, { t: '🔮 2027 나의 컬러리듬 보기', u: 'https://www.pbscolor.com/2027color/color/' }, { t: '🌀 10년 대운과 귀인 지혜 받기', u: 'https://www.pbscolor.com/concert/mine/' }, { t: '🎓 컬러강점 자격과정 신청', u: 'https://www.pbscolor.com/academy/courses/?apply=cs' }];
+  function getLinks(){ const D = [{ t: '컬러강점 진단 시작하기 (48문항)', u: 'https://www.pbscolor.com/book48.html' }, { t: '📕 나의 컬러강점 엔진 결과지 보기', u: 'https://www.pbscolor.com/assets/live/concert-engine.pdf' }, { t: '🔮 2027 나의 컬러리듬 보기', u: 'https://www.pbscolor.com/2027color/color/' }, { t: '🌀 10년 대운과 귀인 지혜 받기', u: 'https://www.pbscolor.com/saju/' }, { t: '🎓 컬러강점 자격과정 신청', u: 'https://www.pbscolor.com/academy/courses/?apply=cs' }];
     const L = ls.get('pbs_live_links', null); if (!L) return D;
-    L.forEach(x => { if (x.u === 'https://www.pbscolor.com/2027color/' || x.u === 'https://pbscolor-2027.pages.dev/?c=1') { x.u = 'https://www.pbscolor.com/concert/mine/'; x.t = '🌀 10년 대운과 귀인 지혜 받기'; } });
+    L.forEach(x => { if (x.t && x.t.indexOf('10년 대운')>=0) x.u = 'https://www.pbscolor.com/saju/'; if (x.u === 'https://www.pbscolor.com/2027color/' || x.u === 'https://pbscolor-2027.pages.dev/?c=1') { x.u = 'https://www.pbscolor.com/saju/'; x.t = '🌀 10년 대운과 귀인 지혜 받기'; } });
     D.forEach(d => { if (!L.some(x => x.u === d.u) && !ls.get('pbs_live_links_seen_' + d.u, false)) { L.push(d); ls.set('pbs_live_links_seen_' + d.u, true); } }); ls.set('pbs_live_links', L); return L; }
   function renderLinks(){
     const L = getLinks();
@@ -970,15 +970,23 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
     } finally { $('#loading').hidden = true; }
   };
   function resetStage(){ pdf=null; $('#slide').hidden=true; $('#emptyStage').hidden=false; $('#slideFoot').hidden=true; $('#navL').hidden=$('#navR').hidden=true; }
+  /* PDF.js가 안 될 때: 브라우저 기본 PDF 보기로 무대에 띄움 */
+  function pdfFallback(src){
+    const w = $('#canvasWrap'); let f = $('#pdfFrame');
+    if (!f) { f = document.createElement('iframe'); f.id = 'pdfFrame'; f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:2'; w.appendChild(f); }
+    f.src = src + '#page=1&view=Fit'; f.hidden = false;
+    $('#emptyStage').hidden = true; toast('기본 PDF 보기로 열었어요 · 화면 안 PDF를 눌러 넘기세요');
+  }
   async function loadPdf(src, startPage){
-    if (!window.pdfjsLib) { toast('PDF 기능을 불러오지 못함 · 새로고침'); return; }
+    const pf = $('#pdfFrame'); if (pf) pf.hidden = true;
+    if (!window.pdfjsLib) { pdfFallback(src); return; }
     $('#loading').hidden = false; $('#loading').textContent = 'PDF 불러오는 중';
     try {
       pdf = await pdfjsLib.getDocument({ url: src }).promise;
       page = Math.min(Math.max(1, startPage||1), pdf.numPages);
       $('#emptyStage').hidden = true; $('#slide').hidden = false; $('#slideFoot').hidden = false; $('#navL').hidden=$('#navR').hidden=false;
       await render(page);
-    } catch(e) { toast('PDF 열기 실패'); resetStage(); }
+    } catch(e) { pdfFallback(src); }
     finally { $('#loading').hidden = true; }
   }
   async function render(n){
@@ -1643,8 +1651,8 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
   };
   $('#dwQrBtn').onclick = async () => {
     if (!($('#qrFull').hidden || $('#qrLinkInfo').hidden)) return toggleQR(false);
-    showLinkQR('10년 대운과 귀인 지혜 · 생년월일 넣기', 'https://www.pbscolor.com/concert/mine/');
-    try { const { error } = await sb.rpc('live_host_say2', { p_pw: pw, p_room: room.id, p_body: '', p_attach_url: 'https://www.pbscolor.com/concert/mine/', p_attach_name: '🌀 10년 대운과 귀인 지혜 받기', p_attach_kind: 'link' }); if (error) throw error; toast('채팅방에도 링크 보냄'); loadAll(); } catch(e) { toast('채팅 링크 보내기 실패 · 채팅이 켜져 있는지 확인'); }
+    showLinkQR('10년 대운과 귀인 지혜 · 생년월일 넣기', 'https://www.pbscolor.com/saju/');
+    try { const { error } = await sb.rpc('live_host_say2', { p_pw: pw, p_room: room.id, p_body: '', p_attach_url: 'https://www.pbscolor.com/saju/', p_attach_name: '🌀 10년 대운과 귀인 지혜 받기', p_attach_kind: 'link' }); if (error) throw error; toast('채팅방에도 링크 보냄'); loadAll(); } catch(e) { toast('채팅 링크 보내기 실패 · 채팅이 켜져 있는지 확인'); }
   };
   $('#qrBtn').onclick = () => toggleQR(); $('#qrClose').onclick = () => toggleQR(false); $('#qrSmall').onclick = () => toggleQR(true);
   $('#sideBtn').onclick = () => {
