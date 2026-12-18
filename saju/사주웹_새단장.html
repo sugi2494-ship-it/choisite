@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>나의 사주 풀이 — PBS컬러랩</title>
+<title>나의 인생 풀이 — PBS컬러랩</title>
 <meta name="description" content="생년월일을 넣으면 평생의 지도가 나옵니다. 동양 사주·서양 점성술·자미두수를 한자리에서.">
 <meta name="theme-color" content="#faf7f1">
 <meta property="og:type" content="website">
-<meta property="og:title" content="나의 사주 풀이 — PBS컬러랩">
+<meta property="og:title" content="나의 인생 풀이 — PBS컬러랩">
 <meta property="og:description" content="생년월일을 넣으면 평생의 지도가 나온단다.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -961,7 +961,7 @@ h2 .n{ display:none !important; }
   <div class="brandbar"><span class="bb1">PBS컬러랩</span><span class="bb2">컬러주역</span></div>
   <div class="herorow">
     <div class="heroL">
-      <h1>나의 사주 풀이</h1>
+      <h1>나의 인생 풀이</h1>
       <p class="hsub">생년월일만 넣으면 바로 나온단다.</p>
       <div class="herochips">
         <span>사주 명리</span><span>서양 점성술</span><span>자미두수</span><span>휴먼디자인</span>
@@ -5046,7 +5046,7 @@ function renderDigest(){
   /* ── 표지 ── */
   h+=`<div class="pcover">
     <div class="pcb">萬 歲 曆 神 託</div>
-    <div class="pct">${src.name?esc(src.name):'사주 풀이'}</div>
+    <div class="pct">${src.name?esc(src.name):'인생 풀이'}</div>
     <div class="pcs">${src.y}년 ${src.m}월 ${src.d}일 ${src.noTime?'(시각 모름)':src.hh+'시 '+src.mi+'분'} · ${esc(src.cityName)} · ${r.input.gender==='F'?'여자':'남자'} · 만 ${AGE}세</div>
     <div class="pcg">${r.pillars.slice().reverse().map(p=>p.gz?`<span><b>${p.gz.han}</b><i>${p.gz.kor}</i></span>`:`<span><b>··</b><i>시각 모름</i></span>`).join('')}</div>
     <div class="pcd">${ILGAN_TXT[dg]?ILGAN_TXT[dg].t:''}</div>
@@ -7258,7 +7258,7 @@ function gateStar(n){ GSTAR=n; document.querySelectorAll('.gatecard .stars butto
 function gateSend(){
   const tx=(document.getElementById('gatetx')||{}).value||'';
   if(!GSTAR && tx.trim().length<5){ const c=document.querySelector('.gatecard'); if(c){ c.classList.add('shake'); setTimeout(()=>c.classList.remove('shake'),700); } return; }
-  const txt=(GSTAR?'★'.repeat(GSTAR)+' ':'')+tx.trim()+(tx.trim()?'\n\n':'')+'#PBS컬러랩 #최해숙의컬러콘서트 #나의사주풀이';
+  const txt=(GSTAR?'★'.repeat(GSTAR)+' ':'')+tx.trim()+(tx.trim()?'\n\n':'')+'#PBS컬러랩 #최해숙의컬러콘서트 #나의인생풀이';
   try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{}); }catch(e){}
   try{ localStorage.setItem('pbs_review_done','1'); }catch(e){}
   try{ window.open('https://instagram.com/pbscolor_ceo','_blank','noopener'); }catch(e){}
