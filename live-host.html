@@ -708,7 +708,7 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
     }).subscribe());
   }
   async function reloadMats(){ const { data } = await sb.from('live_materials').select('*').eq('room_id', room.id).order('created_at',{ascending:false}); mats = data||[]; renderM(); counts(); }
-  setInterval(() => { if (room && document.visibilityState==='visible') { loadAll(); loadJoins(); } }, 20000);
+  setInterval(() => { if (room && document.visibilityState==='visible') { loadAll(); loadJoins(); } }, 4000);
 
   let online = new Map(), onlineEng = new Map(), joins = [], presH = null;
   function presenceHost(){
