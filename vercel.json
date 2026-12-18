@@ -28,6 +28,14 @@
   ],
   "rewrites": [
     {
+      "source": "/saju",
+      "destination": "/saju/사주웹_새단장.html"
+    },
+    {
+      "source": "/saju/",
+      "destination": "/saju/사주웹_새단장.html"
+    },
+    {
       "source": "/consulting",
       "destination": "/consulting.html"
     },
