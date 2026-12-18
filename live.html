@@ -156,6 +156,10 @@ button{cursor:pointer;border:0;background:none}
 .send:disabled{background:#F2A6CC}
 .composer .hint{position:absolute;left:0;right:0;bottom:100%;text-align:center;pointer-events:none}
 .composer.hide{display:none}
+/* 입력창을 위쪽(탭 바로 아래)에 고정 — 휴대폰 하단 바에 가리지 않게 */
+.top .composer{position:static;margin:8px -4px 2px}
+.top .composer-in{max-width:none;border:1.5px solid var(--pbs);border-radius:16px;padding:8px}
+
 /* 후기 탭 */
 .tabs{grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important}
 .rv-form{margin:14px 12px;padding:18px 16px;background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
@@ -297,6 +301,7 @@ button{cursor:pointer;border:0;background:none}
 <div class="win-pop" id="winPop" hidden><div class="wp-card"><p class="wp-ey" id="wpEy">🎁 행운권 당첨</p><img id="wpImg" alt="" hidden style="width:150px;height:150px;object-fit:cover;border-radius:16px;margin:8px auto 4px;box-shadow:0 6px 18px rgba(0,0,0,.15)"><h2 id="wpGift"></h2><div id="wpNames"></div><p class="wp-me" id="wpMe" hidden>축하합니다! 무대 앞으로 와 주세요 🎉</p><button id="wpClose">닫기</button></div></div>
 <div class="toast" id="toast"></div>
 
+<script>(function(){var c=document.getElementById('composer'),t=document.querySelector('#room .tabs');if(c&&t)t.after(c);})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
