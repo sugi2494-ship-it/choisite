@@ -1087,6 +1087,51 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
       t += gap; gap = Math.max(0.035, gap * 0.965);
     }
   }
+  /* 뽑기 배경음: 점점 빨라지는 킥·베이스 + 올라가는 신스 아르페지오 + 끝에 솟는 라이저 */
+  function drawMusic(c, t0, dur){
+    const out = c.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 4;
+    const mg = c.createGain(); mg.gain.value = 0.9; out.connect(mg).connect(c.destination);
+    const mtof = m => 440 * Math.pow(2, (m-69)/12);
+    const arp = [0,4,7,12,16,12,7,4];
+    let t = t0, i = 0;
+    while (t < t0 + dur - 0.02){
+      const p = (t - t0) / dur;
+      const step = 60 / (128 + p*96) / 4;         // 16분음표, 128→224bpm
+      const shift = Math.floor(p*4);               // 구간마다 반음씩 위로
+      const root = 60 + shift*2;
+      // 신스 아르페지오
+      const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(root + 12 + arp[i % arp.length]);
+      const o2 = c.createOscillator(); o2.type = 'square'; o2.frequency.value = o.frequency.value * 1.005;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400 + p*5200; lp.Q.value = 6;
+      const g = c.createGain(); const v = 0.07 + p*0.08;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t+0.008); g.gain.exponentialRampToValueAtTime(0.0001, t+step*0.95);
+      o.connect(lp); o2.connect(lp); lp.connect(g).connect(out);
+      o.start(t); o2.start(t); o.stop(t+step); o2.stop(t+step);
+      if (i % 4 === 0){ // 킥 + 베이스 (4박)
+        const k = c.createOscillator(); const kg = c.createGain();
+        k.frequency.setValueAtTime(160, t); k.frequency.exponentialRampToValueAtTime(42, t+0.14);
+        kg.gain.setValueAtTime(0.55, t); kg.gain.exponentialRampToValueAtTime(0.0001, t+0.2);
+        k.connect(kg).connect(out); k.start(t); k.stop(t+0.22);
+        const b = c.createOscillator(); b.type = 'square'; b.frequency.value = mtof(root - 24);
+        const bl = c.createBiquadFilter(); bl.type = 'lowpass'; bl.frequency.value = 500;
+        const bg = c.createGain(); bg.gain.setValueAtTime(0.16, t); bg.gain.exponentialRampToValueAtTime(0.0001, t+step*3.6);
+        b.connect(bl).connect(bg).connect(out); b.start(t); b.stop(t+step*4);
+      }
+      if (i % 4 === 2){ // 하이햇
+        const h = c.createBufferSource(); h.buffer = noiseBuf(c, 0.05);
+        const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7000;
+        const hg = c.createGain(); hg.gain.setValueAtTime(0.12, t); hg.gain.exponentialRampToValueAtTime(0.0001, t+0.04);
+        h.connect(hp).connect(hg).connect(out); h.start(t); h.stop(t+0.05);
+      }
+      t += step; i++;
+    }
+    // 라이저 (마지막 1.6초 솟구침)
+    const rs = Math.max(t0, t0 + dur - 1.6), rd = t0 + dur - rs;
+    const n = c.createBufferSource(); n.buffer = noiseBuf(c, rd + 0.1);
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 3; bp.frequency.setValueAtTime(600, rs); bp.frequency.exponentialRampToValueAtTime(9000, rs+rd);
+    const ng = c.createGain(); ng.gain.setValueAtTime(0.0001, rs); ng.gain.exponentialRampToValueAtTime(0.35, rs+rd);
+    n.connect(bp).connect(ng).connect(out); n.start(rs); n.stop(rs+rd+0.05);
+  }
   function fanfare(c, t){
     const nb = noiseBuf(c, 1.6); const src = c.createBufferSource(); src.buffer = nb;
     const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 4000;
@@ -1373,7 +1418,7 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
     const DUR = 3.6;
     $('#drawGo').disabled = true; $('#drawSet').style.visibility = 'hidden';
     if (BGM.playing) { BGM.stop(0.6); bgmLabel(); }
-    if (soundOn) { try { const c = ac(); drumroll(c, c.currentTime + 0.05, DUR); } catch(e){} }
+    if (soundOn) { try { const c = ac(); drumroll(c, c.currentTime + 0.05, DUR); drawMusic(c, c.currentTime + 0.05, DUR); } catch(e){} }
     const drum = $('#drum'); drum.classList.add('spin');
     const box = $('#drawNums'); box.className = 'draw-nums rolling';
     box.innerHTML = picks.map(() => ballHTML('?', PAL[0])).join('');
