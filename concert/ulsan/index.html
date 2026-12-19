@@ -18,6 +18,10 @@ a.btn.o{background:#fff;color:#E5007F;border:2px solid #E5007F}
 .card h3{font-size:16px;color:#3A0E5E;margin:0 0 6px}.card p{font-size:14.5px;line-height:1.7;color:#3a3340;margin:0 0 10px}
 .tag{display:inline-block;background:#E5007F;color:#fff;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 8px;margin-bottom:6px;letter-spacing:.04em}
 a.btn.s{padding:13px 16px;font-size:14.5px;margin:8px 0}
+.stars{display:flex;gap:4px;margin:4px 0 10px}.stars button{border:0;background:none;font-size:30px;color:#ddd;cursor:pointer;padding:0}.stars button.on{color:#FFB800}
+#wf input,#wf textarea{width:100%;box-sizing:border-box;border:1.5px solid #e3d6de;border-radius:12px;padding:12px;font:inherit;font-size:15px;margin-bottom:8px;background:#fff}
+#wf textarea{height:130px;resize:vertical}.wsend{display:block;width:100%;border:0;cursor:pointer;font-family:inherit;background:#E5007F;color:#fff;border-radius:14px;padding:15px;font-weight:800;font-size:15.5px;margin-top:4px}.wsend:disabled{opacity:.5}.werr{color:#d00;font-size:13px;margin:4px 0 0}
+.wdone{text-align:center;padding:16px 0;font-size:14.5px;line-height:1.7}.wdone b{display:block;font-size:17px;color:#E5007F;margin-bottom:4px}
 .ft{text-align:center;font-size:12px;color:#9a8d96;margin-top:30px}
 </style></head><body><div class="w">
 <p class="ey">THANK YOU · ULSAN BOOK TALK</p>
@@ -29,31 +33,46 @@ a.btn.s{padding:13px 16px;font-size:14.5px;margin:8px 0}
 12월 18일 출간기념회에 참석해 주신 모든 분들께 다시 한번 감사드립니다.<br><br>
 컬러강점을 통해 나를 알고, 타인을 컬러로 이해할 수 있다면 여러분의 목표와 관계가 더 좋아지는 2027년이 될 거라 생각합니다.<br><br>
 감사의 마음을 담아 아래 혜택을 준비했어요. 꼭 눌러 보세요.<br><b>— 최해숙 드림</b></div>
-<a class="btn" href="https://www.instagram.com/pbscolor_ceo/">📷 인스타그램 팔로우 @pbscolor_ceo <span>→</span></a>
 
 <h2>🎁 혜택 1 · 연말까지 무료로 써 보세요</h2>
 <a class="btn" href="https://pbscolor-6.vercel.app/">🎨 컬러강점 진단 하기 <span>→</span></a>
 <a class="btn o" href="https://www.pbscolor.com/saju/">🌀 나의 10년 대운 보기 <span>→</span></a>
-<div class="card"><span class="tag">연말 이벤트</span><h3>연말 특강 · 감사 과정</h3><p>연말 이벤트 특강과 감사 과정도 마련했어요. 관심 있는 분들은 홈페이지에서 함께해 주세요.</p>
-<a class="btn s" href="https://www.pbscolor.com/">🏠 PBS컬러랩 홈페이지 바로가기 <span>→</span></a></div>
+<div class="card"><span class="tag">연말 이벤트</span><h3>연말 특강 · 감사 과정</h3><p>연말 이벤트 특강과 감사 과정도 마련했어요. 관심 있는 분들은 맨 아래 홈페이지 링크로 함께해 주세요.</p></div>
 
 <h2>🎁 혜택 2 · 후기 이벤트</h2>
-<div class="card"><p>블로그나 인스타그램에 후기를 남기고 <b>인증샷을 보내 주시거나 @pbscolor_ceo 태그</b>를 남겨 주시면, <b>2분을 추첨</b>해 사주 전문가의 <b>구성학 사주 무료 상담권</b>을 선물로 보내드립니다.</p>
-<a class="btn s o" href="https://www.instagram.com/pbscolor_ceo/">📷 인스타그램 @pbscolor_ceo <span>→</span></a></div>
-
+<div class="card"><p>블로그나 인스타그램에 후기를 남기고 <b>인증샷을 보내 주시거나 @pbscolor_ceo 태그</b>를 남겨 주시면, <b>2분을 추첨</b>해 사주 전문가의 <b>구성학 사주 무료 상담권</b>을 선물로 보내드립니다.</p></div>
+<h2 id="write">✍️ 여기에 바로 후기 남기기</h2>
+<div class="card" id="wf"><p>남겨 주신 후기는 <b>PBS컬러랩 홈페이지 후기 모음</b>에 바로 올라가요.</p>
+<div class="stars" id="stars"><button data-v="1">★</button><button data-v="2">★</button><button data-v="3">★</button><button data-v="4">★</button><button data-v="5">★</button></div>
+<input id="wn" maxlength="20" placeholder="이름 또는 닉네임">
+<textarea id="wb" maxlength="1000" placeholder="울산 북토크나 책에서 마음에 남은 것을 편하게 적어 주세요."></textarea>
+<button class="btn s wsend" id="ws" type="button">후기 보내기</button><p class="werr" id="we"></p></div>
 <h2>🎁 함께해 주신 협찬사</h2>
+<div class="msg" style="margin-top:0">귀한 선물로 함께해 주신 협찬사 대표님들께 진심으로 감사드립니다.<br><b>아래 제품들, 많이 사랑해 주세요 💗</b></div>
 <img class="pic" loading="lazy" src="/concert/ulsan/sp-histolab.jpg" alt="협찬 감사 · 연세제이원의원 히스토랩 스킨 5종 세트">
-<img class="pic" loading="lazy" src="/concert/ulsan/sp-zeroid.jpg" alt="협찬 감사 · 제로이드 인텐시브 크림 · 박경희 님">
-<img class="pic" loading="lazy" src="/concert/ulsan/sp-naturia.jpg" alt="협찬 감사 · 예다연클리닉 나투리아 디렉터스 솔루션 세트">
 <img class="pic" loading="lazy" src="/concert/ulsan/sp-cellskin.jpg" alt="협찬 감사 · 연세제이원의원 셀스킨 포레 5종 세트 · 박비소 님">
+<img class="pic" loading="lazy" src="/concert/ulsan/sp-naturia.jpg" alt="협찬 감사 · 예다연클리닉 나투리아 디렉터스 솔루션 세트">
 <img class="pic" loading="lazy" src="/concert/ulsan/sp-truezyme.jpg" alt="협찬 감사 · 트루자임 바디로션 세트 · 홍규리 대표님">
 <img class="pic" loading="lazy" src="/concert/ulsan/sp-onsan.jpg" alt="협찬 감사 · 온산커피 커피 선물세트 · 최재식 대표님">
-<div class="sp"><b>이윤꽃예술원</b><span>꽃바구니</span></div>
-<div class="sp"><b>아로마팩토리희로</b><span>현수진 대표님 · 에센셜 미스트</span></div>
+<img class="pic" loading="lazy" src="/concert/ulsan/sp-zeroid.jpg" alt="협찬 감사 · 제로이드 인텐시브 크림 · 박경희 님">
+<img class="pic" loading="lazy" src="/concert/ulsan/sp-rosabina.jpg" alt="협찬 감사 · 리우 로사비나 장미 에센셜 미스트">
+<div class="card" style="padding-bottom:14px"><span class="tag">축하 꽃바구니</span><h3>이윤꽃예술원</h3><p>아름다운 꽃바구니로 축하해 주셔서 감사합니다.</p>
+<img class="pic" loading="lazy" src="/concert/ulsan/flower.jpg" alt="이윤꽃예술원 축하 꽃바구니" style="margin:0"></div>
 <h2>📩 강의 · 교육 특강 문의</h2>
 <div class="card"><p>학교 · 기관 · 기업 교육 특강, 모닝 특강 문의는 아래로 연락 주세요.</p>
 <a class="btn s" href="tel:010-4285-7997">📞 010-4285-7997 <span>→</span></a>
 <a class="btn s o" href="https://www.pbscolor.com/#contact">✉️ 홈페이지 문의하기 <span>→</span></a>
 <a class="btn s o" href="/concert/ulsan/choi-haesook-profile.pdf" download="최해숙_강사프로필.pdf">📄 최해숙 강사 프로필 다운로드 <span>↓</span></a></div>
+<h2>🔗 PBS컬러랩과 계속 함께해요</h2>
+<a class="btn" href="https://www.pbscolor.com/">🏠 PBS컬러랩 홈페이지 <span>→</span></a>
+<a class="btn o" href="https://www.instagram.com/pbscolor_ceo/">📷 인스타그램 팔로우 @pbscolor_ceo <span>→</span></a>
 <p class="ft">PBS COLOR LAB · 최해숙 · www.pbscolor.com</p>
-</div></body></html>
+</div><script>(function(){var SB='https://oqxlsnyuwtmjmbhgzjoz.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xeGxzbnl1d3Rtam1iaGd6am96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTc5NDksImV4cCI6MjA5MjMzMzk0OX0.C-PPch12eVru2xhuU80WPYdBj5CJb1Py8m1-OsaGZW8';
+var rate=5,sb=[].slice.call(document.querySelectorAll('#stars button'));function paint(){sb.forEach(function(b){b.classList.toggle('on',+b.dataset.v<=rate)})}paint();sb.forEach(function(b){b.onclick=function(){rate=+b.dataset.v;paint()}});
+document.getElementById('ws').onclick=function(){var e=document.getElementById('we'),body=document.getElementById('wb').value.trim(),nm=document.getElementById('wn').value.trim(),btn=this;e.textContent='';
+if(body.length<5){e.textContent='후기를 5자 이상 적어 주세요';return}btn.disabled=true;
+fetch(SB+'/rest/v1/rpc/concert_review_add',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_stem:'ulsan',p_name:nm,p_rating:rate,p_body:body})}).then(function(r){return r.json().then(function(j){return[r,j]})}).then(function(x){var r=x[0],j=x[1];
+if(!r.ok||!j||j.status!=='ok'){e.textContent=j&&j.status==='busy'?'잠시 후 다시 눌러 주세요':'저장이 안 됐어요. 다시 눌러 주세요';btn.disabled=false;return}
+var wf=document.getElementById('wf');wf.innerHTML='<div class="wdone"><b>소중한 후기 감사합니다 💗</b>남겨 주신 후기는 PBS컬러랩 홈페이지 후기 모음에 올라가요.<br><a href="/reviews.html" style="color:#E5007F;font-weight:700">후기 모음 보러 가기 →</a></div>';
+}).catch(function(){e.textContent='인터넷 연결을 확인하고 다시 눌러 주세요';btn.disabled=false})}})();</script>
+</body></html>
