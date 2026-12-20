@@ -380,7 +380,11 @@ html.intro-play .wrap > *:nth-child(4){transition-delay:.24s}html.intro-play .wr
 .vc{position:relative;display:flex;flex-direction:column;padding:32px 30px 28px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
 .vc::before{content:"“";position:absolute;right:24px;top:6px;font-size:96px;line-height:1;font-weight:800;color:var(--mag);opacity:.18;font-family:Georgia,serif}
 .vc .st{color:#E8B33D;font-size:14px;letter-spacing:2px}
-.vc q{display:block;quotes:none;margin-top:16px;font-size:16px;line-height:1.8;color:var(--ink);flex:1}
+.vc q{display:block;quotes:none;margin-top:16px;font-size:16px;line-height:1.8;color:var(--ink);flex:1;position:relative;max-height:calc(1.8em * 5);overflow:hidden;transition:max-height .35s ease}
+.vc q.clamped::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3em;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.vc q.open{max-height:none}.vc q.open::after{display:none}
+.vc .more-btn{display:none;margin-top:8px;background:none;border:none;cursor:pointer;font-size:13px;font-weight:700;color:var(--mag);padding:0}
+.vc .more-btn.show{display:inline-block}
 .vc.big q{font-size:18px}
 .vc .who{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:13px}
 .vc .who b{font-weight:700;color:var(--ink)}
@@ -1232,9 +1236,9 @@ html.cspop-on .bar{visibility:hidden}
   </div>
   <a class="v-event" href="/concert/"><span class="v-ev-ph"><img src="/assets/concert/photo-02.webp" alt="출간기념 컬러콘서트에서 강연하는 최해숙 대표" loading="lazy" width="750" height="1000"><img src="/assets/concert/photo-03.webp" alt="출간기념 컬러콘서트 강연장 전경" loading="lazy" width="750" height="1000"></span><span class="v-ev-t"><small>최근 행사</small><b>2026.11.29 『나는 왜 이 컬러에 끌릴까?』 출간기념 컬러콘서트</b><em>교보문고 드림홀 · 현장 사진과 후기 보기 →</em></span></a>
   <div class="v-grid">
-    <figure class="vc big"><span class="st">★★★★★</span><q lang="ko">자격과정 진행하면서 알게 된 점이 많아요. 단순한 지식 전달이 아니라 진심으로 잘 활용하기를 바라는 마음이 많이 느껴져서, 왜 울산까지 최해숙 대표님을 만나러 오는지 알 것 같아요. 정말 잘 배우고 실습해서 좋아하는 일이 직업이 될 때까지 성장해 보겠습니다.</q><figcaption class="who"><span><b>김○영</b> · 2026.07</span><span class="tag"><span data-t="v.t1">전문가 자격과정</span></span></figcaption></figure>
-    <figure class="vc"><span class="st">★★★★★</span><q lang="ko">오늘 퍼스널컬러 진단에 맞춤 립 제품까지 받아서 너무 좋았습니다. 정말 궁금증이 해소되는 시간이었습니다.</q><figcaption class="who"><span><b>모모</b> · 2026.07</span><span class="tag"><span data-t="v.t2">퍼스널컬러 진단</span></span></figcaption></figure>
-    <figure class="vc"><span class="st">★★★★★</span><q lang="ko">퍼스널컬러에 맞는 립까지 추천해 주셔서 너무 유용했어요! 자료까지 주셔서 더 좋아요. 최고!</q><figcaption class="who"><span><b>여름뮤트</b> · 2026.07</span><span class="tag"><span data-t="v.t2">퍼스널컬러 진단</span></span></figcaption></figure>
+    <figure class="vc big"><span class="st">★★★★★</span><q lang="ko">자격과정 진행하면서 알게 된 점이 많아요. 단순한 지식 전달이 아니라 진심으로 잘 활용하기를 바라는 마음이 많이 느껴져서, 왜 울산까지 최해숙 대표님을 만나러 오는지 알 것 같아요. 정말 잘 배우고 실습해서 좋아하는 일이 직업이 될 때까지 성장해 보겠습니다.</q><button class="more-btn">더보기</button><figcaption class="who"><span><b>김○영</b> · 2026.07</span><span class="tag"><span data-t="v.t1">전문가 자격과정</span></span></figcaption></figure>
+    <figure class="vc"><span class="st">★★★★★</span><q lang="ko">오늘 퍼스널컬러 진단에 맞춤 립 제품까지 받아서 너무 좋았습니다. 정말 궁금증이 해소되는 시간이었습니다.</q><button class="more-btn">더보기</button><figcaption class="who"><span><b>모모</b> · 2026.07</span><span class="tag"><span data-t="v.t2">퍼스널컬러 진단</span></span></figcaption></figure>
+    <figure class="vc"><span class="st">★★★★★</span><q lang="ko">퍼스널컬러에 맞는 립까지 추천해 주셔서 너무 유용했어요! 자료까지 주셔서 더 좋아요. 최고!</q><button class="more-btn">더보기</button><figcaption class="who"><span><b>여름뮤트</b> · 2026.07</span><span class="tag"><span data-t="v.t2">퍼스널컬러 진단</span></span></figcaption></figure>
   </div>
   <p class="v-ko" id="vKo"><span data-t="v.ko">실제 후기 원문(한국어)</span></p>
   <p class="v-all"><a href="/reviews.html">후기 모두 보기 →</a></p>
@@ -1251,7 +1255,7 @@ fetch(SU+'/rest/v1/pbs_reviews_feed?select=rid,name,rating,msg,title,created_at&
  if(rows.length){var old=[].slice.call(g.querySelectorAll('figure.vc'));
   rows.forEach(function(r){var t=new Date(r.created_at),dt=t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2);
    var f=document.createElement('figure');f.className='vc';
-   f.innerHTML=(r.rating?'<span class="st">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</span>':'')+'<q lang="ko">'+esc(r.msg)+'</q><figcaption class="who"><span><b>'+esc(r.name)+' 님</b> · '+dt+'</span>'+(r.title?'<span class="tag">'+esc(r.title)+'</span>':'')+'</figcaption>';
+   f.innerHTML=(r.rating?'<span class="st">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</span>':'')+'<q lang="ko">'+esc(r.msg)+'</q><button class="more-btn">더보기</button><figcaption class="who"><span><b>'+esc(r.name)+' 님</b> · '+dt+'</span>'+(r.title?'<span class="tag">'+esc(r.title)+'</span>':'')+'</figcaption>';
    g.insertBefore(f,old[0]||null);});
   old.forEach(function(o,i){if(i<rows.length)o.style.display='none'});
   var figs=[].filter.call(g.querySelectorAll('figure.vc'),function(f){return f.style.display!=='none'});figs.forEach(function(f,i){f.classList.toggle('big',i===0)});}
@@ -1261,6 +1265,21 @@ fetch(SU+'/rest/v1/pbs_reviews_feed?select=rid,name,rating,msg,title,created_at&
   var sm=sc.querySelector('small span');if(sm){sm.removeAttribute('data-t');sm.textContent='후기 '+all.length+'개 · 별점을 남긴 '+rated.length+'분 평균';}}
  var a=document.querySelector('#voices .v-all a');if(a)a.textContent='후기 '+all.length+'개 모두 보기 →';
 }).catch(function(){});})();
+// 긴 후기 더보기/접기
+(function(){
+  function initClamp(){
+    document.querySelectorAll('#voices .vc q').forEach(function(q){
+      var btn=q.parentElement.querySelector('.more-btn');
+      if(!btn){btn=document.createElement('button');btn.className='more-btn';btn.textContent='더보기';q.parentElement.insertBefore(btn,q.nextSibling.nextSibling||null);}
+      if(q.scrollHeight>q.clientHeight+2){q.classList.add('clamped');btn.classList.add('show');
+        btn.onclick=function(){var open=q.classList.toggle('open');q.classList.toggle('clamped',!open);btn.textContent=open?'접기':'더보기';};}
+      else{q.classList.remove('clamped');btn.classList.remove('show');}
+    });
+  }
+  setTimeout(initClamp,1200);
+  var ob=new MutationObserver(function(){setTimeout(initClamp,200)});
+  var g=document.querySelector('#voices .v-grid');if(g)ob.observe(g,{childList:true});
+})();
 </script>
 
 <!-- ⑥-1 현장 · 교구 -->
@@ -1274,9 +1293,9 @@ fetch(SU+'/rest/v1/pbs_reviews_feed?select=rid,name,rating,msg,title,created_at&
     <figure><img src="/최해숙프로필자동화만들기/퍼스널컬러강의사진/공무원연수.jpg" alt="공무원 연수 강의" loading="lazy"><figcaption><span data-t="g.5">공무원 연수 강의</span></figcaption></figure>
     <figure><img src="/최해숙프로필자동화만들기/퍼스널컬러강의사진/협약식.jpg" alt="업무 협약식" loading="lazy"><figcaption><span data-t="g.6">업무 협약식</span></figcaption></figure>
   </div>
-  <a class="shop" id="shop" href="/shop/">
-    <div><small><span data-t="sh.k">Shop</span></small><h3><span data-t="sh.h">퍼스널컬러 교구 스토어</span></h3><p><span data-t="sh.p">드레이프 · 컬러카드 · 종이보드 세트</span></p></div>
-    <span class="go"><span data-t="sh.go">교구 보러 가기 →</span></span>
+  <a class="shop" id="shop" href="https://smartstore.naver.com/pbscolorlab" target="_blank" rel="noopener">
+    <div><small><span data-t="sh.k">Shop</span></small><h3><span data-t="sh.h">퍼스널컬러 교구 스토어</span></h3><p><span data-t="sh.p">드레이프 · 컬러카드 · 종이보드 세트 — 네이버 스마트스토어</span></p></div>
+    <span class="go"><span data-t="sh.go">교구 구입하기 →</span></span>
   </a>
 </section>
 
@@ -1351,7 +1370,7 @@ fetch(SU+'/rest/v1/pbs_reviews_feed?select=rid,name,rating,msg,title,created_at&
         <li><a href="/academy"><span data-t="ft.m3">전문가 아카데미</span></a></li>
         <li><a href="/global">Global K-Beauty</a></li>
         <li><a href="/blog/">퍼스널컬러 12톤 가이드</a></li>
-        <li><a href="/shop/"><span data-t="sh.h">퍼스널컬러 교구 스토어</span></a></li>
+        <li><a href="https://smartstore.naver.com/pbscolorlab" target="_blank" rel="noopener"><span data-t="sh.h">퍼스널컬러 교구 스토어</span></a></li>
       </ul>
     </div>
     <div>
