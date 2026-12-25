@@ -144,7 +144,7 @@ h1{font-size:clamp(30px,8.4vw,58px);line-height:1.12;font-weight:850;letter-spac
 .pair{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:0 6px;margin-top:12px}
 .pair figure{position:relative}
 .pair img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--tile)}
-.pair img[src*="m-gold"],.pair img[src*="m-silver"]{object-position:78% 50%}
+.pair img[src*="m-gold"],.pair img[src*="m-silver"]{object-position:62% 50%}
 .pair figcaption{margin-top:8px;text-align:center;font-size:16px;font-weight:600;line-height:1.35}
 .pair svg.s{width:28px;height:28px;margin:auto;align-self:start;margin-top:calc((50vw - 40px)/2 - 14px);justify-self:center}
 .mk{position:absolute;left:8px;top:8px;width:34px;height:34px}
@@ -416,7 +416,7 @@ function draw(){
  g.font='800 76px '+F;g.fillText('봄 트루',60,122);g.font='600 32px '+F;g.fillText('SPRING TRUE',310,120);
  const row=(t,a,y,h,cut)=>{g.fillStyle='#2b1b13';g.textAlign='left';g.font='750 32px '+F;g.fillText(t,60,y-18);const w=(W-120)/5;a.forEach((s,i)=>{const x=60+(i%5)*w,yy=y+Math.floor(i/5)*(h+46);g.fillStyle=s[1];g.fillRect(x,yy,w-10,h);
   if(cut){g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();g.moveTo(x,yy+h);g.lineTo(x+w-10,yy);g.stroke()}else if(lum(s[1])>.7){g.strokeStyle='#d9cfc6';g.lineWidth=2;g.strokeRect(x+1,yy+1,w-12,h-2)}
-  g.fillStyle='#2b1b13';g.font='600 25px '+F;g.fillText(s[0],x,yy+h+31)})};
+  g.fillStyle='#2b1b13';g.font='600 25px '+F;g.fillText(s[0],x,yy+h+31,w-12)})};
  row('베스트 10',C.best,215,150);row('옷장 기본색',C.base,685,120);
  row('립',[['라이트 새먼','#FFA693'],['멜론','#F97058'],['코랄 레드','#EC6150'],['구아바 레드','#E1595C'],['파피 레드','#CB3845']],930,120);
  row('얼굴 가까이에서 조심할 색',C.avoid,1175,120,true);
