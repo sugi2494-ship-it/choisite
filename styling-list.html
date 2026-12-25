@@ -1,162 +1,102 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google" content="notranslate" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
-<title>PBS 스타일링 결과지 목록 | PBS COLOR LAB</title>
-<meta name="description" content="퍼스널컬러 여성 12톤·남성 12톤·골격진단·얼굴분석 결과지 전체 목록 — PBS컬러랩 최해숙">
-<meta property="og:title" content="PBS 스타일링 결과지 목록">
-<meta property="og:description" content="내 진단 결과지를 한 곳에서 — 퍼스널컬러·골격·얼굴분석">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<title>내 결과지 찾기 | PBS COLOR LAB</title>
+<meta name="description" content="퍼스널컬러 여성 12톤·남성 12톤, 골격진단, 얼굴분석 결과지 목록. PBS컬러랩 최해숙">
+<meta property="og:title" content="내 결과지 찾기 | PBS컬러랩">
+<meta property="og:description" content="퍼스널컬러, 골격진단, 얼굴분석 결과지를 한곳에서 보세요">
+<meta property="og:image" content="https://www.pbscolor.com/assets/blog/og-spring-warm.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--pink:#E5007F;--ink:#1c1723;--muted:#7a7280;--line:#f0e6ec}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif}
-
-body{font-family:Pretendard,-apple-system,'Noto Sans KR',sans-serif;background:#fff;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
-.bar{height:6px;background:var(--pink)}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px 70px}
-.hd{padding:30px 0 10px}
-.ey{color:var(--pink);font-weight:600;font-size:13px;letter-spacing:.06em}
-h1{font-size:27px;letter-spacing:-1px;margin:6px 0 4px}
-.lead{color:var(--muted);font-size:15px;margin-bottom:4px}
-h2{font-size:19px;margin:34px 0 4px;display:flex;align-items:center;gap:8px}
-h2 .tag{font-size:11px;font-weight:600;color:#fff;background:var(--pink);border-radius:999px;padding:3px 10px}
-.sub{color:var(--muted);font-size:13px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.grid a{display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;transition:.2s;background:#fff}
-.grid a:hover{border-color:var(--pink);transform:translateY(-2px)}
-.grid b{display:block;font-size:15px;margin-bottom:2px}
-.grid span{font-size:12px;color:var(--muted)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
-.season{font-size:13px;font-weight:600;color:var(--pink);margin:14px 0 8px}
-.cta{margin-top:44px;background:linear-gradient(135deg,#E5007F,#ad0063);border-radius:18px;padding:24px 20px;text-align:center;color:#fff}
-.cta p{font-size:15px;font-weight:700;margin-bottom:12px}
-.cta a{display:inline-block;background:#fff;color:var(--pink);font-weight:500;font-size:15px;border-radius:999px;padding:12px 26px;text-decoration:none}
-.cp{display:inline-block;margin-top:9px;font-size:12px;font-weight:500;color:var(--pink);background:#fdf0f7;border:1px solid #f5cfe4;border-radius:999px;padding:5px 12px;cursor:pointer;font-family:inherit}
-.cp:active{background:var(--pink);color:#fff}
-.topcopy{display:inline-block;margin-top:10px;font-size:13px;font-weight:500;color:#fff;background:var(--pink);border:none;border-radius:999px;padding:9px 18px;cursor:pointer;font-family:inherit}
-.foot{color:#aaa;font-size:12px;text-align:center;margin-top:26px}
+:root{color-scheme:light;--ink:#2b1b13;--soft:#6d5a4f;--line:#e6ded7;--pink:#D6006F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.012em;word-break:keep-all;overflow-x:clip}
+h1,h2,h3,p{margin:0}img{display:block}a{color:inherit}button{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #383D66;outline-offset:3px}
+.in{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;height:56px}.top a{font-weight:800;text-decoration:none}.top button{min-height:44px;font-weight:650;font-size:16px}
+h1{font-size:clamp(34px,9.4vw,60px);line-height:1.12;font-weight:850;letter-spacing:-.045em;text-wrap:balance}
+.lead{margin-top:10px;color:var(--soft);max-width:32em}
+.intro{padding-top:26px;padding-bottom:22px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px}
+.seg{display:flex;gap:22px;height:100%}
+.seg button,.seg a{font-weight:700;font-size:19px;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px;display:flex;align-items:center;text-decoration:none}
+.seg [aria-selected=true],.seg [aria-current]{color:var(--ink);border-color:var(--ink)}
+.copy{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;font-size:16px}
+.copy i{width:44px;height:26px;border-radius:13px;background:#cfc4bb;position:relative;transition:background .2s;flex:none}
+.copy i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.copy[aria-checked=true] i{background:var(--pink)}.copy[aria-checked=true] i::after{transform:translateX(18px)}
+.sec{padding:44px 0 8px}
+h2{font-size:clamp(25px,6.4vw,38px);line-height:1.2;font-weight:800;letter-spacing:-.035em}
+.hint{margin-top:6px;color:var(--soft)}
+.ss{margin-top:22px;display:grid;gap:26px}
+h3{font-size:20px;font-weight:750;letter-spacing:-.025em;margin-bottom:10px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.t{position:relative;display:block;text-decoration:none;overflow:hidden;border-radius:8px;background:var(--c);color:var(--on)}
+.t .ph{position:relative;overflow:hidden}
+.t img{width:100%;height:auto;transition:transform .5s}
+.t svg{position:absolute;left:0;bottom:-1px;width:100%;height:24%;display:block}
+.t b{display:block;padding:2px 10px 0;font-size:clamp(17px,4.9vw,22px);font-weight:800;letter-spacing:-.04em;line-height:1.3}
+.t .sw{display:flex;height:12px;margin:9px 10px 12px;border-radius:3px;overflow:hidden}.t .sw i{flex:1}
+.t.p{background:#f4eee5;color:var(--ink)}.t.p b{padding-top:10px}.t.p small{display:block;padding:1px 10px 13px;font-size:14px;line-height:1.4;color:var(--soft)}
+.t em{display:none;position:absolute;left:0;right:0;top:0;background:var(--pink);color:#fff;font-style:normal;font-weight:700;font-size:15px;line-height:36px;text-align:center;z-index:2}
+.copying .t em{display:block}
+@media(hover:hover){.t:hover img{transform:scale(1.035)}}
+.end{margin-top:56px;background:#EC7E67}.end .in{padding-top:56px;padding-bottom:56px}
+.acts{display:grid;gap:10px;margin-top:22px;max-width:520px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none}
+.dk{background:var(--ink);color:#fff}.ln{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.about{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.about a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.about span{display:grid;grid-template-columns:repeat(2,1fr);height:52px;border-radius:6px;overflow:hidden}
+.about b{display:block;font-size:19px;font-weight:750;letter-spacing:-.025em}.about p{text-wrap:pretty;color:var(--soft);font-size:16px;line-height:1.5}
+footer{padding:30px 0 60px;color:var(--soft);font-size:15px}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 20px;border-radius:8px;font-weight:600;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:calc(100vw - 32px);text-align:center}.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(min-width:860px){.ss.q{grid-template-columns:1fr 1fr;gap:36px 28px}.sec{padding-top:60px}.acts{grid-template-columns:1fr 1fr}.about{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}.row{gap:8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<div class="bar"></div>
-<div class="wrap">
-
-<a href="https://www.pbscolor.com/" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;margin:16px 0 0;font-family:Pretendard,sans-serif"><span style="width:10px;height:10px;border-radius:50%;background:#E5007F;flex-shrink:0"></span><span style="font-size:13px;font-weight:700;color:#1c1723;letter-spacing:-.02em">PBS <span style="font-weight:500">COLOR LAB</span></span></a>
-
-<div class="hd">
-<div class="ey">PBS COLOR LAB · STYLING REPORT</div>
-<h1>스타일링 결과지 전체 목록</h1>
-<div class="lead">진단받은 유형을 눌러 나의 결과지를 확인하세요 — 퍼스널컬러 · 골격진단 · 얼굴분석</div>
-<button class="topcopy" data-u="/styling-list.html">📋 이 목록 전체 링크 복사 (고객 전송용)</button>
-</div>
-
-<h2><span class="tag">여성</span> 퍼스널컬러 12톤</h2>
-<div class="sub">전체 한눈에 보기는 <a href="/blog/" style="color:var(--pink);font-weight:700">12톤 목록 페이지</a>에서</div>
-<div class="season">🌸 봄</div>
-<div class="grid">
-<a href="/blog/spring-warm.html"><b><span class="dot" style="background:#FF6B35"></span>봄 트루</b><span>봄웜 · 화사한 웜</span><button class="cp" data-u="/blog/spring-warm.html">🔗 링크 복사</button></a>
-<a href="/blog/spring-light.html"><b><span class="dot" style="background:#FFC9A8"></span>봄 라이트</b><span>밝고 부드러운 봄</span><button class="cp" data-u="/blog/spring-light.html">🔗 링크 복사</button></a>
-<a href="/blog/spring-bright.html"><b><span class="dot" style="background:#FF4040"></span>봄 비비드</b><span>선명하고 생기있는 봄</span><button class="cp" data-u="/blog/spring-bright.html">🔗 링크 복사</button></a>
-</div>
-<div class="season">🌊 여름</div>
-<div class="grid">
-<a href="/blog/summer-cool.html"><b><span class="dot" style="background:#2E5BD7"></span>여름 트루</b><span>여름쿨 · 맑은 쿨</span><button class="cp" data-u="/blog/summer-cool.html">🔗 링크 복사</button></a>
-<a href="/blog/summer-light.html"><b><span class="dot" style="background:#C9C4F0"></span>여름 라이트</b><span>물기 어린 파스텔</span><button class="cp" data-u="/blog/summer-light.html">🔗 링크 복사</button></a>
-<a href="/blog/summer-mute.html"><b><span class="dot" style="background:#8FA3BF"></span>여름 뮤트</b><span>차분한 그레이시 쿨</span><button class="cp" data-u="/blog/summer-mute.html">🔗 링크 복사</button></a>
-</div>
-<div class="season">🍂 가을</div>
-<div class="grid">
-<a href="/blog/autumn-warm.html"><b><span class="dot" style="background:#C2703D"></span>가을 트루</b><span>가을웜 · 깊은 웜</span><button class="cp" data-u="/blog/autumn-warm.html">🔗 링크 복사</button></a>
-<a href="/blog/autumn-deep.html"><b><span class="dot" style="background:#8C3A2B"></span>가을 딥</b><span>진하고 무게감 있는 웜</span><button class="cp" data-u="/blog/autumn-deep.html">🔗 링크 복사</button></a>
-<a href="/blog/autumn-mute.html"><b><span class="dot" style="background:#C2A278"></span>가을 뮤트</b><span>부드러운 흙빛 웜</span><button class="cp" data-u="/blog/autumn-mute.html">🔗 링크 복사</button></a>
-</div>
-<div class="season">❄️ 겨울</div>
-<div class="grid">
-<a href="/blog/winter-cool.html"><b><span class="dot" style="background:#D6006E"></span>겨울 트루</b><span>겨울쿨 · 선명한 쿨</span><button class="cp" data-u="/blog/winter-cool.html">🔗 링크 복사</button></a>
-<a href="/blog/winter-bright.html"><b><span class="dot" style="background:#E82A8A"></span>겨울 비비드</b><span>강렬하고 화려한 쿨</span><button class="cp" data-u="/blog/winter-bright.html">🔗 링크 복사</button></a>
-<a href="/blog/winter-deep.html"><b><span class="dot" style="background:#3B2A63"></span>겨울 다크</b><span>깊고 시크한 쿨</span><button class="cp" data-u="/blog/winter-deep.html">🔗 링크 복사</button></a>
-</div>
-
-<h2><span class="tag">남성</span> 퍼스널컬러 12톤</h2>
-<div class="sub">전체 한눈에 보기는 <a href="/men-blog/" style="color:var(--pink);font-weight:700">남성 목록 페이지</a>에서</div>
-<div class="season">🌸 봄</div>
-<div class="grid">
-<a href="/men-blog/spring-warm.html"><b><span class="dot" style="background:#F3A286"></span>봄 트루</b><span>새먼 살구 · 오렌지</span><button class="cp" data-u="/men-blog/spring-warm.html">🔗 링크 복사</button></a>
-<a href="/men-blog/spring-light.html"><b><span class="dot" style="background:#F7BE9F"></span>봄 라이트</b><span>피치 살구 · 살구</span><button class="cp" data-u="/men-blog/spring-light.html">🔗 링크 복사</button></a>
-<a href="/men-blog/spring-bright.html"><b><span class="dot" style="background:#FF7717"></span>봄 비비드</b><span>비비드 오렌지 · 웜 레드</span><button class="cp" data-u="/men-blog/spring-bright.html">🔗 링크 복사</button></a>
-</div>
-<div class="season">🌊 여름</div>
-<div class="grid">
-<a href="/men-blog/summer-cool.html"><b><span class="dot" style="background:#D06B9B"></span>여름 트루</b><span>쿨 로즈 · 라즈베리 핑크</span><button class="cp" data-u="/men-blog/summer-cool.html">🔗 링크 복사</button></a>
-<a href="/men-blog/summer-light.html"><b><span class="dot" style="background:#FBB4CF"></span>여름 라이트</b><span>라이트 핑크 · 소프트 로즈</span><button class="cp" data-u="/men-blog/summer-light.html">🔗 링크 복사</button></a>
-<a href="/men-blog/summer-mute.html"><b><span class="dot" style="background:#D9A2AC"></span>여름 뮤트</b><span>소프트 핑크 · 스모키 핑크</span><button class="cp" data-u="/men-blog/summer-mute.html">🔗 링크 복사</button></a>
-</div>
-<div class="season">🍂 가을</div>
-<div class="grid">
-<a href="/men-blog/autumn-warm.html"><b><span class="dot" style="background:#854938"></span>가을 트루</b><span>벽돌 브라운 · 브라운 레드</span><button class="cp" data-u="/men-blog/autumn-warm.html">🔗 링크 복사</button></a>
-<a href="/men-blog/autumn-mute.html"><b><span class="dot" style="background:#B5625C"></span>가을 뮤트</b><span>뮤트 코랄 · 샐먼 베이지</span><button class="cp" data-u="/men-blog/autumn-mute.html">🔗 링크 복사</button></a>
-<a href="/men-blog/autumn-deep.html"><b><span class="dot" style="background:#850000"></span>가을 딥</b><span>딥 레드 · 딥 벽돌</span><button class="cp" data-u="/men-blog/autumn-deep.html">🔗 링크 복사</button></a>
-</div>
-<div class="season">❄️ 겨울</div>
-<div class="grid">
-<a href="/men-blog/winter-cool.html"><b><span class="dot" style="background:#EB0077"></span>겨울 트루</b><span>핫 마젠타 · 마젠타</span><button class="cp" data-u="/men-blog/winter-cool.html">🔗 링크 복사</button></a>
-<a href="/men-blog/winter-bright.html"><b><span class="dot" style="background:#FD369C"></span>겨울 비비드</b><span>핫핑크 · 푸시아</span><button class="cp" data-u="/men-blog/winter-bright.html">🔗 링크 복사</button></a>
-<a href="/men-blog/winter-deep.html"><b><span class="dot" style="background:#8E0064"></span>겨울 다크</b><span>딥 마젠타 · 다크 와인</span><button class="cp" data-u="/men-blog/winter-deep.html">🔗 링크 복사</button></a>
-</div>
-
-<h2><span class="tag">골격진단</span> 3유형 · 여성/남성</h2>
-<div class="sub">체형에 맞는 핏·소재·아이템 — <a href="/skeleton/list.html" style="color:var(--pink);font-weight:700">골격 목록 페이지</a></div>
-<div class="season">👩 여성</div>
-<div class="grid">
-<a href="/skeleton/women-straight.html"><b>스트레이트</b><span>심플 · 클래식 · I라인</span><button class="cp" data-u="/skeleton/women-straight.html">🔗 링크 복사</button></a>
-<a href="/skeleton/women-wave.html"><b>웨이브</b><span>부드러운 소재 · 허리 강조</span><button class="cp" data-u="/skeleton/women-wave.html">🔗 링크 복사</button></a>
-<a href="/skeleton/women-natural.html"><b>내추럴</b><span>오버핏 · 내추럴 소재</span><button class="cp" data-u="/skeleton/women-natural.html">🔗 링크 복사</button></a>
-</div>
-<div class="season">👨 남성</div>
-<div class="grid">
-<a href="/skeleton/men-straight.html"><b>스트레이트</b><span>클래식 핏 · 탄탄한 소재</span><button class="cp" data-u="/skeleton/men-straight.html">🔗 링크 복사</button></a>
-<a href="/skeleton/men-wave.html"><b>웨이브</b><span>슬림핏 · 짧은 상의</span><button class="cp" data-u="/skeleton/men-wave.html">🔗 링크 복사</button></a>
-<a href="/skeleton/men-natural.html"><b>내추럴</b><span>오버핏 · 러프 소재</span><button class="cp" data-u="/skeleton/men-natural.html">🔗 링크 복사</button></a>
-</div>
-
-<h2><span class="tag">얼굴분석</span> 3유형 · 여성/남성</h2>
-<div class="sub">얼굴선에 맞는 네크라인·헤어·안경·귀걸이</div>
-<div class="season">👩 여성</div>
-<div class="grid">
-<a href="/face/women-sharp.html"><b>샤프형</b><span>직선 · V넥 · 스트레이트 헤어</span><button class="cp" data-u="/face/women-sharp.html">🔗 링크 복사</button></a>
-<a href="/face/women-curvy.html"><b>커비형</b><span>곡선 · 라운드넥 · 웨이브 헤어</span><button class="cp" data-u="/face/women-curvy.html">🔗 링크 복사</button></a>
-<a href="/face/women-neutral.html"><b>뉴트럴형</b><span>밸런스 · 하트넥 · 보브</span><button class="cp" data-u="/face/women-neutral.html">🔗 링크 복사</button></a>
-</div>
-<div class="season">👨 남성</div>
-<div class="grid">
-<a href="/face/men-sharp.html"><b>샤프형</b><span>각진 카라 · 크롭컷</span><button class="cp" data-u="/face/men-sharp.html">🔗 링크 복사</button></a>
-<a href="/face/men-curvy.html"><b>커비형</b><span>크루넥 · 내추럴 다운펌</span><button class="cp" data-u="/face/men-curvy.html">🔗 링크 복사</button></a>
-<a href="/face/men-neutral.html"><b>뉴트럴형</b><span>기본 카라 · 리프컷</span><button class="cp" data-u="/face/men-neutral.html">🔗 링크 복사</button></a>
-</div>
-
-<div class="cta">
-<p>내 유형이 아직 궁금하다면, 진단으로 정확하게 찾아드립니다</p>
-<a href="https://www.pbscolor.com/consulting">퍼스널컬러·골격·얼굴분석 예약하기 →</a>
-</div>
-
-<div class="foot">ⓒ PBS COLOR LAB · 최해숙 · pbscolor.com</div>
-</div>
-
+<header class="in top"><a href="/">PBS COLOR LAB</a><button type="button" id="all" data-page="https://www.pbscolor.com/styling-list.html" data-n="전체 목록">전체 목록 링크 복사</button></header>
+<main>
+<div class="in intro"><h1>내 결과지 찾기</h1><p class="lead">진단받은 유형을 누르면 어울리는 색, 옷, 머리까지 볼 수 있어요.</p></div>
+<div class="bar"><div class="in"><div class="seg" role="tablist" aria-label="성별"><button type="button" role="tab" id="t-women" aria-controls="women" aria-selected="true">여성</button><button type="button" role="tab" id="t-men" aria-controls="men" aria-selected="false" tabindex="-1">남성</button></div><button class="copy" id="copy" type="button" role="switch" aria-checked="false">링크 복사 모드<i></i></button></div></div>
+<div id="women" role="tabpanel" aria-labelledby="t-women">
+<section class="sec"><div class="in"><h2>퍼스널컬러</h2><p class="hint">진단받은 톤을 누르세요.</p><div class="ss q"><div><h3>봄</h3><div class="row"><a class="t" href="/blog/spring-warm.html" data-n="봄 트루" style="--c:#F39801;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-spring-warm.webp" width="420" height="437" alt="봄 트루 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#F39801"/></svg></div><b>트루</b><span class="sw" aria-hidden="true"><i style="background:#F3A286"></i><i style="background:#EC8065"></i><i style="background:#F6DD63"></i><i style="background:#6EB92B"></i><i style="background:#0098BC"></i></span></a><a class="t" href="/blog/spring-light.html" data-n="봄 라이트" style="--c:#F7BE9F;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-spring-light.webp" width="420" height="437" alt="봄 라이트 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#F7BE9F"/></svg></div><b>라이트</b><span class="sw" aria-hidden="true"><i style="background:#FFAEB6"></i><i style="background:#FEE593"></i><i style="background:#CEDF6B"></i><i style="background:#93D3F4"></i></span></a><a class="t" href="/blog/spring-bright.html" data-n="봄 비비드" style="--c:#FF7717;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-spring-bright.webp" width="420" height="437" alt="봄 비비드 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#FF7717"/></svg></div><b>비비드</b><span class="sw" aria-hidden="true"><i style="background:#E70012"></i><i style="background:#FAE10B"></i><i style="background:#009A44"></i><i style="background:#9F51BD"></i></span></a></div></div><div><h3>여름</h3><div class="row"><a class="t" href="/blog/summer-cool.html" data-n="여름 트루" style="--c:#D06B9B;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-summer-cool.webp" width="420" height="437" alt="여름 트루 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#D06B9B"/></svg></div><b>트루</b><span class="sw" aria-hidden="true"><i style="background:#C2335A"></i><i style="background:#B25FA8"></i><i style="background:#7F8FDA"></i><i style="background:#009BA4"></i></span></a><a class="t" href="/blog/summer-light.html" data-n="여름 라이트" style="--c:#FBB4CF;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-summer-light.webp" width="420" height="437" alt="여름 라이트 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#FBB4CF"/></svg></div><b>라이트</b><span class="sw" aria-hidden="true"><i style="background:#EE7CA4"></i><i style="background:#B99DD5"></i><i style="background:#A3A7D4"></i><i style="background:#D1E4A1"></i></span></a><a class="t" href="/blog/summer-mute.html" data-n="여름 뮤트" style="--c:#D9A2AC;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-summer-mute.webp" width="420" height="437" alt="여름 뮤트 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#D9A2AC"/></svg></div><b>뮤트</b><span class="sw" aria-hidden="true"><i style="background:#C6879B"></i><i style="background:#83696C"></i><i style="background:#517280"></i><i style="background:#947A7F"></i></span></a></div></div><div><h3>가을</h3><div class="row"><a class="t" href="/blog/autumn-warm.html" data-n="가을 트루" style="--c:#854938;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-autumn-warm.webp" width="420" height="437" alt="가을 트루 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#854938"/></svg></div><b>트루</b><span class="sw" aria-hidden="true"><i style="background:#C25A3D"></i><i style="background:#D29B00"></i><i style="background:#6C8507"></i><i style="background:#006C6F"></i></span></a><a class="t" href="/blog/autumn-mute.html" data-n="가을 뮤트" style="--c:#B5625C;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-autumn-mute.webp" width="420" height="437" alt="가을 뮤트 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#B5625C"/></svg></div><b>뮤트</b><span class="sw" aria-hidden="true"><i style="background:#C08F79"></i><i style="background:#DABE62"></i><i style="background:#9C9870"></i><i style="background:#B19E80"></i></span></a><a class="t" href="/blog/autumn-deep.html" data-n="가을 딥" style="--c:#850000;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-autumn-deep.webp" width="420" height="437" alt="가을 딥 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#850000"/></svg></div><b>딥</b><span class="sw" aria-hidden="true"><i style="background:#973A03"></i><i style="background:#785A2F"></i><i style="background:#2C3C0D"></i><i style="background:#684052"></i></span></a></div></div><div><h3>겨울</h3><div class="row"><a class="t" href="/blog/winter-cool.html" data-n="겨울 트루" style="--c:#EB0077;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-winter-cool.webp" width="420" height="437" alt="겨울 트루 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#EB0077"/></svg></div><b>트루</b><span class="sw" aria-hidden="true"><i style="background:#B10168"></i><i style="background:#763593"></i><i style="background:#2D54A5"></i><i style="background:#007359"></i></span></a><a class="t" href="/blog/winter-bright.html" data-n="겨울 비비드" style="--c:#FD369C;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-winter-bright.webp" width="420" height="437" alt="겨울 비비드 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#FD369C"/></svg></div><b>비비드</b><span class="sw" aria-hidden="true"><i style="background:#EB0046"></i><i style="background:#0055DD"></i><i style="background:#DDF61A"></i><i style="background:#DCE6F4"></i></span></a><a class="t" href="/blog/winter-deep.html" data-n="겨울 다크" style="--c:#8E0064;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/w-winter-deep.webp" width="420" height="437" alt="겨울 다크 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#8E0064"/></svg></div><b>다크</b><span class="sw" aria-hidden="true"><i style="background:#572A40"></i><i style="background:#4B046C"></i><i style="background:#004B59"></i><i style="background:#273B6E"></i></span></a></div></div></div></div></section>
+<div class="in pair">
+<section class="sec"><h2>골격진단</h2><p class="hint">체형에 맞는 핏과 소재예요.</p><div class="ss"><div class="row"><a class="t p" href="/skeleton/women-straight.html" data-n="여성 골격진단 스트레이트"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/body-w-straight.webp" alt="여성 골격진단 스트레이트"></div><b>스트레이트</b><small>심플한 I라인</small></a><a class="t p" href="/skeleton/women-wave.html" data-n="여성 골격진단 웨이브"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/body-w-wave.webp" alt="여성 골격진단 웨이브"></div><b>웨이브</b><small>허리 강조</small></a><a class="t p" href="/skeleton/women-natural.html" data-n="여성 골격진단 내추럴"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/body-w-natural.webp" alt="여성 골격진단 내추럴"></div><b>내추럴</b><small>오버핏</small></a></div></div></section>
+<section class="sec"><h2>얼굴분석</h2><p class="hint">얼굴선에 맞는 네크라인과 머리 모양이에요.</p><div class="ss"><div class="row"><a class="t p" href="/face/women-sharp.html" data-n="여성 얼굴분석 샤프형"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/face-w-sharp.webp" alt="여성 얼굴분석 샤프형"></div><b>샤프형</b><small>V넥, 스트레이트</small></a><a class="t p" href="/face/women-curvy.html" data-n="여성 얼굴분석 커비형"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/face-w-curvy.webp" alt="여성 얼굴분석 커비형"></div><b>커비형</b><small>라운드넥, 웨이브</small></a><a class="t p" href="/face/women-neutral.html" data-n="여성 얼굴분석 뉴트럴형"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/face-w-neutral.webp" alt="여성 얼굴분석 뉴트럴형"></div><b>뉴트럴형</b><small>하트넥, 보브</small></a></div></div></section>
+</div></div>
+<div id="men" role="tabpanel" aria-labelledby="t-men" hidden>
+<section class="sec"><div class="in"><h2>퍼스널컬러</h2><p class="hint">진단받은 톤을 누르세요.</p><div class="ss q"><div><h3>봄</h3><div class="row"><a class="t" href="/men-blog/spring-warm.html" data-n="봄 트루 남성" style="--c:#F3A286;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-spring-warm.webp" width="420" height="437" alt="봄 트루 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#F3A286"/></svg></div><b>트루</b><span class="sw" aria-hidden="true"><i style="background:#EC8065"></i><i style="background:#F6DD63"></i><i style="background:#6EB92B"></i><i style="background:#0098BC"></i></span></a><a class="t" href="/men-blog/spring-light.html" data-n="봄 라이트 남성" style="--c:#F7BE9F;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-spring-light.webp" width="420" height="437" alt="봄 라이트 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#F7BE9F"/></svg></div><b>라이트</b><span class="sw" aria-hidden="true"><i style="background:#FFAEB6"></i><i style="background:#FEE593"></i><i style="background:#CEDF6B"></i><i style="background:#93D3F4"></i></span></a><a class="t" href="/men-blog/spring-bright.html" data-n="봄 비비드 남성" style="--c:#FF7717;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-spring-bright.webp" width="420" height="437" alt="봄 비비드 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#FF7717"/></svg></div><b>비비드</b><span class="sw" aria-hidden="true"><i style="background:#E70012"></i><i style="background:#FAE10B"></i><i style="background:#009A44"></i><i style="background:#9F51BD"></i></span></a></div></div><div><h3>여름</h3><div class="row"><a class="t" href="/men-blog/summer-cool.html" data-n="여름 트루 남성" style="--c:#D06B9B;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-summer-cool.webp" width="420" height="437" alt="여름 트루 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#D06B9B"/></svg></div><b>트루</b><span class="sw" aria-hidden="true"><i style="background:#C2335A"></i><i style="background:#B25FA8"></i><i style="background:#7F8FDA"></i><i style="background:#009BA4"></i></span></a><a class="t" href="/men-blog/summer-light.html" data-n="여름 라이트 남성" style="--c:#FBB4CF;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-summer-light.webp" width="420" height="437" alt="여름 라이트 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#FBB4CF"/></svg></div><b>라이트</b><span class="sw" aria-hidden="true"><i style="background:#EE7CA4"></i><i style="background:#B99DD5"></i><i style="background:#A3A7D4"></i><i style="background:#D1E4A1"></i></span></a><a class="t" href="/men-blog/summer-mute.html" data-n="여름 뮤트 남성" style="--c:#D9A2AC;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-summer-mute.webp" width="420" height="437" alt="여름 뮤트 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#D9A2AC"/></svg></div><b>뮤트</b><span class="sw" aria-hidden="true"><i style="background:#C6879B"></i><i style="background:#83696C"></i><i style="background:#517280"></i><i style="background:#947A7F"></i></span></a></div></div><div><h3>가을</h3><div class="row"><a class="t" href="/men-blog/autumn-warm.html" data-n="가을 트루 남성" style="--c:#854938;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-autumn-warm.webp" width="420" height="437" alt="가을 트루 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#854938"/></svg></div><b>트루</b><span class="sw" aria-hidden="true"><i style="background:#C25A3D"></i><i style="background:#D29B00"></i><i style="background:#6C8507"></i><i style="background:#006C6F"></i></span></a><a class="t" href="/men-blog/autumn-mute.html" data-n="가을 뮤트 남성" style="--c:#B5625C;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-autumn-mute.webp" width="420" height="437" alt="가을 뮤트 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#B5625C"/></svg></div><b>뮤트</b><span class="sw" aria-hidden="true"><i style="background:#C08F79"></i><i style="background:#DABE62"></i><i style="background:#9C9870"></i><i style="background:#B19E80"></i></span></a><a class="t" href="/men-blog/autumn-deep.html" data-n="가을 딥 남성" style="--c:#850000;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-autumn-deep.webp" width="420" height="437" alt="가을 딥 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#850000"/></svg></div><b>딥</b><span class="sw" aria-hidden="true"><i style="background:#973A03"></i><i style="background:#785A2F"></i><i style="background:#2C3C0D"></i><i style="background:#684052"></i></span></a></div></div><div><h3>겨울</h3><div class="row"><a class="t" href="/men-blog/winter-cool.html" data-n="겨울 트루 남성" style="--c:#EB0077;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-winter-cool.webp" width="420" height="437" alt="겨울 트루 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#EB0077"/></svg></div><b>트루</b><span class="sw" aria-hidden="true"><i style="background:#B10168"></i><i style="background:#763593"></i><i style="background:#2D54A5"></i><i style="background:#007359"></i></span></a><a class="t" href="/men-blog/winter-bright.html" data-n="겨울 비비드 남성" style="--c:#FD369C;--on:#2b1b13"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-winter-bright.webp" width="420" height="437" alt="겨울 비비드 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#FD369C"/></svg></div><b>비비드</b><span class="sw" aria-hidden="true"><i style="background:#EB0046"></i><i style="background:#0055DD"></i><i style="background:#DDF61A"></i><i style="background:#DCE6F4"></i></span></a><a class="t" href="/men-blog/winter-deep.html" data-n="겨울 다크 남성" style="--c:#8E0064;--on:#ffffff"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/m-winter-deep.webp" width="420" height="437" alt="겨울 다크 남성 모델"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C10 30 22 6 34 6C44 6 47 74 54 74C61 74 66 10 76 10C86 10 94 40 100 56V100H0Z" fill="#8E0064"/></svg></div><b>다크</b><span class="sw" aria-hidden="true"><i style="background:#572A40"></i><i style="background:#4B046C"></i><i style="background:#004B59"></i><i style="background:#273B6E"></i></span></a></div></div></div></div></section>
+<div class="in pair">
+<section class="sec"><h2>골격진단</h2><p class="hint">체형에 맞는 핏과 소재예요.</p><div class="ss"><div class="row"><a class="t p" href="/skeleton/men-straight.html" data-n="남성 골격진단 스트레이트"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/body-m-straight.webp" alt="남성 골격진단 스트레이트"></div><b>스트레이트</b><small>클래식 핏</small></a><a class="t p" href="/skeleton/men-wave.html" data-n="남성 골격진단 웨이브"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/body-m-wave.webp" alt="남성 골격진단 웨이브"></div><b>웨이브</b><small>슬림핏, 짧은 상의</small></a><a class="t p" href="/skeleton/men-natural.html" data-n="남성 골격진단 내추럴"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/body-m-natural.webp" alt="남성 골격진단 내추럴"></div><b>내추럴</b><small>오버핏, 러프 소재</small></a></div></div></section>
+<section class="sec"><h2>얼굴분석</h2><p class="hint">얼굴선에 맞는 네크라인과 머리 모양이에요.</p><div class="ss"><div class="row"><a class="t p" href="/face/men-sharp.html" data-n="남성 얼굴분석 샤프형"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/face-m-sharp.webp" alt="남성 얼굴분석 샤프형"></div><b>샤프형</b><small>각진 카라, 크롭컷</small></a><a class="t p" href="/face/men-curvy.html" data-n="남성 얼굴분석 커비형"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/face-m-curvy.webp" alt="남성 얼굴분석 커비형"></div><b>커비형</b><small>크루넥, 다운펌</small></a><a class="t p" href="/face/men-neutral.html" data-n="남성 얼굴분석 뉴트럴형"><em>링크 복사</em><div class="ph"><img loading="lazy" src="/assets/list/face-m-neutral.webp" alt="남성 얼굴분석 뉴트럴형"></div><b>뉴트럴형</b><small>기본 카라, 리프컷</small></a></div></div></section>
+</div></div>
+<section class="end"><div class="in"><h2>아직 내 유형을 모르시나요?</h2><p style="margin-top:8px">천을 직접 대보는 진단으로 찾아드려요.</p><div class="acts"><a class="btn dk" href="https://naver.me/GSD0VrvO" target="_blank" rel="noopener">진단 예약하기</a></div></div></section>
+</main><footer><div class="in"><p>© PBS컬러랩, 대표 최해숙, 울산 중구</p></div></footer>
+<div class="toast" id="toast" role="status"></div>
 <script>
-function pbsCopy(btn){
-  var u='https://www.pbscolor.com'+btn.getAttribute('data-u');
-  function done(){var t=btn.textContent;btn.textContent='✅ 복사됨!';setTimeout(function(){btn.textContent=t;},1500);}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){fb();});}
-  else{fb();}
-  function fb(){var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){prompt('길게 눌러 복사하세요',u);}document.body.removeChild(ta);}
+{
+const $=i=>document.getElementById(i),bar=$('copy');let on=false,h;
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(h);h=setTimeout(()=>$('toast').classList.remove('on'),2600)};
+async function put(u,n){try{await navigator.clipboard.writeText(u)}catch(e){const a=document.createElement('textarea');a.value=u;a.style.position='fixed';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();if(!ok){toast(u);return}}toast(n+' 링크를 복사했어요')}
+if(bar)bar.onclick=()=>{on=!on;bar.setAttribute('aria-checked',on);document.body.classList.toggle('copying',on);if(on)toast('보낼 결과지를 누르면 링크가 복사돼요')};
+document.querySelectorAll('.t').forEach(a=>a.addEventListener('click',e=>{if(!on)return;e.preventDefault();put('https://www.pbscolor.com'+a.getAttribute('href'),a.dataset.n)}));
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>put(b.dataset.page+(b.id==='all'&&$('men')&&!$('men').hidden?'#men':''),b.dataset.n));
+const T=['women','men'].map(k=>$('t-'+k));
+if(T[0]){const go=(k,f)=>{['women','men'].forEach((x,i)=>{$(x).hidden=x!==k;T[i].setAttribute('aria-selected',x===k);T[i].tabIndex=x===k?0:-1;if(f&&x===k)T[i].focus()})};
+T.forEach((b,i)=>{b.onclick=()=>{go(i?'men':'women');history.replaceState(null,'',i?'#men':'#women')};b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')go(i?'women':'men',true)}});
+const r=()=>go(location.hash==='#men'?'men':'women');r();addEventListener('hashchange',r)}
 }
-document.querySelectorAll('.cp,.topcopy').forEach(function(b){
-  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pbsCopy(b);});
-});
 </script>
 </body>
 </html>
