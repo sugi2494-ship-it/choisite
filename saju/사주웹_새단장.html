@@ -953,6 +953,115 @@ h2 .n{ display:none !important; }
 @media(max-width:560px){.ptools{flex-wrap:wrap}.ptools .pt-full{flex:1 0 100% !important;font-size:15px}}
 
 </style>
+<style id="ux1224">
+/* ===== UX 다듬기 (2026-12-24) ===== */
+button,a,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(168,129,58,.55);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+
+/* 풀이가 나오면 머리말을 줄여 본문이 바로 보이게 한다 */
+body.has-result #hero{padding:16px 0 2px}
+body.has-result #hero .hsub,body.has-result #hero .herochips{display:none}
+body.has-result #hero h1{font-size:23px;margin:0;line-height:1.25}
+body.has-result #hero h1::after{display:none}
+body.has-result #hero .godhero{width:52px;height:52px}
+body.has-result #hero .brandbar{margin-bottom:8px}
+body.has-result #hero .herorow{justify-content:space-between;align-items:center;padding-right:46px}
+
+/* 입력 요약 한 줄 */
+.formsum{margin:10px 0 0;padding:9px 10px 9px 14px;font-size:13.5px;border-radius:14px;gap:8px}
+.formsum #formsumT{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.formsum .fsb{display:flex;gap:6px;flex:0 0 auto}
+.formsum button{min-height:36px;padding:7px 12px}
+.formsum button.pdf{border-color:var(--gold);color:var(--gold)}
+
+/* 물음 메뉴 — 한 줄로 넘기는 띠 */
+.qmenu{display:flex !important;grid-template-columns:none !important;gap:7px;overflow-x:auto;margin:12px -16px 4px;padding:4px 16px 10px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.qmenu::-webkit-scrollbar{display:none}
+.qmenu button{flex:0 0 auto;flex-direction:row !important;align-items:center !important;gap:7px !important;min-height:44px !important;
+  padding:9px 15px !important;border-radius:999px !important;white-space:nowrap;font-size:14.5px !important;scroll-snap-align:center;
+  box-shadow:0 1px 2px rgba(26,23,20,.05);transition:background .15s,border-color .15s,color .15s,transform .1s}
+.qmenu button:active{transform:scale(.97)}
+.qmenu button i{font-size:12.5px !important;opacity:.95}
+@media (min-width:900px){.qmenu{flex-wrap:wrap;overflow:visible;margin:14px 0 6px;padding:4px 0 8px}}
+
+/* 스크롤하면 위에 붙는 띠 */
+.qsticky{position:fixed;left:0;right:0;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);
+  transform:translateY(-110%);transition:transform .22s ease;box-shadow:0 6px 20px rgba(26,23,20,.06)}
+@supports (backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px)){
+  .qsticky{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(12px);backdrop-filter:saturate(1.5) blur(12px)}}
+.qsticky.on{transform:none}
+.qsticky .in{max-width:880px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+.qsticky .in::-webkit-scrollbar{display:none}
+.qsticky button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:700;
+  border-radius:999px;padding:7px 13px;min-height:38px;white-space:nowrap;cursor:pointer}
+.qsticky button i{font-style:normal;color:var(--gold);font-weight:800;margin-right:5px}
+.qsticky button[aria-current="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.qsticky button[aria-current="true"] i{color:#fff}
+.qsticky .prog{height:3px;width:0;background:var(--gold);transition:width .12s linear}
+
+/* 읽는 폭과 넘어가는 느낌 */
+.qhome,.qpage{max-width:720px;margin-left:auto;margin-right:auto;margin-top:8px}
+@keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qhome:not(.hidden),.qpage:not(.hidden){animation:qin .28s ease both}
+.qhome:not(.hidden){display:flex;flex-direction:column}
+.qhome .lytop{order:1;margin-top:6px}
+.qhome .lyguide{order:2;margin:2px 0 18px}
+.qhome .lylist{order:3}
+.qhome .prol{order:4;margin-top:6px}
+.lytop{border-radius:20px;padding:22px 20px 18px;box-shadow:0 2px 6px rgba(26,23,20,.05),0 18px 40px rgba(168,129,58,.10)}
+.hcard{border-radius:20px;box-shadow:0 1px 2px rgba(26,23,20,.04);transition:box-shadow .2s,border-color .2s}
+.hcard:hover{border-color:var(--gold-s);box-shadow:0 8px 28px rgba(26,23,20,.08)}
+.hgo{min-height:50px;border-radius:14px}
+.qnav .nbb{min-height:50px;border-radius:14px}
+.qkick{margin-top:2px}
+
+/* 넓은 화면에서 머리말·메뉴·본문의 왼쪽 선을 맞춘다 */
+@media (min-width:900px){
+  body.has-result #hero,body.has-result .formsum,body.has-result .qmenu,body.has-result .inappbar{max-width:720px;margin-left:auto;margin-right:auto}
+  .qsticky .in{max-width:720px}
+}
+/* 휴대전화에서 읽기 편한 글자 크기 */
+@media (max-width:560px){
+  .qhome p,.qhome li,.qpage p,.qpage li{font-size:16px;line-height:1.82}
+  .qhome .sub,.qpage .sub,.qpage .tsrc,.qpage .wwhy{font-size:13px}
+  .hcb p.hbig{font-size:16.5px}
+  .qpage .sysbt{font-size:14.5px;line-height:1.75}
+}
+/* 입력 칸 */
+#form input:focus,#form select:focus{border-color:var(--gold) !important;box-shadow:0 0 0 3px rgba(168,129,58,.18);outline:0}
+#form .go{transition:transform .08s,filter .15s}
+#form .go:active{transform:scale(.985)}
+/* 맨 위로 */
+.totop{position:fixed;right:14px;bottom:18px;z-index:39;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-size:18px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+
+/* 알림 — 화면 아래에 뜬다 */
+.toast{position:fixed;left:12px;right:12px;bottom:14px;z-index:60;max-width:540px;margin:0 auto;background:#1f1b16;color:#fff;border-radius:18px;
+  padding:15px 44px 14px 17px;font-size:14.5px;line-height:1.7;box-shadow:0 14px 44px rgba(0,0,0,.32);word-break:keep-all;animation:qin .22s ease both}
+.toast b{color:#ffd9a0}
+.toast .sub{color:#cfc7b7 !important}
+.toast .tx{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:transparent;color:#cfc7b7;font-size:20px;cursor:pointer}
+.toast .tb{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.toast .tb a,.toast .tb button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border-radius:12px;border:0;
+  background:#fff;color:#1f1b16;font-family:inherit;font-size:14.5px;font-weight:800;text-decoration:none;cursor:pointer}
+.toast .tb button.gh{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+
+/* 앱 안 브라우저 안내 띠 */
+.inappbar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff6e8;border:1px solid #edd9b4;color:#5a4520;border-radius:14px;
+  padding:10px 12px 10px 14px;margin:10px 0 0;font-size:13.5px;line-height:1.55;word-break:keep-all}
+:root[data-theme="dark"] .inappbar{background:#2a2418;border-color:#4a3d22;color:#e8d5a8}
+.inappbar button{flex:0 0 auto;border:0;border-radius:10px;background:#5a4520;color:#fff;font-family:inherit;font-size:13px;font-weight:800;padding:9px 12px;min-height:38px;cursor:pointer}
+
+/* 저장 단추는 풀이 끝으로 */
+.savezone{max-width:720px;margin:26px auto 0;border-top:1px solid var(--line);padding-top:18px}
+.savezone .szk{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--sub);margin-bottom:8px}
+.savezone .ptools{margin:0}
+body.gated .savezone .ptools button:nth-child(2){display:none}
+@media print{.qsticky,.totop,.toast,.inappbar,.savezone{display:none !important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -7931,6 +8040,128 @@ function sendReview(){
   const c=document.getElementById('revcard');
   if(c) c.insertAdjacentHTML('afterend','<div class="revopen">세 가지가 열렸단다. 위의 <b>사주 명식 · 서양 점성술 · 자미두수</b>를 눌러 보거라.</div>');
 }
+</script>
+
+<script id="ux1224js">
+/* ===== UX 다듬기 (2026-12-24) ===== */
+(function(){
+  var SHORT={'0':'처음','1':'어떤 사람','2':'무엇을 하러','3':'먹고사는 일','4':'내 사람','6':'몸','7':'약점','8':'매일','9':'말년','5':'언제'};
+  /* --- 알림: 입력 칸이 접혀 있어도 보이도록 화면 아래에 띄운다 --- */
+  var toastTimer=null;
+  function toast(html, ms){
+    var t=document.getElementById('toast');
+    if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite'); document.body.appendChild(t); }
+    t.innerHTML='<button type="button" class="tx" aria-label="닫기">×</button><div>'+html+'</div>';
+    t.style.display='';
+    t.querySelector('.tx').onclick=function(){ t.style.display='none'; };
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.style.display='none'; }, ms||10000);
+  }
+  window.msg=function(t,ms){ toast(t,ms); };
+  try{ msg=window.msg; }catch(e){}
+
+  /* --- 카카오톡·네이버 같은 앱 안 화면: 저장이 안 되는 까닭과 나가는 길을 보여 준다 --- */
+  function pageURL(){ var h=''; try{ h=printPayloadHash()||''; }catch(e){} return location.origin+location.pathname+location.search+h; }
+  function copyURL(){ var u=pageURL();
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){ toast('<b>주소를 복사했단다.</b> 크롬이나 사파리, 삼성 인터넷을 열어 주소창에 붙여 넣거라.',9000); }, fallback); return; } }catch(e){}
+    fallback();
+    function fallback(){ try{ var ta=document.createElement('textarea'); ta.value=u; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      toast('<b>주소를 복사했단다.</b> 크롬이나 사파리, 삼성 인터넷을 열어 주소창에 붙여 넣거라.',9000); }catch(e){ toast('주소를 복사하지 못했구나. 주소창의 주소를 길게 눌러 복사하거라.',9000); } }
+  }
+  function openOutside(){
+    var ua=navigator.userAgent||'', u=pageURL();
+    if(/KAKAOTALK/i.test(ua)){ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u); return; }
+    if(/Android/i.test(ua)){ location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'; return; }
+    copyURL();
+  }
+  window.uxOpenOutside=openOutside; window.uxCopyURL=copyURL;
+  function inAppNotice(kind){
+    var how = kind==='ios' ? '화면 <b>아래쪽 공유 단추</b>를 눌러 <b>「Safari로 열기」</b>를 고르거라.' : '화면 <b>오른쪽 위나 아래의 ⋮(점 세 개)</b>를 눌러 <b>「다른 브라우저로 열기」</b>를 고르거라.';
+    toast('<b>지금은 카카오톡·네이버 같은 앱 안 화면이라 PDF 저장이 되지 않는단다.</b><br>'+how
+      +'<div class="tb"><button type="button" onclick="uxOpenOutside()">다른 브라우저로 열기</button><button type="button" class="gh" onclick="uxCopyURL()">주소 복사</button></div>', 30000);
+  }
+  if(typeof savePDF==='function'){ var _save=savePDF;
+    savePDF=async function(mode){ var app=null; try{ app=inAppBrowser(); }catch(e){} if(app){ inAppNotice(app); return; } return _save(mode); };
+    window.savePDF=savePDF; }
+
+  /* --- 위에 붙는 물음 띠 --- */
+  function buildSticky(){
+    var m=document.getElementById('qmenu'); if(!m) return;
+    var st=document.getElementById('qsticky');
+    if(!st){ st=document.createElement('nav'); st.id='qsticky'; st.className='qsticky'; st.setAttribute('aria-label','물음 바로 가기');
+      st.innerHTML='<div class="in"></div><div class="prog"></div>'; document.body.appendChild(st); }
+    var btns=[].slice.call(m.querySelectorAll('button'));
+    st.querySelector('.in').innerHTML=btns.map(function(b,i){ var q=b.dataset.q; return '<button type="button" data-q="'+q+'" onclick="goQ(\''+q+'\')">'+(i?'<i>'+i+'</i>':'')+(SHORT[q]||'')+'</button>'; }).join('');
+    markCurrent();
+  }
+  function currentQ(){ var c=document.getElementById('outCross'); if(!c) return '0'; var p=c.querySelector('.qpage:not(.hidden)'); return p?p.dataset.q:'0'; }
+  function centerChip(box,chip){ if(!box||!chip) return; try{ box.scrollTo({left:chip.offsetLeft-(box.clientWidth-chip.offsetWidth)/2,behavior:'smooth'}); }catch(e){ box.scrollLeft=chip.offsetLeft-(box.clientWidth-chip.offsetWidth)/2; } }
+  function markCurrent(){ var k=currentQ();
+    var st=document.getElementById('qsticky');
+    if(st){ st.querySelectorAll('button').forEach(function(b){ var on=b.dataset.q===k; b.setAttribute('aria-current', on?'true':'false'); if(on) centerChip(st.querySelector('.in'),b); }); }
+    var m=document.getElementById('qmenu');
+    if(m){ var a=m.querySelector('button[data-q="'+k+'"]'); if(a&&m.scrollWidth>m.clientWidth) centerChip(m,a); }
+  }
+  function onScroll(){
+    var m=document.getElementById('qmenu'), st=document.getElementById('qsticky'), c=document.getElementById('outCross'), tt=document.getElementById('totop');
+    if(tt) tt.classList.toggle('on', window.scrollY>900);
+    if(!m||!st||!c) return;
+    var show = m.getBoundingClientRect().bottom<0 && !c.classList.contains('hidden');
+    st.classList.toggle('on', show);
+    var pg=c.querySelector('.qpage:not(.hidden),.qhome:not(.hidden)');
+    if(pg){ var r=pg.getBoundingClientRect(), total=Math.max(1,r.height-window.innerHeight*0.7), done=Math.min(1,Math.max(0,(60-r.top)/total)); st.querySelector('.prog').style.width=(done*100).toFixed(1)+'%'; }
+  }
+  var ticking=false;
+  window.addEventListener('scroll', function(){ if(ticking) return; ticking=true; requestAnimationFrame(function(){ ticking=false; onScroll(); }); }, {passive:true});
+
+  /* --- 물음 넘기기: 메뉴가 아니라 본문 머리로 데려간다 --- */
+  if(typeof goQ==='function'){
+    goQ=function(k){
+      var cross=document.getElementById('outCross'); if(!cross) return;
+      if(cross.classList.contains('hidden')){ var b=document.querySelector('#systabs button[data-t="cross"]'); if(b) b.click(); }
+      cross.querySelectorAll('.qhome,.qpage').forEach(function(x){ x.classList.add('hidden'); });
+      var tgt = k==='0' ? cross.querySelector('.qhome') : cross.querySelector('.qpage[data-q="'+k+'"]');
+      if(tgt) tgt.classList.remove('hidden');
+      document.querySelectorAll('#qmenu button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.q===k); });
+      markCurrent();
+      var m=document.getElementById('qmenu');
+      var y = (k==='0'&&m) ? m.getBoundingClientRect().top+window.scrollY-10 : (tgt? tgt.getBoundingClientRect().top+window.scrollY-62 : 0);
+      window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+      setTimeout(onScroll, 350);
+    };
+    window.goQ=goQ;
+  }
+
+  /* --- 풀이가 그려진 뒤의 손질 --- */
+  function afterRender(){
+    document.body.classList.add('has-result');
+    buildSticky();
+    /* 입력 요약 줄에 PDF 단추 */
+    var fs=document.getElementById('formsum');
+    if(fs && !fs.querySelector('.fsb')){ var re=fs.querySelector('button'); var box=document.createElement('div'); box.className='fsb';
+      var pb=document.createElement('button'); pb.type='button'; pb.className='pdf'; pb.textContent='PDF 저장'; pb.onclick=function(){ savePDF('all'); };
+      if(re){ re.textContent='다시 입력'; box.appendChild(re); } box.appendChild(pb); fs.appendChild(box); }
+    /* 큰 저장 단추는 풀이 끝으로 */
+    var pt=document.getElementById('ptools'), ph=document.getElementById('pdfhelp'), z=document.getElementById('savezone');
+    if(pt && !z){ z=document.createElement('div'); z.id='savezone'; z.className='savezone'; z.innerHTML='<div class="szk">이 풀이를 간직하려거든</div>';
+      var anchor=document.querySelector('.wrap > .sitefoot')||null; var wrap=document.querySelector('.wrap');
+      if(anchor) wrap.insertBefore(z,anchor); else wrap.appendChild(z);
+      z.appendChild(pt); if(ph) z.appendChild(ph); }
+    /* 맨 위로 */
+    if(!document.getElementById('totop')){ var tb=document.createElement('button'); tb.id='totop'; tb.type='button'; tb.className='totop'; tb.setAttribute('aria-label','맨 위로'); tb.textContent='↑';
+      tb.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); }; document.body.appendChild(tb); }
+    /* 앱 안 화면 안내 */
+    var app=null; try{ app=inAppBrowser(); }catch(e){}
+    if(app && !document.getElementById('inappbar') && fs){ var ib=document.createElement('div'); ib.id='inappbar'; ib.className='inappbar';
+      ib.innerHTML='<span>앱 안 화면에서는 <b>PDF 저장이 되지 않는단다.</b></span><button type="button" onclick="uxOpenOutside()">다른 브라우저로 열기</button>';
+      fs.parentNode.insertBefore(ib, fs.nextSibling); }
+    try{ document.body.classList.toggle('gated', !reviewOK()); }catch(e){}
+    onScroll();
+  }
+  if(typeof qPages==='function'){ var _qp=qPages; qPages=function(id){ _qp(id); try{ afterRender(); }catch(e){ console.error(e); } }; window.qPages=qPages; }
+  if(typeof gateApply==='function'){ var _ga=gateApply; gateApply=function(){ _ga(); try{ document.body.classList.toggle('gated', !reviewOK()); }catch(e){} }; window.gateApply=gateApply; }
+  /* 이 줄보다 먼저 풀이가 그려졌다면 지금 손질한다 */
+  try{ var m0=document.getElementById('qmenu'); if(m0&&m0.querySelector('button')) afterRender(); }catch(e){}
+})();
 </script>
 </body>
 </html>
