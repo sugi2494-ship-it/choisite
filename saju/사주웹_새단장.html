@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>나의 인생 풀이 — PBS컬러랩</title>
 <meta name="description" content="생년월일을 넣으면 평생의 지도가 나옵니다. 동양 사주·서양 점성술·자미두수를 한자리에서.">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#070b1a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="나의 인생 풀이 — PBS컬러랩">
 <meta property="og:description" content="생년월일을 넣으면 평생의 지도가 나온단다.">
@@ -1062,8 +1062,78 @@ body.has-result #hero .herorow{justify-content:space-between;align-items:center;
 body.gated .savezone .ptools button:nth-child(2){display:none}
 @media print{.qsticky,.totop,.toast,.inappbar,.savezone{display:none !important}}
 </style>
+
+<style id="main1225">
+/* ===== 처음 화면 — 밤하늘 (2026-12-25 시안) ===== */
+body.mland:not(.concert){
+  --ink:#f4efe4; --sub:#a9a8bb; --line:rgba(214,171,99,.30); --bg:#070b1a; --card:rgba(255,255,255,.045);
+  --gold:#d6ab63; --gold-s:#e6c684; --acc:#d6ab63; --tint:rgba(214,171,99,.10); --shadow:0 20px 60px rgba(0,0,0,.45);
+  background:
+    radial-gradient(900px 520px at 78% -6%, rgba(72,84,170,.30), transparent 62%),
+    radial-gradient(760px 520px at -8% 38%, rgba(44,66,140,.26), transparent 60%),
+    radial-gradient(700px 520px at 100% 78%, rgba(90,60,130,.18), transparent 60%),
+    #070b1a;
+  background-attachment:fixed; color:var(--ink);
+}
+body{transition:background-color .35s ease}
+body.mland:not(.concert) #hero{text-align:center;padding:26px 0 8px;overflow:visible}
+body.mland:not(.concert) #hero::after{display:none}
+body.mland:not(.concert) #hero .brandbar,
+body.mland:not(.concert) #themeBtn{display:none}
+.mkick,.mhook,.mgift,.mastro{display:none}
+body.mland:not(.concert) .mkick{display:block;text-align:left;font-size:12.5px;letter-spacing:.34em;color:var(--gold);font-weight:500;margin:0 0 6px}
+body.mland:not(.concert) .mastro{display:block;position:absolute;left:50%;top:6px;width:min(118vw,560px);aspect-ratio:1/1;transform:translateX(-50%);pointer-events:none;z-index:0;
+  filter:drop-shadow(0 0 10px rgba(214,171,99,.35));opacity:.9;
+  -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.mastro svg{width:100%;height:100%;display:block}
+.mastro .mrings{transform-origin:200px 200px;animation:mspin 140s linear infinite}
+.mastro .morb{transform-origin:200px 200px;animation:mspin 90s linear infinite reverse}
+.mastro .mstars{animation:mtw 5s ease-in-out infinite alternate}
+@keyframes mspin{to{transform:rotate(360deg)}}
+@keyframes mtw{from{opacity:.55}to{opacity:1}}
+body.mland:not(.concert) #hero .herorow{position:relative;z-index:1;flex-direction:column;align-items:center;gap:0;padding-top:34px;min-height:min(104vw,500px);justify-content:center}
+body.mland:not(.concert) #hero .godhero{order:-1;width:84px;height:84px;margin:0 0 18px}
+body.mland:not(.concert) #hero .godhero svg{filter:drop-shadow(0 0 22px rgba(214,171,99,.45))}
+body.mland:not(.concert) #hero .heroL{text-align:center}
+body.mland:not(.concert) .mhook{display:block;font-size:17px;color:var(--gold);font-weight:500;letter-spacing:.01em}
+body.mland:not(.concert) .mhook::after{content:"";display:block;width:44px;height:1px;background:var(--gold);opacity:.8;margin:14px auto 18px}
+body.mland:not(.concert) #hero h1{font-size:clamp(44px,12.5vw,68px);font-weight:800;letter-spacing:-.03em;line-height:1.14;color:#fbf7ee;margin:0;
+  text-shadow:0 2px 30px rgba(7,11,26,.9),0 0 46px rgba(7,11,26,.7)}
+body.mland:not(.concert) #hero h1::after{display:none}
+body.mland:not(.concert) #hero .hsub{display:none}
+body.mland:not(.concert) #hero .herochips{margin-top:22px}
+body.mland:not(.concert) #hero .herochips{justify-content:center;margin-top:16px}
+body.mland:not(.concert) #hero .herochips span{background:rgba(7,11,26,.55);border:1px solid rgba(214,171,99,.45);color:#f0e6cf}
+body.mland:not(.concert) #hero .herochips em{display:none}
+body.mland:not(.concert) .mgift{display:block;position:relative;z-index:1;border:1px solid rgba(214,171,99,.65);border-radius:22px;background:rgba(7,11,26,.55);
+  padding:18px 16px 16px;margin:8px 0 4px;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mgift b{display:block;font-size:19px;color:var(--gold);font-weight:800;letter-spacing:-.01em}
+.mgift span{display:block;font-size:15px;color:#f4efe4;font-weight:600;margin-top:6px;word-break:keep-all}
+/* 입력 카드 — 유리판 */
+body.mland:not(.concert) #form.card{background:rgba(255,255,255,.045);border:1px solid rgba(214,171,99,.32);border-radius:24px;
+  box-shadow:0 24px 70px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-top:18px}
+body.mland:not(.concert) #form label{color:#c9c8d8}
+body.mland:not(.concert) #form input,body.mland:not(.concert) #form select{background:rgba(7,11,26,.6);border-color:rgba(214,171,99,.28);color:#f4efe4;border-radius:12px}
+body.mland:not(.concert) #form input::placeholder{color:#7f7e93}
+body.mland:not(.concert) #form select option{background:#0d1226;color:#f4efe4}
+body.mland:not(.concert) #form .seg{border-color:rgba(214,171,99,.28);border-radius:12px}
+body.mland:not(.concert) #form .seg button{background:rgba(7,11,26,.6);color:#c9c8d8}
+body.mland:not(.concert) #form .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#e6c684,#c9973f);color:#1a1406}
+body.mland:not(.concert) #form .go{background:linear-gradient(180deg,#ecd08e,#c9973f);color:#1a1406;border-radius:16px;font-weight:800;
+  box-shadow:0 10px 34px rgba(214,171,99,.30)}
+body.mland:not(.concert) #form .hnote{color:#9d9cb0}
+body.mland:not(.concert) #form .hnote .lk{border-color:rgba(214,171,99,.4);color:var(--gold);background:transparent}
+body.mland:not(.concert) #form details summary,body.mland:not(.concert) #form .chk{color:#c9c8d8}
+body.mland:not(.concert) .sitefoot{border-top-color:rgba(214,171,99,.2)}
+body.mland:not(.concert) .sitefoot .sf1{color:#f4efe4}
+@media (min-width:900px){
+  body.mland:not(.concert) #hero,body.mland:not(.concert) #form.card,body.mland:not(.concert) .mgift{max-width:560px;margin-left:auto;margin-right:auto}
+}
+@media print{.mastro,.mkick,.mhook,.mgift{display:none !important}}
+@media print{.qhome,.qpage,.toast{animation:none !important}}
+</style>
 </head>
-<body>
+<body class="mland">
 <div class="wrap">
 
 <header id="hero" class="normal">
@@ -1081,6 +1151,17 @@ body.gated .savezone .ptools button:nth-child(2){display:none}
   </div>
   <button class="theme corner" id="themeBtn" type="button">◐</button>
 </header>
+<script id="main1225js">
+(function(){ try{
+  var h=document.getElementById('hero'); if(!h||h.querySelector('.mastro')) return;
+  var a=document.createElement('div'); a.className='mastro'; a.innerHTML='<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="mstars"><circle cx="87.3" cy="115.0" r="0.7" fill="#fff" fill-opacity="0.47"/><circle cx="366.7" cy="198.6" r="0.7" fill="#fff" fill-opacity="0.50"/><circle cx="219.8" cy="353.4" r="1.2" fill="#fff" fill-opacity="0.73"/><circle cx="111.4" cy="166.1" r="0.9" fill="#fff" fill-opacity="0.63"/><circle cx="152.2" cy="92.3" r="0.5" fill="#fff" fill-opacity="0.35"/><circle cx="92.8" cy="93.3" r="1.2" fill="#fff" fill-opacity="0.71"/><circle cx="72.9" cy="112.8" r="0.7" fill="#fff" fill-opacity="0.48"/><circle cx="147.7" cy="226.5" r="0.7" fill="#fff" fill-opacity="0.63"/><circle cx="206.2" cy="247.0" r="0.5" fill="#fff" fill-opacity="0.50"/><circle cx="348.4" cy="380.8" r="1.2" fill="#fff" fill-opacity="0.47"/><circle cx="157.6" cy="192.6" r="1.2" fill="#fff" fill-opacity="0.28"/><circle cx="26.9" cy="83.5" r="0.7" fill="#fff" fill-opacity="0.31"/><circle cx="240.3" cy="41.0" r="0.7" fill="#fff" fill-opacity="0.55"/><circle cx="379.6" cy="245.5" r="0.5" fill="#fff" fill-opacity="0.73"/><circle cx="245.6" cy="59.4" r="0.9" fill="#fff" fill-opacity="0.78"/><circle cx="240.9" cy="189.7" r="0.5" fill="#fff" fill-opacity="0.72"/><circle cx="397.2" cy="186.4" r="1.2" fill="#fff" fill-opacity="0.42"/><circle cx="57.6" cy="299.9" r="0.9" fill="#fff" fill-opacity="0.51"/><circle cx="276.8" cy="206.5" r="0.7" fill="#fff" fill-opacity="0.77"/><circle cx="211.3" cy="58.6" r="0.5" fill="#fff" fill-opacity="0.67"/><circle cx="119.2" cy="257.2" r="0.5" fill="#fff" fill-opacity="0.63"/><circle cx="104.4" cy="146.7" r="0.7" fill="#fff" fill-opacity="0.45"/><circle cx="89.1" cy="216.6" r="0.9" fill="#fff" fill-opacity="0.60"/><circle cx="245.3" cy="315.4" r="0.7" fill="#fff" fill-opacity="0.69"/><circle cx="327.3" cy="295.9" r="0.7" fill="#fff" fill-opacity="0.36"/><circle cx="197.1" cy="292.4" r="0.5" fill="#fff" fill-opacity="0.68"/><circle cx="188.9" cy="77.5" r="0.9" fill="#fff" fill-opacity="0.50"/><circle cx="374.8" cy="395.2" r="0.9" fill="#fff" fill-opacity="0.29"/><circle cx="40.9" cy="188.0" r="0.9" fill="#fff" fill-opacity="0.36"/><circle cx="249.6" cy="360.1" r="0.5" fill="#fff" fill-opacity="0.51"/><circle cx="261.2" cy="319.9" r="0.5" fill="#fff" fill-opacity="0.71"/><circle cx="48.0" cy="155.4" r="0.7" fill="#fff" fill-opacity="0.51"/><circle cx="71.4" cy="315.7" r="0.9" fill="#fff" fill-opacity="0.30"/><circle cx="378.5" cy="288.7" r="1.2" fill="#fff" fill-opacity="0.47"/><circle cx="378.7" cy="289.9" r="0.7" fill="#fff" fill-opacity="0.80"/><circle cx="11.0" cy="236.3" r="1.2" fill="#fff" fill-opacity="0.69"/><circle cx="58.5" cy="330.6" r="1.2" fill="#fff" fill-opacity="0.61"/><circle cx="140.2" cy="219.5" r="0.7" fill="#fff" fill-opacity="0.26"/><circle cx="319.7" cy="290.5" r="0.5" fill="#fff" fill-opacity="0.54"/><circle cx="373.4" cy="173.5" r="0.7" fill="#fff" fill-opacity="0.70"/><circle cx="84.4" cy="100.7" r="0.9" fill="#fff" fill-opacity="0.53"/><circle cx="305.5" cy="130.4" r="1.2" fill="#fff" fill-opacity="0.71"/><circle cx="24.4" cy="296.0" r="1.2" fill="#fff" fill-opacity="0.61"/><circle cx="326.0" cy="206.7" r="0.7" fill="#fff" fill-opacity="0.54"/><circle cx="209.4" cy="7.5" r="1.2" fill="#fff" fill-opacity="0.68"/><circle cx="243.4" cy="310.4" r="0.7" fill="#fff" fill-opacity="0.34"/><circle cx="189.4" cy="290.1" r="0.5" fill="#fff" fill-opacity="0.43"/><circle cx="207.3" cy="222.2" r="0.5" fill="#fff" fill-opacity="0.74"/><circle cx="22.7" cy="76.5" r="0.5" fill="#fff" fill-opacity="0.67"/><circle cx="203.1" cy="224.7" r="0.5" fill="#fff" fill-opacity="0.49"/><circle cx="245.0" cy="202.2" r="0.7" fill="#fff" fill-opacity="0.63"/><circle cx="180.9" cy="213.3" r="1.2" fill="#fff" fill-opacity="0.53"/><circle cx="99.1" cy="209.3" r="0.9" fill="#fff" fill-opacity="0.76"/><circle cx="357.1" cy="81.0" r="1.2" fill="#fff" fill-opacity="0.33"/><circle cx="48.6" cy="176.8" r="0.5" fill="#fff" fill-opacity="0.62"/><circle cx="171.3" cy="85.1" r="0.9" fill="#fff" fill-opacity="0.68"/><circle cx="358.8" cy="61.8" r="0.9" fill="#fff" fill-opacity="0.33"/><circle cx="353.1" cy="387.0" r="0.7" fill="#fff" fill-opacity="0.66"/><circle cx="37.7" cy="354.0" r="0.7" fill="#fff" fill-opacity="0.79"/><circle cx="333.0" cy="64.6" r="1.2" fill="#fff" fill-opacity="0.80"/><circle cx="161.5" cy="168.5" r="0.9" fill="#fff" fill-opacity="0.43"/><circle cx="288.9" cy="7.8" r="1.2" fill="#fff" fill-opacity="0.49"/><circle cx="7.2" cy="132.6" r="0.9" fill="#fff" fill-opacity="0.53"/><circle cx="25.7" cy="394.0" r="0.7" fill="#fff" fill-opacity="0.78"/><circle cx="41.9" cy="106.2" r="0.5" fill="#fff" fill-opacity="0.75"/><circle cx="72.6" cy="302.3" r="1.2" fill="#fff" fill-opacity="0.72"/><circle cx="270.4" cy="378.4" r="1.2" fill="#fff" fill-opacity="0.33"/><circle cx="367.7" cy="228.2" r="0.9" fill="#fff" fill-opacity="0.30"/><circle cx="23.0" cy="275.3" r="1.2" fill="#fff" fill-opacity="0.74"/><circle cx="107.6" cy="6.7" r="0.5" fill="#fff" fill-opacity="0.69"/></g><g class="mrings"><circle cx="200" cy="200" r="58" fill="none" stroke="#d6ab63" stroke-opacity="0.55" stroke-width="1.1"/><circle cx="200" cy="200" r="92" fill="none" stroke="#d6ab63" stroke-opacity="0.38" stroke-width="0.9"/><circle cx="200" cy="200" r="128" fill="none" stroke="#d6ab63" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="200" cy="200" r="166" fill="none" stroke="#d6ab63" stroke-opacity="0.3" stroke-width="0.9"/><circle cx="200" cy="200" r="188" fill="none" stroke="#d6ab63" stroke-opacity="0.55" stroke-width="1.4"/><line x1="258.0" y1="200.0" x2="388.0" y2="200.0" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="250.2" y1="229.0" x2="362.8" y2="294.0" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="229.0" y1="250.2" x2="294.0" y2="362.8" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="200.0" y1="258.0" x2="200.0" y2="388.0" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="171.0" y1="250.2" x2="106.0" y2="362.8" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="149.8" y1="229.0" x2="37.2" y2="294.0" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="142.0" y1="200.0" x2="12.0" y2="200.0" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="149.8" y1="171.0" x2="37.2" y2="106.0" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="171.0" y1="149.8" x2="106.0" y2="37.2" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="200.0" y1="142.0" x2="200.0" y2="12.0" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="229.0" y1="149.8" x2="294.0" y2="37.2" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="250.2" y1="171.0" x2="362.8" y2="106.0" stroke="#d6ab63" stroke-opacity=".22" stroke-width=".8"/><line x1="388.0" y1="200.0" x2="379.0" y2="200.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="387.3" y1="216.4" x2="383.3" y2="216.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="385.1" y1="232.6" x2="381.2" y2="232.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="381.6" y1="248.7" x2="377.7" y2="247.6" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="376.7" y1="264.3" x2="372.9" y2="262.9" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="370.4" y1="279.5" x2="366.8" y2="277.8" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="362.8" y1="294.0" x2="355.0" y2="289.5" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="354.0" y1="307.8" x2="350.7" y2="305.5" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="344.0" y1="320.8" x2="341.0" y2="318.3" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="332.9" y1="332.9" x2="330.1" y2="330.1" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="320.8" y1="344.0" x2="318.3" y2="341.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="307.8" y1="354.0" x2="305.5" y2="350.7" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="294.0" y1="362.8" x2="289.5" y2="355.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="279.5" y1="370.4" x2="277.8" y2="366.8" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="264.3" y1="376.7" x2="262.9" y2="372.9" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="248.7" y1="381.6" x2="247.6" y2="377.7" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="232.6" y1="385.1" x2="232.0" y2="381.2" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="216.4" y1="387.3" x2="216.0" y2="383.3" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="200.0" y1="388.0" x2="200.0" y2="379.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="183.6" y1="387.3" x2="184.0" y2="383.3" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="167.4" y1="385.1" x2="168.0" y2="381.2" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="151.3" y1="381.6" x2="152.4" y2="377.7" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="135.7" y1="376.7" x2="137.1" y2="372.9" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="120.5" y1="370.4" x2="122.2" y2="366.8" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="106.0" y1="362.8" x2="110.5" y2="355.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="92.2" y1="354.0" x2="94.5" y2="350.7" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="79.2" y1="344.0" x2="81.7" y2="341.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="67.1" y1="332.9" x2="69.9" y2="330.1" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="56.0" y1="320.8" x2="59.0" y2="318.3" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="46.0" y1="307.8" x2="49.3" y2="305.5" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="37.2" y1="294.0" x2="45.0" y2="289.5" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="29.6" y1="279.5" x2="33.2" y2="277.8" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="23.3" y1="264.3" x2="27.1" y2="262.9" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="18.4" y1="248.7" x2="22.3" y2="247.6" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="14.9" y1="232.6" x2="18.8" y2="232.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="12.7" y1="216.4" x2="16.7" y2="216.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="12.0" y1="200.0" x2="21.0" y2="200.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="12.7" y1="183.6" x2="16.7" y2="184.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="14.9" y1="167.4" x2="18.8" y2="168.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="18.4" y1="151.3" x2="22.3" y2="152.4" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="23.3" y1="135.7" x2="27.1" y2="137.1" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="29.6" y1="120.5" x2="33.2" y2="122.2" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="37.2" y1="106.0" x2="45.0" y2="110.5" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="46.0" y1="92.2" x2="49.3" y2="94.5" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="56.0" y1="79.2" x2="59.0" y2="81.7" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="67.1" y1="67.1" x2="69.9" y2="69.9" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="79.2" y1="56.0" x2="81.7" y2="59.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="92.2" y1="46.0" x2="94.5" y2="49.3" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="106.0" y1="37.2" x2="110.5" y2="45.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="120.5" y1="29.6" x2="122.2" y2="33.2" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="135.7" y1="23.3" x2="137.1" y2="27.1" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="151.3" y1="18.4" x2="152.4" y2="22.3" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="167.4" y1="14.9" x2="168.0" y2="18.8" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="183.6" y1="12.7" x2="184.0" y2="16.7" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="200.0" y1="12.0" x2="200.0" y2="21.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="216.4" y1="12.7" x2="216.0" y2="16.7" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="232.6" y1="14.9" x2="232.0" y2="18.8" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="248.7" y1="18.4" x2="247.6" y2="22.3" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="264.3" y1="23.3" x2="262.9" y2="27.1" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="279.5" y1="29.6" x2="277.8" y2="33.2" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="294.0" y1="37.2" x2="289.5" y2="45.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="307.8" y1="46.0" x2="305.5" y2="49.3" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="320.8" y1="56.0" x2="318.3" y2="59.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="332.9" y1="67.1" x2="330.1" y2="69.9" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="344.0" y1="79.2" x2="341.0" y2="81.7" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="354.0" y1="92.2" x2="350.7" y2="94.5" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="362.8" y1="106.0" x2="355.0" y2="110.5" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="370.4" y1="120.5" x2="366.8" y2="122.2" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="376.7" y1="135.7" x2="372.9" y2="137.1" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="381.6" y1="151.3" x2="377.7" y2="152.4" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="385.1" y1="167.4" x2="381.2" y2="168.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><line x1="387.3" y1="183.6" x2="383.3" y2="184.0" stroke="#d6ab63" stroke-opacity=".5" stroke-width=".8"/><polyline points="319.4,201.7 339.0,195.8 331.0,217.7 301.1,221.9" fill="none" stroke="#d6ab63" stroke-opacity=".35" stroke-width=".7"/><circle cx="319.4" cy="201.7" r="1.2" fill="#f6e3b8" fill-opacity=".9"/><circle cx="339.0" cy="195.8" r="1.2" fill="#f6e3b8" fill-opacity=".9"/><circle cx="331.0" cy="217.7" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="301.1" cy="221.9" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><polyline points="275.1,272.2 248.0,315.9 271.7,280.0 244.0,330.4" fill="none" stroke="#d6ab63" stroke-opacity=".35" stroke-width=".7"/><circle cx="275.1" cy="272.2" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><circle cx="248.0" cy="315.9" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><circle cx="271.7" cy="280.0" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="244.0" cy="330.4" r="1.2" fill="#f6e3b8" fill-opacity=".9"/><polyline points="207.1,358.4 186.1,350.9 200.5,308.7 155.3,309.8" fill="none" stroke="#d6ab63" stroke-opacity=".35" stroke-width=".7"/><circle cx="207.1" cy="358.4" r="1.2" fill="#f6e3b8" fill-opacity=".9"/><circle cx="186.1" cy="350.9" r="1.2" fill="#f6e3b8" fill-opacity=".9"/><circle cx="200.5" cy="308.7" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><circle cx="155.3" cy="309.8" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><polyline points="89.7,283.4 109.4,297.2 123.6,269.9 85.1,281.4" fill="none" stroke="#d6ab63" stroke-opacity=".35" stroke-width=".7"/><circle cx="89.7" cy="283.4" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="109.4" cy="297.2" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="123.6" cy="269.9" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><circle cx="85.1" cy="281.4" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><polyline points="78.6,191.7 96.6,160.3 95.6,189.8 71.3,184.2" fill="none" stroke="#d6ab63" stroke-opacity=".35" stroke-width=".7"/><circle cx="78.6" cy="191.7" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="96.6" cy="160.3" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="95.6" cy="189.8" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><circle cx="71.3" cy="184.2" r="1.2" fill="#f6e3b8" fill-opacity=".9"/><polyline points="137.6,113.0 98.7,95.7 104.2,113.1 141.9,72.5" fill="none" stroke="#d6ab63" stroke-opacity=".35" stroke-width=".7"/><circle cx="137.6" cy="113.0" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><circle cx="98.7" cy="95.7" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="104.2" cy="113.1" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="141.9" cy="72.5" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><polyline points="224.9,81.6 195.3,52.3 208.5,94.7 195.2,58.3" fill="none" stroke="#d6ab63" stroke-opacity=".35" stroke-width=".7"/><circle cx="224.9" cy="81.6" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><circle cx="195.3" cy="52.3" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><circle cx="208.5" cy="94.7" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="195.2" cy="58.3" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><polyline points="319.8,138.5 313.9,144.3 320.9,105.9 323.9,104.5" fill="none" stroke="#d6ab63" stroke-opacity=".35" stroke-width=".7"/><circle cx="319.8" cy="138.5" r="2.1" fill="#f6e3b8" fill-opacity=".9"/><circle cx="313.9" cy="144.3" r="1.2" fill="#f6e3b8" fill-opacity=".9"/><circle cx="320.9" cy="105.9" r="1.6" fill="#f6e3b8" fill-opacity=".9"/><circle cx="323.9" cy="104.5" r="1.2" fill="#f6e3b8" fill-opacity=".9"/></g><g class="morb"><ellipse cx="200" cy="200" rx="198" ry="96" fill="none" stroke="#d6ab63" stroke-opacity="0.5" stroke-width="1.3" transform="rotate(-24 200 200)"/><ellipse cx="200" cy="200" rx="198" ry="118" fill="none" stroke="#d6ab63" stroke-opacity="0.32" stroke-width="1" transform="rotate(22 200 200)"/><ellipse cx="200" cy="200" rx="198" ry="70" fill="none" stroke="#d6ab63" stroke-opacity="0.26" stroke-width="0.9" transform="rotate(62 200 200)"/></g></svg>'; h.insertBefore(a,h.firstChild);
+  var k=document.createElement('div'); k.className='mkick'; k.textContent='PBS COLOR LAB — SAJU'; h.insertBefore(k,h.firstChild);
+  var L=h.querySelector('.heroL'), h1=h.querySelector('h1');
+  if(L&&h1){ var hk=document.createElement('div'); hk.className='mhook'; hk.textContent='지금 하는 일이, 사주에 있을까'; L.insertBefore(hk,h1); }
+  var g=document.createElement('div'); g.className='mgift'; g.innerHTML='<b>생년월일만 넣으면 바로 나옵니다</b><span>한 장 요약 · 아홉 가지 물음 · 평생 흐름 그래프</span>';
+  h.appendChild(g);
+}catch(e){} })();
+</script>
 <header id="chero" class="hidden">
   <div class="brandbar"><span class="bb1">PBS컬러랩</span><span class="bb2">컬러주역</span></div>
   <div class="evt">최해숙의 컬러콘서트 참석자를 위한 자리</div>
@@ -7353,7 +7434,7 @@ const Q_TIME=[['평생의 흐름 그래프와 대운 — 십 년 단위로',[['o
   ['내년 열두 달 그래프 — 달마다의 결과 좋은 날',[['out','s9']]],
   ['서양 점성술의 때 — 트랜짓과 전환점',[['outAstro','a6'],['outAstro','a7']]],
   ['자미두수의 때 — 대한과 유년',[['outZiwei','z5'],['outZiwei','z6']]]];
-function reviewOK(){ try{ return !!localStorage.getItem('pbs_review_done'); }catch(e){ return false; } }
+function reviewOK(){ if(window.__rvok) return true; try{ return !!localStorage.getItem('pbs_review_done'); }catch(e){ return false; } }
 function gateApply(){
   const st=document.getElementById('systabs'); if(!st) return;
   const ok=reviewOK();
@@ -7364,27 +7445,58 @@ function gateApply(){
 }
 let GSTAR=0;
 function gateStar(n){ GSTAR=n; document.querySelectorAll('.gatecard .stars button').forEach(b=>b.classList.toggle('on', +b.dataset.n<=n)); }
-function gateSend(){
-  const tx=(document.getElementById('gatetx')||{}).value||'';
-  if(!GSTAR && tx.trim().length<5){ const c=document.querySelector('.gatecard'); if(c){ c.classList.add('shake'); setTimeout(()=>c.classList.remove('shake'),700); } return; }
-  const txt=(GSTAR?'★'.repeat(GSTAR)+' ':'')+tx.trim()+(tx.trim()?'\n\n':'')+'#PBS컬러랩 #최해숙의컬러콘서트 #나의인생풀이';
-  try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{}); }catch(e){}
-  try{ localStorage.setItem('pbs_review_done','1'); }catch(e){}
-  try{ window.open('https://instagram.com/pbscolor_ceo','_blank','noopener'); }catch(e){}
-  gateApply();
+const RV_URL='https://oqxlsnyuwtmjmbhgzjoz.supabase.co/rest/v1/saju_reviews';
+const RV_KEY='sb_publishable_mn7lAEbiyw1ArefbUh9R7w_fZOdW5g0';
+const RV_MIN=10;
+function rvPost(row){
+  return fetch(RV_URL,{method:'POST',headers:{'apikey':RV_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)})
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); });
 }
-function gateHTML(){
+function rvRetry(){
+  let w=null; try{ w=JSON.parse(localStorage.getItem('pbs_review_wait')||'null'); }catch(e){}
+  if(!w) return;
+  rvPost(w).then(function(){ try{ localStorage.removeItem('pbs_review_wait'); }catch(e){} }).catch(function(){});
+}
+async function gateSend(btn){
+  const card=(btn&&btn.closest)?btn.closest('.gatecard'):document.querySelector('.gatecard'); if(!card) return;
+  const tx=((card.querySelector('.gatetx')||{}).value||'').trim();
+  const warn=card.querySelector('.rvwarn');
+  if(!GSTAR || tx.length<RV_MIN){
+    if(warn){ warn.textContent = !GSTAR ? '별을 눌러 점수를 매겨 주거라.' : '열 글자 넘게 적어 주거라. 지금은 '+tx.length+'자로구나.'; warn.classList.remove('hidden'); }
+    card.classList.add('shake'); setTimeout(()=>card.classList.remove('shake'),700); return; }
+  if(warn) warn.classList.add('hidden');
+  const old=btn.textContent; btn.disabled=true; btn.textContent='전하는 중이란다…';
+  let app=null; try{ app=inAppBrowser(); }catch(e){}
+  const row={rating:GSTAR, body:tx.slice(0,1000),
+    name:(((card.querySelector('.gatenm')||{}).value||'').trim().slice(0,30))||null,
+    share_ok:!!((card.querySelector('.gateok')||{}).checked), src:app?'inapp-'+app:'web'};
+  try{ await rvPost(row); }
+  catch(e){ try{ localStorage.setItem('pbs_review_wait', JSON.stringify(row)); }catch(_){} }
+  window.__rvok=true;
+  try{ localStorage.setItem('pbs_review_done','1'); }catch(e){}
+  btn.disabled=false; btn.textContent=old;
+  gateApply();
+  try{ msg('<b>고맙구나, 잘 받았단다.</b> 상세 풀이와 PDF 저장이 열렸다. 아래 <b>「전체를 PDF로 저장」</b>을 누르거라.',12000); }catch(e){}
+}
+function gateCardHTML(){
+  let nm=''; try{ nm=(SRC&&SRC.name)||''; }catch(e){}
+  nm=String(nm).replace(/[<>&"]/g,'');
   return `<div class="revcard gatecard">
     <div class="rvk">여기까지가 네 체계가 입을 모아 한 말이란다</div>
-    <h4>한 줄 남기면, 체계별 상세 풀이가 열린다</h4>
-    <p>사주 명식 · 서양 점성술 · 자미두수 · 휴먼디자인 — <b>각 체계가 따로 본 긴 풀이와 차트</b>가 아직 닫혀 있구나. 오늘 읽은 것 가운데 <b>가장 와닿은 한 줄</b>을 남겨 주거라.</p>
+    <h4>후기 한 줄을 남기면,<br>상세 풀이와 PDF 저장이 열린다</h4>
+    <p>사주 명식 · 서양 점성술 · 자미두수 · 휴먼디자인 — <b>각 체계가 따로 본 긴 풀이와 차트</b>, 그리고 <b>풀이 전체를 PDF로 간직하는 길</b>이 아직 닫혀 있구나. 오늘 읽은 것 가운데 <b>가장 와닿은 한 줄</b>을 남겨 주거라.</p>
     <div class="stars">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="별 ${n}개" onclick="gateStar(${n})">★</button>`).join('')}</div>
-    <textarea id="gatetx" rows="2" placeholder="가장 와닿은 한 줄을 적어 주거라"></textarea>
-    <button class="rvbtn" type="button" onclick="gateSend()">후기 남기고 상세 풀이 열기</button>
-    <p class="rvnote">단추를 누르면 쓰신 글이 <b>복사</b>되고 인스타그램(@pbscolor_ceo)이 새 창으로 열린단다. 붙여 넣어 남기고 돌아오면 상세 풀이가 열려 있구나.</p>
-  </div>
-  <div class="box green gateopen hidden"><h4>상세 풀이가 열렸단다</h4>
-    <p>맨 위 메뉴 아래에 <b>사주 명식 · 서양 점성술 · 자미두수 · 휴먼디자인</b> 네 단추가 생겼다. 어느 글자와 어느 별에서 나온 말인지 직접 보고 싶거든 하나씩 눌러 보거라.</p></div>`;
+    <textarea class="gatetx" rows="3" maxlength="1000" placeholder="가장 와닿은 한 줄을 적어 주거라 (열 글자 넘게)"></textarea>
+    <input class="gatenm" type="text" maxlength="30" value="${nm}" placeholder="이름 또는 별명 (비워도 된단다)" aria-label="이름 또는 별명">
+    <label class="gateokl"><input class="gateok" type="checkbox"> 이 후기를 PBS컬러랩 인스타그램·홈페이지에 소개해도 좋습니다</label>
+    <div class="rvwarn hidden" role="alert"></div>
+    <button class="rvbtn" type="button" onclick="gateSend(this)">후기 남기고 열기</button>
+    <p class="rvnote">후기는 PBS컬러랩에만 전해진단다. <b>생년월일은 보내지 않는다.</b></p>
+  </div>`;
+}
+function gateHTML(){
+  return `<div class="box green gateopen hidden"><h4>상세 풀이와 PDF 저장이 열렸단다</h4>
+    <p>맨 위 메뉴 아래에 <b>사주 명식 · 서양 점성술 · 자미두수 · 휴먼디자인</b> 네 단추가 생겼다. 어느 글자와 어느 별에서 나온 말인지 직접 보고 싶거든 하나씩 눌러 보거라. 풀이 전체는 맨 아래 <b>「전체를 PDF로 저장」</b>으로 간직하거라.</p></div>`;
 }
 function goQ(k){
   const cross=document.getElementById('outCross'); if(!cross) return;
@@ -8076,7 +8188,7 @@ function sendReview(){
   window.uxOpenOutside=openOutside; window.uxCopyURL=copyURL;
   function inAppNotice(kind){
     var how = kind==='ios' ? '화면 <b>아래쪽 공유 단추</b>를 눌러 <b>「Safari로 열기」</b>를 고르거라.' : '화면 <b>오른쪽 위나 아래의 ⋮(점 세 개)</b>를 눌러 <b>「다른 브라우저로 열기」</b>를 고르거라.';
-    toast('<b>지금은 카카오톡·네이버 같은 앱 안 화면이라 PDF 저장이 되지 않는단다.</b><br>'+how
+    toast('<b>지금은 인스타그램·카카오톡 같은 앱 안 화면이라 PDF 저장이 되지 않는단다.</b><br>'+how
       +'<div class="tb"><button type="button" onclick="uxOpenOutside()">다른 브라우저로 열기</button><button type="button" class="gh" onclick="uxCopyURL()">주소 복사</button></div>', 30000);
   }
   if(typeof savePDF==='function'){ var _save=savePDF;
@@ -8133,7 +8245,7 @@ function sendReview(){
 
   /* --- 풀이가 그려진 뒤의 손질 --- */
   function afterRender(){
-    document.body.classList.add('has-result');
+    document.body.classList.add('has-result'); document.body.classList.remove('mland');
     buildSticky();
     /* 입력 요약 줄에 PDF 단추 */
     var fs=document.getElementById('formsum');
@@ -8161,6 +8273,74 @@ function sendReview(){
   if(typeof gateApply==='function'){ var _ga=gateApply; gateApply=function(){ _ga(); try{ document.body.classList.toggle('gated', !reviewOK()); }catch(e){} }; window.gateApply=gateApply; }
   /* 이 줄보다 먼저 풀이가 그려졌다면 지금 손질한다 */
   try{ var m0=document.getElementById('qmenu'); if(m0&&m0.querySelector('button')) afterRender(); }catch(e){}
+})();
+</script>
+
+<style id="rv1226">
+/* ===== 후기 칸 (2026-12-26) — 사이트 안에서 쓰고, 남기면 상세 풀이와 PDF가 열린다 ===== */
+.gatecard .gatetx{display:block;margin:0 auto}
+.gatecard .gatenm{display:block;width:100%;max-width:440px;margin:10px auto 0;padding:11px 14px;border:1px solid var(--line);
+  border-radius:12px;font:inherit;font-size:15px;background:#FBF9F6;color:var(--ink)}
+.gatecard .gatenm:focus{outline:2px solid var(--acc);outline-offset:1px}
+.gatecard .gateokl{display:flex;align-items:flex-start;gap:8px;max-width:440px;margin:12px auto 0;text-align:left;
+  font-size:14px;line-height:1.5;color:var(--sub);cursor:pointer}
+.gatecard .gateokl input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;accent-color:var(--gold)}
+.gatecard .rvwarn{max-width:440px;margin:12px auto 0;padding:9px 12px;border-radius:10px;background:#FBEDE8;color:#A8391C;
+  font-size:14px;font-weight:700}
+.gatecard .rvbtn:disabled{opacity:.6;cursor:default}
+.savezone .gatecard{margin-top:6px}
+body.gated .savezone .ptools, body.gated .savezone .pdfhelp{display:none !important}
+body:not(.gated) .savezone .gatecard{display:none !important}
+@media (max-width:560px){ .revcard{padding:22px 16px} .revcard h4{font-size:18.5px} }
+@media print{.gatecard,.gateopen{display:none !important}}
+</style>
+<script id="rv1226js">
+(function(){
+  /* 다른 브라우저로 넘어올 때 「후기 남김」 표시가 따라온다 (개인 정보 아님) */
+  try{ if(/(^|[#&?])rv=1(&|$)/.test(location.hash)||/(^|[?&])rv=1(&|$)/.test(location.search)){ window.__rvok=true; try{ localStorage.setItem('pbs_review_done','1'); }catch(e){} } }catch(e){}
+  try{ rvRetry(); }catch(e){}
+
+  function gateGo(){
+    var c=document.querySelector('#savezone .gatecard');
+    if(c){ var y=c.getBoundingClientRect().top+window.scrollY-80; window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+      c.classList.add('shake'); setTimeout(function(){ c.classList.remove('shake'); },700); }
+    try{ msg('<b>후기 한 줄을 남기면 PDF 저장이 열린단다.</b> 바로 아래 칸에 적어 주거라.',9000); }catch(e){}
+  }
+  window.gateGo=gateGo;
+
+  /* PDF는 후기를 남긴 뒤에 */
+  if(typeof savePDF==='function'){ var _s=savePDF;
+    savePDF=async function(mode){ var ok=false; try{ ok=reviewOK(); }catch(e){} if(!ok && document.getElementById('qmenu')){ gateGo(); return; } return _s(mode); };
+    window.savePDF=savePDF; }
+
+  /* 다른 브라우저로 열기 — 아이폰은 사파리로, 안드로이드는 크롬으로, 카카오톡은 바깥 브라우저로 */
+  function outURL(){ var h=''; try{ h=printPayloadHash()||''; }catch(e){} var ok=false; try{ ok=reviewOK(); }catch(e){}
+    if(ok) h = h ? h.replace(/^#pbs=/,'#rv=1&pbs=') : '#rv=1';
+    return location.origin+location.pathname+h; }
+  var _copy=window.uxCopyURL;
+  window.uxOpenOutside=function(){
+    var ua=navigator.userAgent||'', u=outURL(), ok=false; try{ ok=reviewOK(); }catch(e){}
+    if(/KAKAOTALK/i.test(ua)){ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u); return; }
+    if(/Android/i.test(ua)){ location.href='intent://'+location.host+location.pathname+(ok?'?rv=1':'')+'#Intent;scheme=https;package=com.android.chrome;end'; return; }
+    if(/iPhone|iPad|iPod/i.test(ua)){
+      var t=setTimeout(function(){ if(!document.hidden && _copy) _copy(); },1500);
+      document.addEventListener('visibilitychange',function(){ if(document.hidden) clearTimeout(t); },{once:true});
+      location.href='x-safari-'+u; return; }
+    if(_copy) _copy();
+  };
+
+  /* 풀이 끝(어느 물음에서나 보이는 자리)에 후기 칸을 둔다 */
+  function place(){
+    var z=document.getElementById('savezone'); if(!z) return;
+    var c=z.querySelector('.gatecard');
+    if(!c){ var d=document.createElement('div'); d.innerHTML=gateCardHTML(); c=d.firstElementChild; var k0=z.querySelector('.szk'); z.insertBefore(c, k0?k0.nextSibling:z.firstChild); }
+    else { var nm=c.querySelector('.gatenm'); try{ if(nm && !nm.value && SRC && SRC.name) nm.value=SRC.name; }catch(e){} }
+    var k=z.querySelector('.szk'); if(k) k.textContent = (function(){ try{ return reviewOK(); }catch(e){ return false; } })() ? '이 풀이를 간직하려거든' : '이 풀이를 간직하려거든 — 후기 한 줄이면 된단다';
+    try{ document.body.classList.toggle('gated', !reviewOK()); }catch(e){}
+  }
+  if(typeof qPages==='function'){ var _qp=qPages; qPages=function(id){ _qp(id); try{ place(); }catch(e){ console.error(e); } }; window.qPages=qPages; }
+  if(typeof gateApply==='function'){ var _ga=gateApply; gateApply=function(){ _ga(); try{ place(); }catch(e){} }; window.gateApply=gateApply; }
+  try{ var m0=document.getElementById('qmenu'); if(m0&&m0.querySelector('button')) place(); }catch(e){}
 })();
 </script>
 </body>
