@@ -25,7 +25,7 @@
   if (freeOn) cards.push(['/concert/mine/','10년 대운과 귀인 지혜','동양사주·서양 점성술·자미두수·수비학 풀이 · <em>🎉 12/31(목)까지 연장! 무료</em>']);
   cards.push(['/book48.html','나의 컬러강점 무료 진단','5분이면 나를 움직이는 엔진을 찾아요']);
   cards.push(['/concert/','참석자 후기 & SNS 이벤트','후기 보기 · 책 후기에 @pbscolor_ceo 태그하면 추첨 선물 <em>(추후 안내)</em>']);
-  cards.push(['/academy/courses/?apply=cs','컬러강점 원데이 전문가 과정','12.20(일) 서울 · 2027.1.9(토)']);
+  cards.push(['/academy/courses/?apply=cs','컬러강점 원데이 전문가 과정','12.20(일) 서울 · 2027.1.16(토)']);
 
   var html = '<div class="afp-b" role="dialog" aria-modal="true" aria-labelledby="afpT"><button class="afp-x" aria-label="닫기">×</button>'
     + '<div class="afp-hd"><img src="/assets/home/book-color.jpg" alt="나는 왜 이 컬러에 끌릴까?"><div><div class="afp-e">2027 최해숙의 컬러콘서트</div><h2 id="afpT">참석자 애프터 선물 🎁</h2><p class="afp-s">함께해 주셔서 감사합니다.<br>하나씩 눌러서 받아 가세요.</p></div></div>';
