@@ -1647,7 +1647,7 @@ button.team-btn{background:linear-gradient(135deg,#FF3366,#E0951A 35%,#00A878 65
     if (!($('#qrFull').hidden || $('#qrLinkInfo').hidden)) return toggleQR(false);
     const U = 'https://www.pbscolor.com/academy/courses/?apply=cs';
     showLinkQR('컬러강점 전문가 자격과정 신청 · 서울 12.20 / 울산 1.9', U);
-    try { const { error } = await sb.rpc('live_host_say2', { p_pw: pw, p_room: room.id, p_body: '🎓 컬러강점 전문가 자격과정 · 서울 12.20(일) / 울산 1.9(토) — 아래 버튼으로 바로 신청하세요', p_attach_url: U, p_attach_name: '🎓 컬러강점 자격과정 신청하기', p_attach_kind: 'link' }); if (error) throw error; toast('채팅방에도 신청 링크 보냄'); loadAll(); } catch(e) { toast('채팅 링크 보내기 실패 · 채팅이 켜져 있는지 확인'); }
+    try { const { error } = await sb.rpc('live_host_say2', { p_pw: pw, p_room: room.id, p_body: '🎓 컬러강점 전문가 자격과정 · 서울 12.20(일) / 울산 1.16(토) 13:00–18:00 — 아래 버튼으로 바로 신청하세요', p_attach_url: U, p_attach_name: '🎓 컬러강점 자격과정 신청하기', p_attach_kind: 'link' }); if (error) throw error; toast('채팅방에도 신청 링크 보냄'); loadAll(); } catch(e) { toast('채팅 링크 보내기 실패 · 채팅이 켜져 있는지 확인'); }
   };
   $('#dwQrBtn').onclick = async () => {
     if (!($('#qrFull').hidden || $('#qrLinkInfo').hidden)) return toggleQR(false);
