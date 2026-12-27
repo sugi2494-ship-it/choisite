@@ -99,9 +99,18 @@ h1{font-size:clamp(30px,8.4vw,58px);line-height:1.12;font-weight:850;letter-spac
 .nav a{flex:none;line-height:52px;text-decoration:none;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
 .nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 </style>
-<nav class="nav" aria-label="이 페이지 목차"><div>
-<a href="#buy">살 옷</a><a href="#mine">내 옷 살리기</a><a href="#mix">이웃 톤 색</a><a href="#looks">코디</a><a href="#face">메이크업·헤어</a><a href="#check">자가진단</a><a href="#faq">질문</a>
+<nav class="nav" aria-label="이 페이지 목차"><div><a href="#check">자가진단</a>
+<a href="#buy">살 옷</a><a href="#mine">내 옷 살리기</a><a href="#mix">이웃 톤 색</a><a href="#looks">코디</a><a href="#face">메이크업·헤어</a><a href="#faq">질문</a>
 </div></nav>
+<section class="sec" id="check"><div class="in">
+  <div>
+    <h2>나도 봄 비비드일까요?</h2>
+    <p class="lead">아직 진단 전이라면 해당하는 것을 눌러 보세요.</p>
+    <div class="ck" id="ck"></div>
+    <p class="res" id="res" aria-live="polite"></p>
+    <a class="all" href="/blog/">12가지 톤 모두 보기</a>
+  </div>
+</div></section>
 
 <style>
 .step{margin-top:44px}
@@ -259,15 +268,6 @@ h1{font-size:clamp(30px,8.4vw,58px);line-height:1.12;font-weight:850;letter-spac
 .all{display:inline-block;margin-top:18px;line-height:44px;font-weight:650;text-underline-offset:5px}
 @media(min-width:860px){.ck{grid-template-columns:1fr 1fr;column-gap:56px}}
 </style>
-<section class="sec" id="check"><div class="in">
-  <div>
-    <h2>나도 봄 비비드일까요?</h2>
-    <p class="lead">아직 진단 전이라면 해당하는 것을 눌러 보세요.</p>
-    <div class="ck" id="ck"></div>
-    <p class="res" id="res" aria-live="polite"></p>
-    <a class="all" href="/blog/">12가지 톤 모두 보기</a>
-  </div>
-</div></section>
 
 <style>
 #faq details{border-bottom:1px solid var(--line)}#faq details:first-of-type{border-top:1px solid var(--line);margin-top:26px}
