@@ -90,6 +90,7 @@ button{cursor:pointer;border:0;background:none}
 .eng-row span{font-size:12.5px;color:var(--ink3);font-weight:700;margin-right:2px}
 .eng-row button{height:30px;padding:0 12px;border-radius:15px;font-size:13px;font-weight:800;border:2px solid var(--c);color:var(--c);background:#fff}
 .eng-row button.on{background:var(--c);color:#fff}
+.test-go{display:block;margin:4px 0 10px;padding:12px 14px;border-radius:12px;background:#E5007F;color:#fff;font-weight:800;text-decoration:none;text-align:center;font-size:15px}
 .eng-row button[data-eng=RED]{--c:#FF3366}.eng-row button[data-eng=YELLOW]{--c:#E0951A}.eng-row button[data-eng=GREEN]{--c:#00A878}.eng-row button[data-eng=BLUE]{--c:#0077B6}
 .rename{display:flex;gap:6px;padding:0 18px 10px}
 .rename input{flex:1;min-width:0;height:40px;border:1.5px solid var(--pbs);border-radius:10px;padding:0 12px;font-size:16px;outline:none}
@@ -254,6 +255,7 @@ button{cursor:pointer;border:0;background:none}
       <p class="me" id="roomSub" style="margin-top:-8px;color:var(--pbs-deep);font-weight:600"></p>
       <p class="me" id="meRow"><span class="eb" id="meEng" hidden></span><b id="meNick"></b> 님으로 참여 중<button id="renameBtn">이름 바꾸기</button></p>
       <div class="rename" id="renameBox" hidden><input id="renameIn" maxlength="20" placeholder="새 닉네임"><button id="renameOk">저장</button><button id="renameNo" class="ghost">취소</button></div>
+      <a class="test-go" id="testGo" href="/book48.html">🎨 컬러강점 진단하고 결과 올리기 →</a>
       <div class="eng-row"><span>내 컬러 엔진</span>
         <button data-eng="RED">빨강</button><button data-eng="YELLOW">노랑</button><button data-eng="GREEN">초록</button><button data-eng="BLUE">파랑</button>
       </div>
@@ -432,6 +434,17 @@ button{cursor:pointer;border:0;background:none}
     subscribe(); presence();
     setTab('c');
     if (ckMsg) ckPop(ckMsg);
+    $('#testGo').href = '/book48.html?room=' + encodeURIComponent(room.code);
+    postShare();
+  }
+  async function postShare(){
+    const sh = store.get('pbs_live_share', null);
+    if (!room || !sh || String(sh.room).toUpperCase() !== String(room.code).toUpperCase() || !sh.text) return;
+    store.set('pbs_live_share', null);
+    const e2 = store.get('pbs_live_engine', null); if (e2 && e2 !== engine) { engine = e2; showEng(); presence(); }
+    try { const { data } = await sb.rpc('live_post3', { p_code: room.code, p_client: clientId, p_nick: nick, p_engine: engine, p_body: sh.text });
+      if (data) { mine.add(data); store.set('pbs_live_mine', [...mine].slice(-300)); }
+      await loadAll(); renderAll(); toast('내 진단 결과를 채팅에 올렸어요'); } catch(e) {}
   }
   function ckPop(html){ const el = document.createElement('div'); el.className = 'ck-pop'; el.innerHTML = `<div>${html}</div>`; document.body.appendChild(el); setTimeout(() => el.classList.add('out'), 3200); setTimeout(() => el.remove(), 3800); el.onclick = () => el.remove(); }
   $('#enterBtn').onclick = enter;
@@ -546,7 +559,7 @@ button{cursor:pointer;border:0;background:none}
   }
   // 연결이 끊겨도 30초마다 맞춤
   setInterval(() => { if (room && document.visibilityState === 'visible') { refreshRoom(); loadAll(); } }, 20000);
-  document.addEventListener('visibilitychange', () => { if (room && document.visibilityState === 'visible') { const e2 = store.get('pbs_live_engine', null); if (e2 !== engine) { engine = e2; showEng(); } refreshRoom(); loadAll(); subscribe(); presence(); } });
+  document.addEventListener('visibilitychange', () => { if (room && document.visibilityState === 'visible') { const e2 = store.get('pbs_live_engine', null); if (e2 !== engine) { engine = e2; showEng(); } refreshRoom(); loadAll(); subscribe(); presence(); postShare(); } });
 
   function renderAll(){ renderC(); renderMats(); renderSpot(); badges(); }
 

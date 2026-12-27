@@ -799,6 +799,23 @@ function goResult(){
   renderResult();
   show('result');
   saveRecord();
+  roomShare();
+}
+/* ============ 실시간 소통방(줌 강의) 결과 공유 ============ */
+function roomShare(){
+  try{
+    const code=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(!code) return;
+    const r=STATE.result; if(!r||!r.first) return;
+    const g=(r.gears||[]).slice(0,2).map(x=>x.code+' '+x.name).join(' · ');
+    const text='[진단 결과] 내 베이스 엔진은 '+r.first+(g?' · 파워 기어 '+g:'')+' 입니다';
+    localStorage.setItem('pbs_live_engine',JSON.stringify(r.first));
+    localStorage.setItem('pbs_live_share',JSON.stringify({room:code,text:text,at:Date.now()}));
+    const a=document.createElement('a'); a.href='/live.html?r='+encodeURIComponent(code); a.className='no-print';
+    a.style.cssText='display:block;margin:0 0 18px;padding:16px;border-radius:14px;background:#E5007F;color:#fff;font-weight:800;text-align:center;text-decoration:none;font-size:16px';
+    a.textContent='📣 강의 소통방에 내 결과 올리기 →';
+    const b=document.getElementById('result-body'); if(b) b.insertBefore(a,b.firstChild);
+  }catch(e){}
 }
 /* ============ 책 점수 직접 입력 → 결과 ============ */
 function goScoreResult(){
