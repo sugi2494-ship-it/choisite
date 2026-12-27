@@ -246,9 +246,9 @@ const $=i=>document.getElementById(i);
 const tabs=(els,go)=>{const g=(n,f)=>{els.forEach((b,k)=>{b.setAttribute('aria-selected',k===n);b.tabIndex=k===n?0:-1});go(n);if(f)els[n].focus({preventScroll:true})};els.forEach((e,i)=>{e.onclick=()=>g(i);e.addEventListener('keydown',v=>{const d={ArrowRight:1,ArrowLeft:-1}[v.key];if(d)g((i+d+els.length)%els.length,1)})});return g};
 const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2600)};
 document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{if(navigator.share){try{await navigator.share({title:P.name,text:P.share,url:P.url});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(P.url);toast('링크를 복사했어요. 붙여 넣어 보내세요.')}catch(e){toast(P.url)}});
-$('ck').innerHTML=P.q.map((q,i)=>`<label><input type="checkbox" id="q${i}">${q}</label>`).join('');
+if($('ck'))$('ck').innerHTML=P.q.map((q,i)=>`<label><input type="checkbox" id="q${i}">${q}</label>`).join('');
 const cnt=()=>{const n=$('ck').querySelectorAll(':checked').length;$('res').innerHTML=`<b>${n}개</b>${n?'해당해요. 많을수록 '+P.name+josa(P.name)+' 가능성이 높아요. 정확한 유형은 진단으로 확인하세요.':'아직 고르지 않았어요.'}`};
-const josa=w=>((w.charCodeAt(w.length-1)-44032)%28?'일':'일');$('ck').onchange=cnt;cnt();
+const josa=w=>((w.charCodeAt(w.length-1)-44032)%28?'일':'일');if($('ck')){$('ck').onchange=cnt;cnt()}
 const F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
 const load=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
 async function draw(){const W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
