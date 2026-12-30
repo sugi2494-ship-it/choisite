@@ -4,7 +4,19 @@
   "redirects": [
     { "source": "/ulsan-personal-color", "destination": "/consulting", "permanent": true },
     { "source": "/shopinfo/:path*", "destination": "/", "permanent": true },
-    { "source": "/board/:path*", "destination": "/", "permanent": true }
+    { "source": "/board/:path*", "destination": "/", "permanent": true },
+    { "source": "/spring-warm.html", "destination": "/blog/spring-warm.html", "permanent": true },
+    { "source": "/spring-light.html", "destination": "/blog/spring-light.html", "permanent": true },
+    { "source": "/spring-bright.html", "destination": "/blog/spring-bright.html", "permanent": true },
+    { "source": "/summer-cool.html", "destination": "/blog/summer-cool.html", "permanent": true },
+    { "source": "/summer-light.html", "destination": "/blog/summer-light.html", "permanent": true },
+    { "source": "/summer-mute.html", "destination": "/blog/summer-mute.html", "permanent": true },
+    { "source": "/autumn-warm.html", "destination": "/blog/autumn-warm.html", "permanent": true },
+    { "source": "/autumn-deep.html", "destination": "/blog/autumn-deep.html", "permanent": true },
+    { "source": "/autumn-mute.html", "destination": "/blog/autumn-mute.html", "permanent": true },
+    { "source": "/winter-cool.html", "destination": "/blog/winter-cool.html", "permanent": true },
+    { "source": "/winter-bright.html", "destination": "/blog/winter-bright.html", "permanent": true },
+    { "source": "/winter-deep.html", "destination": "/blog/winter-deep.html", "permanent": true }
   ],
   "headers": [
     {
